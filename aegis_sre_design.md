@@ -11,11 +11,11 @@ A differenza dei classici tool di patching reattivo, Aegis-SRE ingerisce telemet
 
 *(NOTA: Le restrizioni e le scelte sullo Stack Tecnologico, sui framework di simulazione e interfacce DB grafiche sono state estratte nel documento dedicato `aegis_tech_stack.md` per mantenere la purezza del dominio applicativo in questo documento.)*
 
-## 3. Domain-Driven Design (DDD): L'Ingestion Gateway
-Il sistema si interfaccia ai battiti cardiaci del cluster (Stream OTLP), ignorando webhook di pipeline o sviluppo. Questa barriera d'ingresso trasforma un flusso Big Data rumoroso in entità di dominio tramite due concertatori principali:
+## 3. Domain-Driven Design (DDD): Il Telemetry Stream Consumer
+Abbandonando logiche fragili da "Web Server" ingordo, l'Ingresso di Aegis-SRE è un puro perimetro **Event-Driven**. Il sistema si interfaccia asincronamente ai battiti cardiaci del cluster iscrivendosi a cascata a un Broker di Eventi esterno (popolato dai *Collector OTel* in edge). Il consumo di flusso Big Data è demandato a due concertatori principali:
 
-1. **IngestionGateway:** È l'interfaccia architetturale (Aggregate Root) del percorso d'ingresso. Ha l'esclusiva responsabilità di ricevere il payload raw di OpenTelemetry, instradarlo all'interno di una pipeline di valutazione e, solo in caso di successo, cristallizzare il dato instanziando la vera e propria entità *Occorrenza* (ammessa nel dominio reale).
-2. **IngestionPolicy:** L'approccio Enterprise sostituisce i vincoli di scarto hard-coded con Entità Configurabili. Sono le regole di dominio iniettate nell'`IngestionGateway` che calcolano la sentenza (DROP o ACCEPT).
+1. **TelemetryStreamConsumer:** È l'interfaccia architetturale (Aggregate Root) del percorso d'ingresso. Agendo in modalità *pull*, ha la responsabilità di proteggere l'engine consumando i payload raw di OpenTelemetry al proprio ritmo (Back-Pressure), instradandoli nella pipeline di valutazione e cristallizzandoli nella vera entità *Occorrenza* (se ammessi).
+2. **IngestionPolicy:** L'approccio Enterprise sostituisce i vincoli di scarto hard-coded con Entità Configurabili. Sono le regole di dominio iniettate nel `TelemetryStreamConsumer` che calcolano la sentenza (DROP o ACCEPT).
    - *DynamicLatencyPolicy:* Il Trace raw viene interrogato contro un sistema P95 storico; solo deviazioni significative rispetto alla reference-baseline vengono passate.
    - *ErrorSeverityPolicy:* Applica whitelist o pesi specifici, evitando di droppare ciecamente i 4xx, ma trattenendo ad esempio i 429 (Too Many Requests) cruciali per valutazioni di Rate Limiting e disservizio a cascata.
    - *TopologyDepthPolicy:* Verifica la struttura del grafo nativo dello span. Le tracce orfane (depth < 1) sono droppate di default per concentrare l'AIOps su colli di bottiglia distribuiti, supportando override per ambiti Batch/CronJob.
