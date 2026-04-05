@@ -27,7 +27,25 @@ L'architettura impone una tripartizione draconiana e aborrisce la "falsa sicurez
 - Qualora l'AI o l'ingegnere debba aggiungere un componente di rete fisica a sistema, questo deve essere censito nel compose.
 
 ## 3. Definition of Done (Acceptance Criteria per Auto-Generation)
-Affinché una User Story generata dall'AI si consideri completa (Draft PR pronta per l'umano), deve superare i seguenti Acceptance Criteria:
+Affinché una User Story generata dall'AI si consideri completa (Draft PR pronta per l'umano), deve superare **tutti e sei** i seguenti step in sequenza obbligatoria:
+
+### Step 1: Unit Testing
+- Le logiche algoritmiche pure del componente (Aggregate Roots, Policy, Mappers) devono essere validate con `JUnit 5`. Copertura minima **85%** su questi layer. Ogni test espone un `Behavior Under Test` come commento Javadoc obbligatorio.
+
+### Step 2: Integration Testing (No-Mock Policy)
+- Le interazioni del componente con sistemi esterni (Neo4j, Postgres, Redis, Redpanda) devono essere validate con `Testcontainers`. Nessun `@MockBean` sull'infrastruttura fisica. Devono coprire sia gli happy-path che i failure-path (timeout, connessione rifiutata, payload malformato).
+
+### Step 3: Integrazione nel Docker Compose di Sviluppo
+- Il nuovo componente (o la sua dipendenza infrastrutturale) deve essere dichiarato e funzionante nel file `docker-compose.yml` locale del progetto. La suite `docker compose up` deve risultare verde e il componente raggiungibile prima di procedere.
+
+### Step 4: E2E Test
+- La suite E2E olistica (disaccoppiata dai singoli servizi) esegue un bootstrap completo dell'ambiente via `docker-compose` e verifica il comportamento del sistema end-to-end includendo il nuovo componente. Deve includere almeno uno scenario di Chaos Engineering rilevante (simulazione rete tagliata o dipendenza assente via Toxiproxy).
+
+### Step 5: Integrazione nel Sistema di Monitoring (Compose)
+- Il componente deve pubblicare le sue metriche, log e tracce verso l'**OTel Collector** locale dichiarato nel Compose. La verifica consiste nel confermare la presenza dei dati nel backend di osservabilità locale (Grafana).
+
+### Step 6: Validazione Dashboard Grafana
+- Almeno una panel Grafana (Trace, Log o Metric) deve evidenziare il comportamento del nuovo componente. Questo impedisce la consegna di componenti architetturalmente "ciechi" alla piattaforma di monitoraggio.
 
 ### A. Code Quality & Standards
 - Sviluppo in Java nativo moderno (no boilerplate legacy). 
@@ -36,12 +54,18 @@ Affinché una User Story generata dall'AI si consideri completa (Draft PR pronta
 - Nessun log invasivo: uso esclusivo delle astrazioni di Logging strutturato (es. SLF4J / Logback) con chiari livelli (TRACE, DEBUG, INFO).
 - Classi di dominio 100% "Framework-Agnostic", estraniando le annotazioni Spring Boot relegate ai layer d'ingresso o persistenza.
 
-### B. Copertura e Stabilità
-- Tutte le classi modificate devono essere regredite senza fallimenti nei Testcontainers E2E.
-- Code Coverage minima del branch generato: **85%** sulle logiche di dominio (Aggregate Roots).
+---
 
-### C. Tracciabilità e Observability
-- Eventuali porte o API generate (es. `IngestionGateway`) devono implementare automaticamente annotazioni OpenTelemetry nativamente gestite e coerenti con le decisioni architetturali del PRD.
+## 4. Stack di Osservabilità Locale (Development Environment)
+Ogni sviluppatore e ogni pipeline di auto-generazione AI opera su un ambiente locale dotato di pieno stack osservabilità, **identico concettualmente** a quello di produzione. Non esistono componenti "blind" nel dev loop.
+
+L'infrastruttura di osservabilità locale è dichiarata nel `docker-compose.yml` e include:
+
+- **OpenTelemetry Collector:** Riceve le segnalazioni OTLP (gRPC o HTTP) da tutti i servizi Aegis (incluso Aegis stesso, via *Ouroboros Pattern*) e le fa transitare verso i backend appropriati.
+- **Traces → Tempo:** Backend di tracciamento distribuito (Grafana Tempo). Ogni richiesta elaborata da Aegis è navigabile come span waterfall.
+- **Logs → Loki:** Aggregatore di log strutturati (Grafana Loki). I log SLF4J/Logback convergono qui con labeling automatico.
+- **Metrics → Prometheus:** Grafana Prometheus scrapa i Micrometer endpoints (`/actuator/prometheus`) di ogni servizio per costruire le time-series.
+- **Dashboard → Grafana:** Unico punto di osservazione visivo. Deve esporre almeno: latenza di processing dei Topic Kafka, stato della State Machine dei Problem (OPEN/SILENT/RESOLVED), Token Budget AI esaurito, lag dei Consumer.
 
 ---
 *L'Agent AI incaricato di eseguire una Story prenderà questo file come vincolo assoluto per i suoi loop operativi.*
