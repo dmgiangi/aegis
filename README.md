@@ -10,9 +10,12 @@ This repository now includes the initial Maven workspace bootstrap for issue `#2
 - `platform/spring-boot-parent`: publishable parent POM for deployable Spring Boot services
 - `services/pom.xml`: reactor for service modules
 - `docker-compose.yml`: local development infrastructure for Redpanda, PostgreSQL, Redis, and Neo4j
+- `docker/observability`: OTel Collector, Grafana, Loki, Tempo, and Prometheus configuration assets
 - `init.sh`: local bootstrap helper that starts the compose stack and shuts it down on exit
+- `verify-observability.sh`: endpoint-level verification for the local observability stack
 - `testing/pom.xml`: reactor for repository-level test harnesses
 - `testing/infrastructure-compose-tests`: Testcontainers verification for the local infrastructure dependencies
+- `testing/observability-compose-tests`: Testcontainers verification for the local OTel Collector
 - `services/test-boot-app`: validation application proving released-artifact-style parent and BOM consumption
 - `libraries/`: reserved for plain Java modules that should consume the BOM without inheriting the Spring Boot parent
 
@@ -72,6 +75,20 @@ Start the local infrastructure stack for development and end-to-end preparation:
 ./init.sh
 ```
 
+Validate the local observability stack wiring after startup:
+
+```bash
+./verify-observability.sh
+```
+
+If the default observability ports are already occupied locally, override them for the current shell and reuse the same verification script:
+
+```bash
+export AEGIS_PROMETHEUS_PORT=19090
+docker compose up -d
+./verify-observability.sh
+```
+
 Inspect the rendered compose configuration or start it manually:
 
 ```bash
@@ -107,6 +124,12 @@ Run the infrastructure verification module in isolation:
 
 ```bash
 mvn -B -f testing/pom.xml -pl infrastructure-compose-tests test
+```
+
+Run the collector connectivity verification in isolation:
+
+```bash
+mvn -B -f testing/pom.xml -pl observability-compose-tests test
 ```
 
 ## Release Tags
