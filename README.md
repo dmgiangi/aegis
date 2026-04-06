@@ -63,3 +63,19 @@ Build an OCI image tarball for the validation service with inherited Jib default
 ```bash
 mvn -B -f services/pom.xml -pl test-boot-app jib:buildTar
 ```
+
+## Release Tags
+
+Use two release trains only:
+
+- `platform-vX.Y.Z` publishes all `platform/` Maven artifacts to GitHub Packages
+- `services-vX.Y.Z` publishes all `services/` container images to GHCR
+
+Release versions are injected temporarily in CI with Maven `revision`; the repository keeps snapshot defaults in source control.
+
+Services releases must consume a released platform version, not `-SNAPSHOT`. The release order is:
+
+1. publish `platform-vA.B.C`
+2. update `services/` to consume platform version `A.B.C`
+3. merge that change
+4. publish `services-vX.Y.Z`
