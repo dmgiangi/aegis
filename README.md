@@ -36,6 +36,10 @@ Plain reusable libraries should consume the BOM directly instead of inheriting t
 
 Services should consume the parent as a normal Maven artifact, not through a filesystem-relative parent path. During local bootstrap, build and install the platform reactor first so the parent and BOM are available in the local Maven repository. Once the platform artifacts are published, services can consume the released versions in the same way.
 
+Released-platform consumers must configure `~/.m2/settings.xml` with:
+- a `github` server entry containing GitHub Packages credentials
+- an active profile that adds `https://maven.pkg.github.com/dmgiangi/aegis` as a repository and plugin repository
+
 Structured JSON logging is the default. To switch a service back to Spring Boot's standard development console logging, set `aegis.logging.development=true`.
 
 ## Commands
@@ -50,6 +54,12 @@ Build the services reactor after the platform artifacts have been installed loca
 
 ```bash
 mvn -B -f services/pom.xml clean install
+```
+
+Build the services reactor against released platform artifacts from GitHub Packages:
+
+```bash
+mvn -B -f services/pom.xml clean verify
 ```
 
 Analyze the validation service dependency graph:
