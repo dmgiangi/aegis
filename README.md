@@ -10,12 +10,12 @@ This repository now includes the initial Maven workspace bootstrap for issue `#2
 - `platform/spring-boot-parent`: publishable parent POM for deployable Spring Boot services
 - `services/pom.xml`: reactor for service modules
 - `docker-compose.yml`: local development infrastructure for Redpanda, PostgreSQL, Redis, and Neo4j
+- `docker-compose.override.yml`: local application-service overlay that binds Jib-built dev images into the compose stack
 - `docker/observability`: OTel Collector, Grafana, Loki, Tempo, and Prometheus configuration assets
-- `init.sh`: local bootstrap helper that starts the compose stack and shuts it down on exit
 - `testing/pom.xml`: reactor for repository-level test harnesses
 - `testing/infrastructure-compose-tests`: Testcontainers verification for the local infrastructure dependencies
 - `testing/observability-compose-tests`: isolated collector and compose-backed observability verification
-- `services/test-boot-app`: validation application proving released-artifact-style parent and BOM consumption
+- `services/config-server`: centralized Spring Cloud Config Server and first real deployable service
 - `libraries/`: reserved for plain Java modules that should consume the BOM without inheriting the Spring Boot parent
 
 ## Dependency Management
@@ -68,16 +68,23 @@ Run the dedicated testing reactor for infrastructure-level verification:
 mvn -B -f testing/pom.xml clean verify
 ```
 
-Start the local infrastructure stack for development and end-to-end preparation:
+Build the Config Server dev image for local compose usage:
 
 ```bash
-./init.sh
+mvn -B -f services/pom.xml -pl config-server jib:dockerBuild -Djib.to.image=aegis/config-server:dev
 ```
 
-Inspect the rendered compose configuration or start it manually:
+Inspect the rendered compose configuration or start the local stack manually:
 
 ```bash
 docker compose config
+docker compose up -d
+```
+
+If one of the observability ports is already occupied locally, override it in the shell before starting the stack. For example, if `9090` is busy:
+
+```bash
+export AEGIS_PROMETHEUS_PORT=19090
 docker compose up -d
 ```
 
@@ -93,16 +100,16 @@ Build the services reactor against released platform artifacts from GitHub Packa
 mvn -B -f services/pom.xml clean verify
 ```
 
-Analyze the validation service dependency graph:
+Analyze the Config Server dependency graph:
 
 ```bash
-mvn -B -f services/pom.xml -pl test-boot-app dependency:analyze
+mvn -B -f services/pom.xml -pl config-server dependency:analyze
 ```
 
-Build an OCI image tarball for the validation service with inherited Jib defaults:
+Build an OCI image tarball for the Config Server with inherited Jib defaults:
 
 ```bash
-mvn -B -f services/pom.xml -pl test-boot-app jib:buildTar
+mvn -B -f services/pom.xml -pl config-server jib:buildTar
 ```
 
 Run the infrastructure verification module in isolation:
