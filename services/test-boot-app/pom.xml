@@ -16,6 +16,7 @@
     <description>Validation module for the Aegis BOM and Spring Boot parent.</description>
 
     <properties>
+        <start-class>io.github.dmgiangi.aegis.testapp.TestBootApplication</start-class>
         <aegis.image.name>test-boot-app</aegis.image.name>
     </properties>
 
