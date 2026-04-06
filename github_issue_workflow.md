@@ -27,6 +27,7 @@ Direct commits to `master` are not part of the workflow.
 - All required GitHub checks must be green before merge.
 - Major test-layer deferrals must be declared explicitly in the pull request.
 - Rule changes in `.codex/rules/` and `.agents/rules/` must be mirrored in the same change.
+- A pull request must not modify both `platform/` and `services/` in the same change unless the pull request declares an approved exception.
 
 ## 3. Pull Request Requirements
 
@@ -36,6 +37,7 @@ Every pull request must include:
 - the issue class
 - a short summary of the change
 - the verification performed
+- any `platform/` + `services/` exception rationale when both trees change
 - any deferred checks with rationale
 - a completed self-review checklist
 
@@ -44,6 +46,14 @@ The approved issue classes are:
 - `docs/rules`
 - `local-code`
 - `platform/high-risk`
+
+The only approved mixed `platform/` + `services/` exceptions are:
+
+- repository bootstrap
+- platform compatibility migrations that cannot be split safely
+- emergency fixes that would leave the repository invalid if separated
+
+Any such exception must be classified as `platform/high-risk`, justified explicitly in the pull request, and merged only after full required CI is green.
 
 ## 4. Verification Policy
 

@@ -44,6 +44,7 @@ jobs:
             "## Issue Class"
             "## Summary"
             "## Verification"
+            "## Mixed Platform/Services Exception"
             "## Deferred Checks"
             "## Self-Review Checklist"
             "#${ISSUE_ID}"
@@ -62,6 +63,42 @@ jobs:
           if [[ "${CLASS_COUNT}" -ne 1 ]]; then
             echo "Select exactly one issue class."
             exit 1
+          fi
+
+      - name: Validate platform and services separation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          CHANGED_FILES="$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}")"
+          CHANGES_PLATFORM=false
+          CHANGES_SERVICES=false
+          if printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^platform/'; then
+            CHANGES_PLATFORM=true
+          fi
+          if printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^services/'; then
+            CHANGES_SERVICES=true
+          fi
+          if [[ "${CHANGES_PLATFORM}" == true && "${CHANGES_SERVICES}" == true ]]; then
+            EXCEPTION_SECTION="$(printf '%s\n' "${PR_BODY}" | awk '
+              /^## Mixed Platform\/Services Exception$/ {capture=1; next}
+              /^## / && capture {exit}
+              capture {print}
+            ')"
+            if ! printf '%s' "${PR_BODY}" | grep -Fq -- '- [x] platform/high-risk'; then
+              echo "Mixed platform/services pull requests must be classified as platform/high-risk."
+              exit 1
+            fi
+            if [[ -z "${EXCEPTION_SECTION}" ]]; then
+              echo "Mixed platform/services pull requests must declare an exception section."
+              exit 1
+            fi
+            if printf '%s\n' "${EXCEPTION_SECTION}" | grep -Fq -- '- None.'; then
+              echo "Mixed platform/services pull requests must justify the exception instead of declaring none."
+              exit 1
+            fi
           fi
 
       - name: Validate Conventional Commit subjects

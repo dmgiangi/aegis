@@ -12,6 +12,7 @@ Mandatory rules:
 - Wait for all required GitHub checks to be green before merge.
 - Merge into `master` by rebase merge only.
 - Close the issue only after merge.
+- Do not modify both `platform/` and `services/` in the same pull request unless the pull request declares an approved exception.
 
 Documentation gate:
 - Update root source-of-truth docs and mirrored rules before implementation when the issue changes architecture, workflow, stack, or development policy.
@@ -20,3 +21,6 @@ Verification gate:
 - Perform local verification before opening or updating the pull request.
 - If a major test or observability layer does not apply, discuss it first and record the deferral explicitly in the pull request.
 
+Mixed `platform/` + `services/` exceptions:
+- Allowed only for repository bootstrap, unsplittable platform compatibility migrations, or emergency fixes that would leave the repository invalid if separated.
+- Any exception must be classified as `platform/high-risk`, justified explicitly in the pull request, and merged only after full required CI is green.
