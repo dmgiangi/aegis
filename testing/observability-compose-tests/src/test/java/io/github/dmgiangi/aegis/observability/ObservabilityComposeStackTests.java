@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 final class ObservabilityComposeStackTests {
 
     private static final Path REPOSITORY_ROOT = Path.of("..", "..").toAbsolutePath().normalize();
+    private static final Path BASE_COMPOSE_FILE = REPOSITORY_ROOT.resolve("docker-compose.yml");
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))
             .build();
@@ -94,6 +95,8 @@ final class ObservabilityComposeStackTests {
         var command = new java.util.ArrayList<String>();
         command.add("docker");
         command.add("compose");
+        command.add("-f");
+        command.add(BASE_COMPOSE_FILE.toString());
         command.add("--env-file");
         command.add(composeEnvFile.toString());
         for (var arg : args) {
