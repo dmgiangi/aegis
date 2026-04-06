@@ -62,4 +62,6 @@ This workflow is intended to be enforced by repository settings and GitHub Actio
 - allow rebase merge only
 - require at least the `Policy Enforcement` check, plus build validation checks such as `Build Validation` when the repository contains a Maven workspace
 
+Changes to workflow-policy files such as `.github/workflows/policy-enforcement.yml`, the PR template, `AGENTS.md`, or the mirrored `issue-workflow` rules must update this document in the same pull request. Routine build-pipeline changes such as `.github/workflows/build-validation.yml` do not require a workflow-doc update unless they change the issue workflow contract itself.
+
 Branch protection is a repository setting and must be configured in GitHub separately from the files in this repository.
