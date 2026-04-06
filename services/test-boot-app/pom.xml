@@ -11,9 +11,13 @@
     </parent>
 
     <artifactId>aegis-test-boot-app</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>${revision}</version>
     <name>Aegis Test Boot App</name>
     <description>Validation module for the Aegis BOM and Spring Boot parent.</description>
+
+    <properties>
+        <aegis.image.name>test-boot-app</aegis.image.name>
+    </properties>
 
     <dependencies>
         <dependency>

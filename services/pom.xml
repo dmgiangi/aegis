@@ -5,11 +5,22 @@
 
     <groupId>io.github.dmgiangi.aegis</groupId>
     <artifactId>aegis-services</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>Aegis Services Reactor</name>
     <description>Services reactor for deployable Aegis applications.</description>
+
+    <properties>
+        <revision>0.1.0-SNAPSHOT</revision>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/dmgiangi/aegis</url>
+        </repository>
+    </repositories>
 
     <modules>
         <module>test-boot-app</module>

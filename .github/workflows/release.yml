@@ -1,0 +1,140 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'platform-v*.*.*'
+      - 'services-v*.*.*'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  detect-release:
+    runs-on: ubuntu-latest
+    outputs:
+      is_platform: ${{ steps.detect.outputs.is_platform }}
+      is_services: ${{ steps.detect.outputs.is_services }}
+      version: ${{ steps.detect.outputs.version }}
+      short_sha: ${{ steps.detect.outputs.short_sha }}
+    steps:
+      - name: Detect release scope
+        id: detect
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "${REF_NAME}" =~ ^platform-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "is_platform=true" >> "${GITHUB_OUTPUT}"
+            echo "is_services=false" >> "${GITHUB_OUTPUT}"
+            echo "version=${BASH_REMATCH[1]}" >> "${GITHUB_OUTPUT}"
+          elif [[ "${REF_NAME}" =~ ^services-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "is_platform=false" >> "${GITHUB_OUTPUT}"
+            echo "is_services=true" >> "${GITHUB_OUTPUT}"
+            echo "version=${BASH_REMATCH[1]}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "Unsupported release tag: ${REF_NAME}"
+            exit 1
+          fi
+          echo "short_sha=${SHA::12}" >> "${GITHUB_OUTPUT}"
+
+  publish-platform:
+    needs: detect-release
+    if: needs.detect-release.outputs.is_platform == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+
+      - name: Publish platform artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mvn -B -f platform/pom.xml -Drevision="${{ needs.detect-release.outputs.version }}" clean deploy
+
+  publish-services:
+    needs: detect-release
+    if: needs.detect-release.outputs.is_services == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+
+      - name: Authenticate to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "${GHCR_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+
+      - name: Fail if platform version is still a snapshot
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          import xml.etree.ElementTree as ET
+
+          ns = {"m": "http://maven.apache.org/POM/4.0.0"}
+          failing = []
+          for pom_path in Path("services").glob("*/pom.xml"):
+              root = ET.parse(pom_path).getroot()
+              parent = root.find("m:parent", ns)
+              if parent is None:
+                  continue
+              group_id = parent.findtext("m:groupId", default="", namespaces=ns)
+              artifact_id = parent.findtext("m:artifactId", default="", namespaces=ns)
+              version = parent.findtext("m:version", default="", namespaces=ns)
+              if group_id == "io.github.dmgiangi.aegis" and artifact_id == "aegis-spring-boot-parent" and version.endswith("-SNAPSHOT"):
+                  failing.append(f"{pom_path}: {version}")
+
+          if failing:
+              print("Services releases must consume a released platform version, not a snapshot.")
+              for item in failing:
+                  print(item)
+              sys.exit(1)
+          PY
+
+      - name: Verify services reactor with release version
+        run: |
+          set -euo pipefail
+          mvn -B -f services/pom.xml -Drevision="${{ needs.detect-release.outputs.version }}" clean verify
+
+      - name: Publish service images
+        env:
+          RELEASE_VERSION: ${{ needs.detect-release.outputs.version }}
+          SHORT_SHA: ${{ needs.detect-release.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r module; do
+            image_name="$(mvn -q -f "services/${module}/pom.xml" -DforceStdout help:evaluate -Dexpression=aegis.image.name | tail -n 1)"
+            mvn -B -f services/pom.xml \
+              -pl "${module}" \
+              -Drevision="${RELEASE_VERSION}" \
+              -Djib.to.image="ghcr.io/dmgiangi/aegis/${image_name}:${RELEASE_VERSION}" \
+              -Djib.to.tags="sha-${SHORT_SHA}" \
+              jib:build
+          done < <(grep -oP '(?<=<module>).*?(?=</module>)' services/pom.xml)
