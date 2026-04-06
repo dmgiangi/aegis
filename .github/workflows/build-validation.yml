@@ -145,9 +145,9 @@ jobs:
       - name: Verify services reactor
         run: mvn -B -f services/pom.xml clean verify
 
-      - name: Build validation service image tarball
-        if: hashFiles('services/test-boot-app/pom.xml') != ''
-        run: mvn -B -f services/pom.xml -pl test-boot-app jib:buildTar
+      - name: Build config server image tarball
+        if: hashFiles('services/config-server/pom.xml') != ''
+        run: mvn -B -f services/pom.xml -pl config-server jib:buildTar
 
   testing-verify:
     needs:
