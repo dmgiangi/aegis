@@ -1,0 +1,30 @@
+# Repository Guidelines
+
+## Project Structure & Module Organization
+
+This repository is documentation-first. The root markdown files are the source of truth: `aegis_sre_design.md` defines product and architecture, `aegis_development_methodologies.md` defines engineering and testing expectations, and `aegis_tech_stack.md` defines the approved stack. Research material lives in `analisys/`. Codex-specific enforcement rules live in `.codex/rules/`, while legacy agent rules remain in `.agents/rules/` until fully consolidated.
+
+There is no application `src/`, `test/`, or `docker-compose.yml` yet. For now, contributors should treat documentation updates as the primary change type and align future implementation work to the root docs before adding code.
+
+## Build, Test, and Development Commands
+
+Current work is repository analysis and documentation review:
+- `rg --files` lists the tracked files quickly.
+- `sed -n '1,160p' aegis_sre_design.md` inspects the main architecture doc.
+- `git log --oneline -n 10` shows the commit style used so far.
+
+Planned implementation standards are already defined:
+- `mvn clean install` will be the main Java build, test, and verification gate.
+- `docker compose up` will be the expected local environment bootstrap once runtime assets are added.
+
+## Coding Style & Naming Conventions
+
+Write all generated artifacts in English. For planned Java code, prefer immutable models, framework-agnostic domain classes, structured logging through SLF4J/Logback, and BOM-managed dependencies. Follow the approved stack in `aegis_tech_stack.md`; avoid unapproved libraries, floating versions, or reactive WebFlux/Reactor patterns.
+
+## Testing Guidelines
+
+The target standard is JUnit 5 for pure domain logic, Testcontainers for integration coverage, and compose-backed end-to-end and observability validation when the feature justifies it. Do not skip major test layers silently: if E2E, chaos, or Grafana validation does not make sense for a feature, discuss it first and record the reason in the change description.
+
+## Commit & Pull Request Guidelines
+
+Use Conventional Commits such as `docs: refine telemetry ingestion model` or `feat(remediation): add handover contract`. Work from issue branches named `issue-<id>-<slug>`, never directly on `master`, and open a pull request for every issue. Pull requests must reference the tracked GitHub issue, complete the repository checklist, summarize architectural impact, and note any testing or observability layers intentionally deferred. Required GitHub checks include policy enforcement and, once Maven modules exist, build validation.
