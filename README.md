@@ -30,11 +30,13 @@ Deployable services should inherit from `platform/spring-boot-parent`. The paren
 - Java 25 compiler defaults
 - centralized Jib configuration
 - import of `aegis-bom`
-- inherited dependency on `aegis-service-logging`, which supplies the standard `logback-spring.xml`
+- inherited dependency on `aegis-service-logging`, which supplies the shared `logback-spring.xml`
 
 Plain reusable libraries should consume the BOM directly instead of inheriting the Spring Boot parent.
 
 Services should consume the parent as a normal Maven artifact, not through a filesystem-relative parent path. During local bootstrap, build and install the platform reactor first so the parent and BOM are available in the local Maven repository. Once the platform artifacts are published, services can consume the released versions in the same way.
+
+Structured JSON logging is the default. To switch a service back to Spring Boot's standard development console logging, set `aegis.logging.development=true`.
 
 ## Commands
 

@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <springProperty name="applicationName"
-                    source="spring.application.name"
-                    defaultValue="unknown-service"/>
+    <springProperty scope="context"
+                    name="aegisLoggingDevelopment"
+                    source="aegis.logging.development"
+                    defaultValue="false"/>
 
-    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder class="ch.qos.logback.classic.encoder.JsonEncoder"/>
-    </appender>
+    <condition class="ch.qos.logback.core.boolex.PropertyEqualityCondition">
+        <key>aegisLoggingDevelopment</key>
+        <value>true</value>
+    </condition>
+    <if>
+        <then>
+            <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+            <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
 
-    <root level="INFO">
-        <appender-ref ref="STDOUT"/>
-    </root>
+            <root level="INFO">
+                <appender-ref ref="CONSOLE"/>
+            </root>
+        </then>
+        <else>
+            <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+                <encoder class="ch.qos.logback.classic.encoder.JsonEncoder"/>
+            </appender>
+
+            <root level="INFO">
+                <appender-ref ref="STDOUT"/>
+            </root>
+        </else>
+    </if>
 </configuration>
