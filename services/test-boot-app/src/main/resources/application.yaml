@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: aegis-test-boot-app
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
