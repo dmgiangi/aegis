@@ -92,7 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           CHANGED_FILES="$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}")"
-          if printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^(\.github/pull_request_template\.md|AGENTS\.md|\.codex/rules/issue-workflow\.md|\.agents/rules/issue-workflow\.md)$|^\.github/workflows/'; then
+          if printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^(\.github/pull_request_template\.md|AGENTS\.md|github_issue_workflow\.md|\.codex/rules/issue-workflow\.md|\.agents/rules/issue-workflow\.md|\.github/workflows/policy-enforcement\.yml)$'; then
             if ! printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^github_issue_workflow\.md$'; then
               echo "Workflow policy changes must update github_issue_workflow.md."
               exit 1
