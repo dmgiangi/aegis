@@ -1,0 +1,63 @@
+# Aegis-SRE Maven Workspace
+
+This repository now includes the initial Maven workspace bootstrap for issue `#28`.
+
+## Layout
+
+- `platform/pom.xml`: reactor for platform artifacts
+- `platform/bom`: publishable `aegis-bom` with centralized dependency management
+- `platform/logging-config`: shared logging resource artifact carrying the standard `logback-spring.xml`
+- `platform/spring-boot-parent`: publishable parent POM for deployable Spring Boot services
+- `services/pom.xml`: reactor for service modules
+- `services/test-boot-app`: validation application proving released-artifact-style parent and BOM consumption
+- `libraries/`: reserved for plain Java modules that should consume the BOM without inheriting the Spring Boot parent
+
+## Dependency Management
+
+`aegis-bom` imports:
+
+- Spring Boot BOM
+- Spring Cloud BOM
+- Spring AI BOM
+- Testcontainers BOM
+
+It also pins `org.jspecify:jspecify` and exposes the Jib plugin version used by the platform parent.
+
+## Service Inheritance
+
+Deployable services should inherit from `platform/spring-boot-parent`. The parent provides:
+
+- Java 25 compiler defaults
+- centralized Jib configuration
+- import of `aegis-bom`
+- inherited dependency on `aegis-service-logging`, which supplies the standard `logback-spring.xml`
+
+Plain reusable libraries should consume the BOM directly instead of inheriting the Spring Boot parent.
+
+Services should consume the parent as a normal Maven artifact, not through a filesystem-relative parent path. During local bootstrap, build and install the platform reactor first so the parent and BOM are available in the local Maven repository. Once the platform artifacts are published, services can consume the released versions in the same way.
+
+## Commands
+
+Build and install the platform artifacts:
+
+```bash
+mvn -B -f platform/pom.xml clean install
+```
+
+Build the services reactor after the platform artifacts have been installed locally:
+
+```bash
+mvn -B -f services/pom.xml clean install
+```
+
+Analyze the validation service dependency graph:
+
+```bash
+mvn -B -f services/pom.xml -pl test-boot-app dependency:analyze
+```
+
+Build an OCI image tarball for the validation service with inherited Jib defaults:
+
+```bash
+mvn -B -f services/pom.xml -pl test-boot-app jib:buildTar
+```
