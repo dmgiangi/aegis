@@ -17,6 +17,10 @@
 - Local checks run:
 - Result:
 
+## Mixed Platform/Services Exception
+
+- None.
+
 ## Deferred Checks
 
 - None.
@@ -27,4 +31,3 @@
 - [ ] I aligned source-of-truth docs and mirrored rules where required.
 - [ ] I documented any deferred checks with rationale.
 - [ ] My commit messages follow Conventional Commits.
-

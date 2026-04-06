@@ -28,3 +28,5 @@ The target standard is JUnit 5 for pure domain logic, Testcontainers for integra
 ## Commit & Pull Request Guidelines
 
 Use Conventional Commits such as `docs: refine telemetry ingestion model` or `feat(remediation): add handover contract`. Work from issue branches named `issue-<id>-<slug>`, never directly on `master`, and open a pull request for every issue. Pull requests must reference the tracked GitHub issue, complete the repository checklist, summarize architectural impact, and note any testing or observability layers intentionally deferred. Required GitHub checks include policy enforcement and, once Maven modules exist, build validation.
+
+Keep platform releases and service consumption separated. A pull request should not modify both `platform/` and `services/` together unless it is an explicit bootstrap, unsplittable compatibility migration, or emergency repository-fix exception, in which case the PR must be classified as `platform/high-risk` and justify the exception clearly.
