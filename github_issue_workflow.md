@@ -11,7 +11,7 @@ Every change must start from a tracked GitHub issue and follow this sequence:
 3. Implement the change on the issue branch using small coherent commits.
 4. Verify locally before opening or updating the pull request.
 5. Open a pull request targeting `master`.
-6. Wait for all required GitHub checks to pass.
+6. Wait for the required build and test checks to pass.
 7. Merge by rebase merge only.
 8. Close the issue after merge.
 
@@ -24,7 +24,7 @@ Direct commits to `master` are not part of the workflow.
 - Branch names must use the pattern `issue-<id>-<slug>`.
 - All commit messages must follow Conventional Commits.
 - Pull requests are mandatory for every issue, including documentation and rule changes.
-- All required GitHub checks must be green before merge.
+- Required build and test checks must be green before merge.
 - Major test-layer deferrals must be declared explicitly in the pull request.
 - Rule changes in `.codex/rules/` and `.agents/rules/` must be mirrored in the same change.
 - A pull request must not modify both `platform/` and `services/` in the same change unless the pull request declares an approved exception.
@@ -65,19 +65,19 @@ When a major layer such as integration testing, end-to-end testing, chaos testin
 
 ## 5. GitHub Enforcement
 
-This workflow is intended to be enforced by repository settings and GitHub Actions:
+This workflow is intended to be enforced primarily by repository settings, contributor discipline, and build validation workflows:
 
 - protect `master`
 - block direct pushes
 - require pull requests before merge
-- require all required status checks to pass
+- require the configured build and test status checks to pass
 - allow rebase merge only
-- require at least the `Policy Enforcement` check, plus build validation checks such as `Build Validation` when the repository contains a Maven workspace
+- require `Build Validation` when the repository contains a Maven workspace
 - enforce the release policy through tag-driven workflows:
   - `platform-vX.Y.Z` for Maven publication of `platform/` artifacts
   - `services-vX.Y.Z` for container publication of `services/` artifacts
 
-Changes to workflow-policy files such as `.github/workflows/policy-enforcement.yml`, the PR template, `AGENTS.md`, or the mirrored `issue-workflow` rules must update this document in the same pull request. Routine build-pipeline changes such as `.github/workflows/build-validation.yml` do not require a workflow-doc update unless they change the issue workflow contract itself.
+Changes to workflow-policy files such as `AGENTS.md` or the mirrored `issue-workflow` rules must update this document in the same pull request. Routine build-pipeline changes such as `.github/workflows/build-validation.yml` do not require a workflow-doc update unless they change the issue workflow contract itself.
 
 Service release workflows must enforce the repository release order and fail if a service still consumes platform `-SNAPSHOT` dependencies.
 
