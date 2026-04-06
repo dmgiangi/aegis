@@ -1,0 +1,100 @@
+name: Policy Enforcement
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+      - ready_for_review
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate branch naming
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${HEAD_REF}" =~ ^issue-[0-9]+-[a-z0-9-]+$ ]]; then
+            echo "Branch '${HEAD_REF}' does not match issue-<id>-<slug>."
+            exit 1
+          fi
+
+      - name: Validate pull request body
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          ISSUE_ID="$(printf '%s' "${HEAD_REF}" | sed -E 's/^issue-([0-9]+)-.*$/\1/')"
+          REQUIRED_STRINGS=(
+            "## Issue Reference"
+            "## Issue Class"
+            "## Summary"
+            "## Verification"
+            "## Deferred Checks"
+            "## Self-Review Checklist"
+            "#${ISSUE_ID}"
+            "- [x] I reviewed my own changes."
+            "- [x] I aligned source-of-truth docs and mirrored rules where required."
+            "- [x] I documented any deferred checks with rationale."
+            "- [x] My commit messages follow Conventional Commits."
+          )
+          for required in "${REQUIRED_STRINGS[@]}"; do
+            if ! printf '%s' "${PR_BODY}" | grep -Fq -- "${required}"; then
+              echo "Missing required PR content: ${required}"
+              exit 1
+            fi
+          done
+          CLASS_COUNT="$(printf '%s' "${PR_BODY}" | grep -Ec '^- \[x\] (docs/rules|local-code|platform/high-risk)$' || true)"
+          if [[ "${CLASS_COUNT}" -ne 1 ]]; then
+            echo "Select exactly one issue class."
+            exit 1
+          fi
+
+      - name: Validate Conventional Commit subjects
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git log --format='%s' "${BASE_SHA}..${HEAD_SHA}" | while IFS= read -r subject; do
+            if [[ -z "${subject}" ]]; then
+              continue
+            fi
+            if [[ ! "${subject}" =~ ^(feat|fix|docs|style|refactor|test|chore|perf|ci)(\([a-z0-9._/-]+\))?!?:\ .{1,72}$ ]]; then
+              echo "Invalid Conventional Commit subject: ${subject}"
+              exit 1
+            fi
+          done
+
+      - name: Validate mirrored rules
+        run: |
+          set -euo pipefail
+          diff -ru --exclude='.DS_Store' .codex/rules .agents/rules
+
+      - name: Validate workflow documentation alignment
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          CHANGED_FILES="$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}")"
+          if printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^(\.github/pull_request_template\.md|AGENTS\.md|\.codex/rules/issue-workflow\.md|\.agents/rules/issue-workflow\.md)$|^\.github/workflows/'; then
+            if ! printf '%s\n' "${CHANGED_FILES}" | grep -Eq '^github_issue_workflow\.md$'; then
+              echo "Workflow policy changes must update github_issue_workflow.md."
+              exit 1
+            fi
+          fi

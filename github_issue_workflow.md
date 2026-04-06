@@ -1,0 +1,65 @@
+# GitHub Issue Development Workflow
+
+This document defines the mandatory development flow for every GitHub issue worked in this repository. It is the operative source of truth for branch usage, pull requests, CI gates, and issue completion.
+
+## 1. Default Flow
+
+Every change must start from a tracked GitHub issue and follow this sequence:
+
+1. Create a branch from `master` named `issue-<id>-<slug>`.
+2. Update root source-of-truth docs and mirrored rules first when the issue changes architecture, workflow, stack, or development policy.
+3. Implement the change on the issue branch using small coherent commits.
+4. Verify locally before opening or updating the pull request.
+5. Open a pull request targeting `master`.
+6. Wait for all required GitHub checks to pass.
+7. Merge by rebase merge only.
+8. Close the issue after merge.
+
+Direct commits to `master` are not part of the workflow.
+
+## 2. Mandatory Repository Rules
+
+- One GitHub issue must map to one coherent change.
+- One issue branch must map to one issue.
+- Branch names must use the pattern `issue-<id>-<slug>`.
+- All commit messages must follow Conventional Commits.
+- Pull requests are mandatory for every issue, including documentation and rule changes.
+- All required GitHub checks must be green before merge.
+- Major test-layer deferrals must be declared explicitly in the pull request.
+- Rule changes in `.codex/rules/` and `.agents/rules/` must be mirrored in the same change.
+
+## 3. Pull Request Requirements
+
+Every pull request must include:
+
+- the GitHub issue reference
+- the issue class
+- a short summary of the change
+- the verification performed
+- any deferred checks with rationale
+- a completed self-review checklist
+
+The approved issue classes are:
+
+- `docs/rules`
+- `local-code`
+- `platform/high-risk`
+
+## 4. Verification Policy
+
+Local verification is required for every issue before merge. The exact checks depend on the change, but the contributor must apply the repository testing and observability rules.
+
+When a major layer such as integration testing, end-to-end testing, chaos testing, or Grafana validation does not make sense for the change, the deferral must be discussed first and then documented explicitly in the pull request.
+
+## 5. GitHub Enforcement
+
+This workflow is intended to be enforced by repository settings and GitHub Actions:
+
+- protect `master`
+- block direct pushes
+- require pull requests before merge
+- require all required status checks to pass
+- allow rebase merge only
+- require at least the `Policy Enforcement` check, plus build validation checks such as `Build Validation` when the repository contains a Maven workspace
+
+Branch protection is a repository setting and must be configured in GitHub separately from the files in this repository.

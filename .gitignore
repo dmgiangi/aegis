@@ -1,0 +1,28 @@
+# Maven
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+/logs/
+/bin/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### Visual Studio Code ###
+.vscode/
+
+### OS X ###
+.DS_Store
+
+### Environment ###
+.env
+.java-version
+
+### Build ###
+.mvn/
+mvnw
+mvnw.cmd
+**/release-temp/
+**/jib-build-temp/
