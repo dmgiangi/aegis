@@ -13,7 +13,7 @@ class TestBootApplicationTests {
     }
 
     @Test
-    void inheritedLogbackConfigurationIsOnTheClasspath() {
+    void sharedLoggingConfigurationIsAvailableOnTheClasspath() {
         assertThat(Thread.currentThread().getContextClassLoader().getResource("logback-spring.xml"))
             .isNotNull();
     }
