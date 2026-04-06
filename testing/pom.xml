@@ -24,5 +24,6 @@
 
     <modules>
         <module>infrastructure-compose-tests</module>
+        <module>observability-compose-tests</module>
     </modules>
 </project>
