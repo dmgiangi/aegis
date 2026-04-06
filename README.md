@@ -9,6 +9,10 @@ This repository now includes the initial Maven workspace bootstrap for issue `#2
 - `platform/logging-config`: shared logging resource artifact carrying the standard `logback-spring.xml`
 - `platform/spring-boot-parent`: publishable parent POM for deployable Spring Boot services
 - `services/pom.xml`: reactor for service modules
+- `docker-compose.yml`: local development infrastructure for Redpanda, PostgreSQL, Redis, and Neo4j
+- `init.sh`: local bootstrap helper that starts the compose stack and shuts it down on exit
+- `testing/pom.xml`: reactor for repository-level test harnesses
+- `testing/infrastructure-compose-tests`: Testcontainers verification for the local infrastructure dependencies
 - `services/test-boot-app`: validation application proving released-artifact-style parent and BOM consumption
 - `libraries/`: reserved for plain Java modules that should consume the BOM without inheriting the Spring Boot parent
 
@@ -56,6 +60,31 @@ Build the services reactor after the platform artifacts have been installed loca
 mvn -B -f services/pom.xml clean install
 ```
 
+Run the dedicated testing reactor for infrastructure-level verification:
+
+```bash
+mvn -B -f testing/pom.xml clean verify
+```
+
+Start the local infrastructure stack for development and end-to-end preparation:
+
+```bash
+./init.sh
+```
+
+Inspect the rendered compose configuration or start it manually:
+
+```bash
+docker compose config
+docker compose up -d
+```
+
+Stop the local infrastructure and remove transient state:
+
+```bash
+docker compose down -v
+```
+
 Build the services reactor against released platform artifacts from GitHub Packages:
 
 ```bash
@@ -72,6 +101,12 @@ Build an OCI image tarball for the validation service with inherited Jib default
 
 ```bash
 mvn -B -f services/pom.xml -pl test-boot-app jib:buildTar
+```
+
+Run the infrastructure verification module in isolation:
+
+```bash
+mvn -B -f testing/pom.xml -pl infrastructure-compose-tests test
 ```
 
 ## Release Tags
