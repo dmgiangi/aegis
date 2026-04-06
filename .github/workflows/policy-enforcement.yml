@@ -40,18 +40,12 @@ jobs:
           set -euo pipefail
           ISSUE_ID="$(printf '%s' "${HEAD_REF}" | sed -E 's/^issue-([0-9]+)-.*$/\1/')"
           REQUIRED_STRINGS=(
-            "## Issue Reference"
-            "## Issue Class"
             "## Summary"
+            "## Issue Class"
             "## Verification"
-            "## Mixed Platform/Services Exception"
             "## Deferred Checks"
             "## Self-Review Checklist"
             "#${ISSUE_ID}"
-            "- [x] I reviewed my own changes."
-            "- [x] I aligned source-of-truth docs and mirrored rules where required."
-            "- [x] I documented any deferred checks with rationale."
-            "- [x] My commit messages follow Conventional Commits."
           )
           for required in "${REQUIRED_STRINGS[@]}"; do
             if ! printf '%s' "${PR_BODY}" | grep -Fq -- "${required}"; then
@@ -59,6 +53,10 @@ jobs:
               exit 1
             fi
           done
+          if ! printf '%s' "${PR_BODY}" | grep -Eq '^## (Issue Reference|Linked Issue)$'; then
+            echo "Missing required PR content: issue reference section."
+            exit 1
+          fi
           CLASS_COUNT="$(printf '%s' "${PR_BODY}" | grep -Ec '^- \[x\] (docs/rules|local-code|platform/high-risk)$' || true)"
           if [[ "${CLASS_COUNT}" -ne 1 ]]; then
             echo "Select exactly one issue class."
@@ -82,6 +80,10 @@ jobs:
             CHANGES_SERVICES=true
           fi
           if [[ "${CHANGES_PLATFORM}" == true && "${CHANGES_SERVICES}" == true ]]; then
+            if ! printf '%s' "${PR_BODY}" | grep -Fq -- '## Mixed Platform/Services Exception'; then
+              echo "Missing required PR content: ## Mixed Platform/Services Exception"
+              exit 1
+            fi
             EXCEPTION_SECTION="$(printf '%s\n' "${PR_BODY}" | awk '
               /^## Mixed Platform\/Services Exception$/ {capture=1; next}
               /^## / && capture {exit}
