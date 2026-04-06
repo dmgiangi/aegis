@@ -23,6 +23,6 @@
     </repositories>
 
     <modules>
-        <module>test-boot-app</module>
+        <module>config-server</module>
     </modules>
 </project>
