@@ -23,7 +23,10 @@
         <java.version>25</java.version>
         <jib-maven-plugin.version>3.5.1</jib-maven-plugin.version>
         <jib.to.image.prefix>ghcr.io/dmgiangi/aegis</jib.to.image.prefix>
+        <aegis.local.image.prefix>aegis</aegis.local.image.prefix>
+        <aegis.local.image.tag>dev</aegis.local.image.tag>
         <aegis.image.name>${project.artifactId}</aegis.image.name>
+        <aegis.jib.target.image>${jib.to.image.prefix}/${aegis.image.name}:${project.version}</aegis.jib.target.image>
         <jib.from.image>eclipse-temurin:25-jre@sha256:a9980cb3777d2b7b0d513800c3debc034c101530b96db4aadccb845f867fca9e</jib.from.image>
     </properties>
 
@@ -103,7 +106,7 @@
                             <image>${jib.from.image}</image>
                         </from>
                         <to>
-                            <image>${jib.to.image.prefix}/${aegis.image.name}:${project.version}</image>
+                            <image>${aegis.jib.target.image}</image>
                         </to>
                         <container>
                             <creationTime>USE_CURRENT_TIMESTAMP</creationTime>
@@ -114,4 +117,30 @@
             </plugins>
         </pluginManagement>
     </build>
+
+    <profiles>
+        <profile>
+            <id>local-dev-image</id>
+            <properties>
+                <aegis.jib.target.image>${aegis.local.image.prefix}/${aegis.image.name}:${aegis.local.image.tag}</aegis.jib.target.image>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.google.cloud.tools</groupId>
+                        <artifactId>jib-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>build-local-dev-image</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>dockerBuild</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
