@@ -15,7 +15,7 @@ Current verification entry points:
 - `mvn -B -f platform/pom.xml clean install` builds and installs platform artifacts.
 - `mvn -B -f services/pom.xml clean install` builds the services reactor.
 - `mvn -B -f testing/pom.xml clean verify` runs the repository-level verification modules.
-- `docker compose up -d` starts the local development stack declared in the repository.
+- `docker compose -f compose.base.yml -f compose.dev.yml up -d` starts the local development stack declared in the repository.
 
 ## Coding Style & Naming Conventions
 

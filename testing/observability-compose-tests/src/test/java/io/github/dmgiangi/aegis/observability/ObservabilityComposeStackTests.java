@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 final class ObservabilityComposeStackTests {
 
     private static final Path REPOSITORY_ROOT = Path.of("..", "..").toAbsolutePath().normalize();
-    private static final Path BASE_COMPOSE_FILE = REPOSITORY_ROOT.resolve("docker-compose.yml");
+    private static final Path BASE_COMPOSE_FILE = REPOSITORY_ROOT.resolve("compose.base.yml");
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))
             .build();

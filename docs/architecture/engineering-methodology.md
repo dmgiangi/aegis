@@ -28,7 +28,7 @@ The architecture imposes a strict three-part structure and rejects the false saf
 
 ### C. Level 3: Holistic End-to-End (E2E) and Chaotic Testing
 - A suite physically and logically decoupled from individual task or microservice repositories.
-- It requires a full environment bootstrap driven by `docker-compose`. E2E tests must support basic **chaos engineering** through containerized `Toxiproxy`. System resilience must be tested by cutting connections, simulating partial blackouts, and requiring damage-limitation metrics such as circuit breaking and back-pressure.
+- It requires a full environment bootstrap driven by the repository compose overlays. E2E tests must support basic **chaos engineering** through containerized `Toxiproxy`. System resilience must be tested by cutting connections, simulating partial blackouts, and requiring damage-limitation metrics such as circuit breaking and back-pressure.
 - Whenever the AI or engineer must add a physical network component to the system, that component must be registered in the compose stack.
 
 ## 3. Definition of Done (Acceptance Criteria for Auto-Generation)
@@ -41,10 +41,10 @@ For an AI-generated user story to be considered complete, meaning a draft PR is 
 - The component's interactions with external systems such as Neo4j, Postgres, Redis, and Redpanda must be validated with `Testcontainers`. No `@MockBean` is allowed on physical infrastructure. Coverage must include both happy paths and failure paths such as timeouts, refused connections, and malformed payloads.
 
 ### Step 3: Integration into Development Docker Compose
-- The new component, or its infrastructure dependency, must be declared and working in the project's local `docker-compose.yml`. The `docker compose up` suite must be green and the component must be reachable before proceeding.
+- The new component, or its infrastructure dependency, must be declared and working in the project's local compose stack. The `docker compose -f compose.base.yml -f compose.dev.yml up -d` suite must be green and the component must be reachable before proceeding.
 
 ### Step 4: E2E Test
-- The holistic E2E suite, decoupled from individual services, bootstraps the full environment through `docker-compose` and validates end-to-end system behavior including the new component. It must include at least one relevant chaos-engineering scenario such as network partitioning or a missing dependency through Toxiproxy.
+- The holistic E2E suite, decoupled from individual services, bootstraps the full environment through the repository compose overlays and validates end-to-end system behavior including the new component. It must include at least one relevant chaos-engineering scenario such as network partitioning or a missing dependency through Toxiproxy.
 
 ### Step 5: Integration into the Monitoring System (Compose)
 - The component must publish its metrics, logs, and traces to the local **OTel Collector** declared in compose. Verification consists of confirming the presence of that data in the local observability backend such as Grafana.
@@ -64,7 +64,7 @@ For an AI-generated user story to be considered complete, meaning a draft PR is 
 ## 4. Local Observability Stack (Development Environment)
 Every developer and every AI auto-generation pipeline operates in a local environment equipped with the full observability stack, **conceptually identical** to production. No component in the dev loop is allowed to remain blind.
 
-The local observability infrastructure is declared in `docker-compose.yml` and includes:
+The local observability infrastructure is declared in `compose.base.yml` and is extended by explicit environment overlays such as `compose.dev.yml`, `compose.test.yml`, and `compose.prodlike.yml`.
 
 - **OpenTelemetry Collector:** receives OTLP reports over gRPC or HTTP from all Aegis services, including Aegis itself through the *Ouroboros Pattern*, and routes them to the proper backends.
 - **Traces -> Tempo:** distributed tracing backend powered by Grafana Tempo. Every request processed by Aegis must be navigable as a span waterfall.
