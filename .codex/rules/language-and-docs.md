@@ -17,8 +17,9 @@ English-only artifacts include:
 
 Documentation rules:
 - Keep contributor guidance concise.
-- Treat the root markdown documents as the canonical architecture and process record.
+- Treat `docs/architecture/` as the canonical long-form architecture and engineering record.
+- Treat `docs/policy/` as the canonical long-form workflow and release policy record.
 - Treat `README.md` as the canonical source for current repository layout, runnable modules, and local commands.
 - Keep `AGENTS.md` focused on contributor guidance and point it to canonical docs instead of duplicating volatile repo-state facts.
-- In architectural root docs, separate current repository state from target architecture and planned or deferred work explicitly.
-- When architectural intent changes, update the root docs first and then align any local rules.
+- In architectural docs, separate current repository state from target architecture and planned or deferred work explicitly.
+- When architectural intent changes, update the canonical docs first and then align any local rules.

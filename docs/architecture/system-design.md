@@ -19,7 +19,7 @@
 Unlike classic reactive patching tools, Aegis-SRE ingests production telemetry (OpenTelemetry), reasons analytically through GraphDB, and intervenes proactively by manipulating both infrastructure (Kubernetes YAML) and native application source code through multi-agent delegation.
 *Carrier-side objective:* demonstrate the ability to design Principal-level AIOps architecture on top of a rigorous Java Enterprise stack under a Zero-Trust operating model.
 
-*(Note: restrictions and choices related to the technology stack, simulation frameworks, and graph database interfaces have been extracted into the dedicated `aegis_tech_stack.md` document to preserve the purity of the application domain in this document.)*
+*(Note: restrictions and choices related to the technology stack, simulation frameworks, and graph database interfaces have been extracted into the dedicated `docs/architecture/tech-stack.md` document to preserve the purity of the application domain in this document.)*
 
 ## 3. Domain-Driven Design (DDD): The Telemetry Stream Consumer
 Moving away from fragile "greedy web server" designs, the Aegis-SRE ingress is a pure **event-driven** perimeter. The system interfaces asynchronously with cluster heartbeats by subscribing to an external event broker populated by edge *OTel Collectors*. Big-data stream consumption is delegated to two primary orchestrators:

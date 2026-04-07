@@ -1,0 +1,34 @@
+# Documentation Ownership
+
+This document defines which file is authoritative for each documentation concern in this repository.
+
+## Human Entry Point
+
+- `README.md`: project overview, current repository status, quick start, and documentation map
+
+## Architecture
+
+- `docs/architecture/system-design.md`: target product architecture and bounded-context design
+- `docs/architecture/engineering-methodology.md`: engineering standards, testing model, and delivery expectations
+- `docs/architecture/tech-stack.md`: approved technologies, constraints, and stack direction
+
+## Policy
+
+- `docs/policy/issue-workflow.md`: issue, branch, pull request, merge, and workflow contract
+- `docs/policy/release-versioning.md`: release trains, tag naming, release order, and versioning policy
+- `docs/policy/documentation-ownership.md`: documentation scope and authority map
+
+## Contributor And Agent Guidance
+
+- `AGENTS.md`: thin repository-specific contributor guidance that points readers and tools to the canonical docs
+- `.codex/rules/`: concise agent-facing enforcement summaries derived from the canonical human docs
+
+## Repository State Facts
+
+- `README.md` owns current repository layout, runnable modules, and quick-start commands.
+- Architecture and policy docs may refer to current state when needed, but they should defer concrete repo-state facts back to `README.md`.
+
+## Decision Rule
+
+- When a documentation topic has one clear owner here, update that canonical file first.
+- Do not maintain duplicate long-form explanations across `README.md`, `AGENTS.md`, policy docs, and `.codex/rules/`.
