@@ -28,6 +28,8 @@ Direct commits to `master` are not part of the workflow.
 - Major test-layer deferrals must be declared explicitly in the pull request.
 - Active governance rules must live in `.codex/rules/` only.
 - Do not introduce or maintain a second active rule tree unless the repository docs explicitly justify the exception first.
+- Generated artifacts, contributor docs, workflow docs, and PR metadata must be written in English.
+- The only standing language exception is the current set of root strategy documents, which may remain in Italian until translated coherently in a dedicated documentation change.
 - A pull request must not modify both `platform/` and `services/` in the same change unless the pull request declares an approved exception.
 
 ## 3. Pull Request Requirements
