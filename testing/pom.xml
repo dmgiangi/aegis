@@ -23,6 +23,7 @@
     </repositories>
 
     <modules>
+        <module>config-server-compose-tests</module>
         <module>infrastructure-compose-tests</module>
         <module>observability-compose-tests</module>
     </modules>
