@@ -18,6 +18,7 @@ The repository currently contains:
 - a first real deployable service in `services/config-server`
 - local compose assets for infrastructure and observability
 - repository-level verification modules for infrastructure, observability, and config-server bootstrap flows
+- shared build logic, reusable internal artifacts, and future non-deployable internal libraries under `platform/`
 
 The full Aegis-SRE runtime described in the architecture docs is still target-state design rather than fully implemented repository functionality.
 

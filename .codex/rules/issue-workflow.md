@@ -8,6 +8,7 @@ Mandatory rules:
 - Open a pull request for every issue, including documentation and rule changes.
 - Use Conventional Commits on the issue branch.
 - Reference the GitHub issue in the pull request.
+- Declare the issue class in the pull request.
 - State which canonical docs were reviewed in the pull request.
 - State whether canonical docs were updated, or explicitly state that no canonical-doc change was required.
 - Complete the pull request checklist before merge.
@@ -37,3 +38,8 @@ Verification gate:
 Mixed `platform/` + `services/` exceptions:
 - Allowed only for repository bootstrap, unsplittable platform compatibility migrations, or emergency fixes that would leave the repository invalid if separated.
 - Any exception must be classified as `platform/high-risk`, justified explicitly in the pull request, and merged only after full required CI is green.
+
+Approved issue classes:
+- `docs/rules`
+- `local-code`
+- `platform/high-risk`

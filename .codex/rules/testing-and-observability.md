@@ -1,6 +1,6 @@
 # Testing And Observability
 
-The repository root markdown documents are the source of truth. This rule summarizes the default expectations for implementation work and how to handle justified exceptions.
+The canonical architecture and policy docs are the source of truth. This rule summarizes the default expectations for implementation work and how to handle justified exceptions.
 
 Default expectations:
 - Write tests together with the feature, not after the fact.

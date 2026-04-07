@@ -12,7 +12,7 @@ This document establishes the rules of engagement for source-code writing, testi
 ## 1. Zero-Trust Coding and Mandatory TDD
 Autonomous agents developing user stories in this repository operate under a Zero-Trust framework. Generated code is not accepted because of prompt eloquence, but because of objective proof of execution.
 - **Test-driven AI:** for every requested feature, the AI must generate the corresponding test class before or together with the application code.
-- **Compilation gate and static analysis:** code that does not pass `mvn clean install` on the first attempt triggers rejection of the feedback loop. The build phase implicitly includes a green **SpotBugs** run: broken patterns such as runtime null pointers and blocking code smells must be intercepted statically at the root in the absence of licensed SAST suites.
+- **Compilation gate and static analysis:** code that does not pass `mvn clean install` on the first attempt triggers rejection of the feedback loop. When static-analysis tooling such as **SpotBugs** is enabled in the build, blocking findings must be intercepted and resolved at the root in the absence of licensed SAST suites.
 - **Dignity and "Behavior Under Test":** testing is not a mere hunt for percentage coverage. Every test method must target a specific behavior in BDD style and **must** contain a Javadoc or structural comment that defines its `Behavior Under Test` unambiguously.
 - **Exhaustive failure coverage:** focusing only on the happy path is explicitly forbidden. The AI must stress boundary conditions and intentionally simulate failures such as network timeouts, invalid payloads, and graceful exits to validate architectural resilience.
 
