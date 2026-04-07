@@ -15,6 +15,8 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Properties;
 import org.junit.jupiter.api.Test;
+import org.neo4j.driver.AuthTokens;
+import org.neo4j.driver.GraphDatabase;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
@@ -60,6 +62,18 @@ final class InfrastructureContainersTests {
                             "--advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092",
                             "--advertise-rpc-addr=localhost:33145")
                     .withExposedPorts(19092, 9644)
+                    .waitingFor(Wait.forListeningPort())
+                    .withStartupTimeout(Duration.ofSeconds(90));
+
+    @Container
+    private static final GenericContainer<?> NEO4J =
+            new GenericContainer<>(DockerImageName.parse("neo4j:5.26.3-community"))
+                    .withEnv(
+                            Map.of(
+                                    "NEO4J_AUTH", "none",
+                                    "NEO4J_ACCEPT_LICENSE_AGREEMENT", "yes",
+                                    "NEO4J_server_default__listen__address", "0.0.0.0"))
+                    .withExposedPorts(7687)
                     .waitingFor(Wait.forListeningPort())
                     .withStartupTimeout(Duration.ofSeconds(90));
 
@@ -115,5 +129,25 @@ final class InfrastructureContainersTests {
         var response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.body()).contains("\"status\":\"ready\"");
+    }
+
+    @Test
+    void neo4jContainerShouldAcceptBoltQueriesWithinTimeout() {
+        // Behavior Under Test:
+        // Neo4j must accept a real Bolt session and answer a trivial Cypher query.
+        assertThat(NEO4J.isRunning()).isTrue();
+
+        var boltUri =
+                "bolt://%s:%d"
+                        .formatted(NEO4J.getHost(), NEO4J.getMappedPort(7687));
+
+        try (var driver = GraphDatabase.driver(boltUri, AuthTokens.none());
+                var session = driver.session()) {
+            var value = session.run("RETURN 1 AS value")
+                    .single()
+                    .get("value")
+                    .asInt();
+            assertThat(value).isEqualTo(1);
+        }
     }
 }
