@@ -141,3 +141,5 @@ Services releases must consume a released platform version, not `-SNAPSHOT`. The
 2. update `services/` to consume platform version `A.B.C`
 3. merge that change
 4. publish `services-vX.Y.Z`
+
+Service releases also re-run `testing/pom.xml` before publishing images so infrastructure and observability regressions remain gated in the release path, not only in pull requests.
