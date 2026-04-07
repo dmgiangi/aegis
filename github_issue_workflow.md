@@ -8,12 +8,13 @@ Every change must start from a tracked GitHub issue and follow this sequence:
 
 1. Create a branch from `master` named `issue-<id>-<slug>`.
 2. Update root source-of-truth docs and active Codex rules first when the issue changes architecture, workflow, stack, or development policy.
-3. Implement the change on the issue branch using small coherent commits.
-4. Verify locally before opening or updating the pull request.
-5. Open a pull request targeting `master`.
-6. Wait for the required build and test checks to pass.
-7. Merge by rebase merge only.
-8. Close the issue after merge.
+3. Update `README.md` and `AGENTS.md` in the same change when repository shape, runnable modules, local commands, or canonical ownership become stale.
+4. Implement the change on the issue branch using small coherent commits.
+5. Verify locally before opening or updating the pull request.
+6. Open a pull request targeting `master`.
+7. Wait for the required build and test checks to pass.
+8. Merge by rebase merge only.
+9. Close the issue after merge.
 
 Direct commits to `master` are not part of the workflow.
 
