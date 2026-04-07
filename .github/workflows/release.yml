@@ -162,6 +162,12 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Verify testing reactor
+        if: hashFiles('testing/pom.xml') != ''
+        run: |
+          set -euo pipefail
+          mvn -B -f testing/pom.xml clean verify
+
       - name: Verify services reactor with release version
         run: |
           set -euo pipefail

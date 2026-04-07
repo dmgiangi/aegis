@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.net.HttpURLConnection;
 import java.net.Socket;
 import java.net.URI;
+import java.net.http.HttpHeaders;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -70,6 +71,7 @@ final class ObservabilityComposeStackTests {
         assertHttpStatus("http://127.0.0.1:%s/-/healthy".formatted(OBSERVABILITY_PORTS.get("AEGIS_PROMETHEUS_PORT")), 200);
         assertHttpStatus("http://127.0.0.1:%s/ready".formatted(OBSERVABILITY_PORTS.get("AEGIS_LOKI_PORT")), 200);
         assertHttpStatus("http://127.0.0.1:%s/ready".formatted(OBSERVABILITY_PORTS.get("AEGIS_TEMPO_PORT")), 200);
+        assertGrafanaDatasourcesProvisioned();
         try (var socket = new Socket("127.0.0.1", Integer.parseInt(OBSERVABILITY_PORTS.get("AEGIS_OTEL_GRPC_PORT")))) {
             assertThat(socket.isConnected()).isTrue();
         }
@@ -78,17 +80,49 @@ final class ObservabilityComposeStackTests {
                 .isIn(HttpURLConnection.HTTP_OK, HttpURLConnection.HTTP_NOT_FOUND, HttpURLConnection.HTTP_BAD_METHOD);
     }
 
+    private static void assertGrafanaDatasourcesProvisioned() throws Exception {
+        var response = fetchResponse(
+                "http://127.0.0.1:%s/api/datasources".formatted(OBSERVABILITY_PORTS.get("AEGIS_GRAFANA_PORT")),
+                basicAuthHeaders("admin", "admin"));
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body())
+                .contains("\"name\":\"Prometheus\"")
+                .contains("\"name\":\"Loki\"")
+                .contains("\"name\":\"Tempo\"");
+    }
+
     private static void assertHttpStatus(String url, int expectedStatus) throws Exception {
         assertThat(fetchStatusCode(url)).isEqualTo(expectedStatus);
     }
 
     private static int fetchStatusCode(String url) throws Exception {
-        var request = HttpRequest.newBuilder()
+        return fetchResponse(url, HttpHeaders.of(Map.of(), (left, right) -> true)).statusCode();
+    }
+
+    private static HttpResponse<String> fetchResponse(String url, HttpHeaders headers) throws Exception {
+        var requestBuilder = HttpRequest.newBuilder()
                 .GET()
                 .timeout(Duration.ofSeconds(5))
-                .uri(URI.create(url))
-                .build();
-        return HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
+                .uri(URI.create(url));
+        var flattenedHeaders = flattenHeaders(headers);
+        if (flattenedHeaders.length > 0) {
+            requestBuilder.headers(flattenedHeaders);
+        }
+        return HTTP_CLIENT.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private static String[] flattenHeaders(HttpHeaders headers) {
+        return headers.map()
+                .entrySet()
+                .stream()
+                .flatMap(entry -> entry.getValue().stream().flatMap(value -> java.util.stream.Stream.of(entry.getKey(), value)))
+                .toArray(String[]::new);
+    }
+
+    private static HttpHeaders basicAuthHeaders(String username, String password) {
+        var token = java.util.Base64.getEncoder()
+                .encodeToString((username + ":" + password).getBytes(StandardCharsets.UTF_8));
+        return HttpHeaders.of(Map.of("Authorization", java.util.List.of("Basic " + token)), (left, right) -> true);
     }
 
     private static void runCompose(String... args) throws Exception {
