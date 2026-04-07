@@ -97,8 +97,9 @@ final class ConfigServerComposeStackTests {
                 "services/pom.xml",
                 "-pl",
                 "config-server",
-                "jib:dockerBuild",
-                "-Djib.to.image=aegis/config-server:dev");
+                "-P",
+                "local-dev-image",
+                "package");
     }
 
     private static void runCompose(String... args) throws Exception {
