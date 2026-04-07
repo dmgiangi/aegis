@@ -1,73 +1,71 @@
 # Aegis-SRE: Development Methodologies & Automation Guidelines
 
-> Language status: this canonical strategy document is temporarily maintained in Italian under the repository language policy defined in `.codex/rules/language-and-docs.md`.
-
-Questo documento stabilisce le regole d'ingaggio per la scrittura, il testing e l'accettazione del codice sorgente. È stato concepito specificamente per rendere il progetto **AIOps-Ready**, permettendo alle pipeline AI (es. Claude Code o Agent custom) di operare autonomamente nello stack Java 25 / Spring Boot 4 garantendo un livello di affidabilità "Zero-Defects".
+This document establishes the rules of engagement for source-code writing, testing, and acceptance. It was designed specifically to make the project **AIOps-ready**, allowing AI pipelines such as Claude Code or custom agents to operate autonomously on the Java 25 / Spring Boot 4 stack while guaranteeing a "zero-defects" level of reliability.
 
 ---
 
-## 1. Zero-Trust Coding & TDD Obbligatorio
-Gli Agenti Autonomi che sviluppano le User Stories su questo repository operano in un framework "Zero-Trust". Il codice generato non è accettato sulla base dell'eloquenza del prompt, ma sulla prova oggettiva di esecuzione.
-- **Test-Driven AI:** Per ogni feature richiesta, l'AI deve generare la classe di Test corrispondente PRIMA o INSIEME al codice applicativo. 
-- **Compilation Gate & Static Analysis:** Il codice che non supererà un `mvn clean install` al primo colpo provocherà il rigetto del feedback loop. Il phase di build include implicitamente l'esecuzione "verde" di **SpotBugs**: i pattern fallaci (null pointers a runtime, code smells bloccanti) devono essere intercettati staticamente alla radice in mancanza di suite SAST licenziate.
-- **Dignità e "Behavior Under Test":** Il test non è una mera caccia alla copertura percentuale. Ogni metodo di test deve essere dedicato a testare un comportamento specifico (BDD-style) e **deve obbligatoriamente** contenere un commento Javadoc/strutturale che ne definisce univocamente il `Behavior Under Test`.
-- **Esaustività del Fallimento:** Si vieta rigidamente il focus sul solo "Happy Path". L'AI deve stressare le Boundary Conditions e simulare intenzionalmente i fallimenti (Network Timeout, Invalid Payload, Graceful Exit) per validare la solidità architetturale.
+## 1. Zero-Trust Coding and Mandatory TDD
+Autonomous agents developing user stories in this repository operate under a Zero-Trust framework. Generated code is not accepted because of prompt eloquence, but because of objective proof of execution.
+- **Test-driven AI:** for every requested feature, the AI must generate the corresponding test class before or together with the application code.
+- **Compilation gate and static analysis:** code that does not pass `mvn clean install` on the first attempt triggers rejection of the feedback loop. The build phase implicitly includes a green **SpotBugs** run: broken patterns such as runtime null pointers and blocking code smells must be intercepted statically at the root in the absence of licensed SAST suites.
+- **Dignity and "Behavior Under Test":** testing is not a mere hunt for percentage coverage. Every test method must target a specific behavior in BDD style and **must** contain a Javadoc or structural comment that defines its `Behavior Under Test` unambiguously.
+- **Exhaustive failure coverage:** focusing only on the happy path is explicitly forbidden. The AI must stress boundary conditions and intentionally simulate failures such as network timeouts, invalid payloads, and graceful exits to validate architectural resilience.
 
-## 2. Piramide dell'Ambiente di Testing e (No-Mock Policy)
-L'architettura impone una tripartizione draconiana e aborrisce la "falsa sicurezza" dei mock infrastrutturali ai livelli superiori:
+## 2. Testing Environment Pyramid and No-Mock Policy
+The architecture imposes a strict three-part structure and rejects the false safety of infrastructure mocks at higher levels:
 
-### A. Livello 1: Unit Testing
-- Limitato alla validazione della complessa logica matematica o algoritmica all'interno dei layer puri (es. `SlaEscalationPolicy`, `TopologyDepthPolicy`) usando `JUnit 5`. Permesso l'uso di mock (`Mockito`) unicamente per astrarre porte logiche verso strati superiori.
+### A. Level 1: Unit Testing
+- Limited to validation of complex mathematical or algorithmic logic inside pure layers such as `SlaEscalationPolicy` and `TopologyDepthPolicy`, using `JUnit 5`. Mocking with `Mockito` is allowed only to abstract logical ports toward upper layers.
 
-### B. Livello 2: Integration Testing (No-Mock Policy)
-- Quando le Entità parlano col mondo esterno. È imperativo **non** usare `@MockBean` per Database (JGraphT/Neo4j), code o protocolli OTel.
-- **Testcontainers come Unico Standard:** Ogni integration test deve auto-istanziare i propri dipartimenti fisici usando `Testcontainers`. L'AI Code-Gen deve usare Testcontainers per simulare Database Locali o WireMock per API REST esterne.
+### B. Level 2: Integration Testing (No-Mock Policy)
+- When entities talk to the outside world, it is imperative **not** to use `@MockBean` for databases (JGraphT/Neo4j), queues, or OTel protocols.
+- **Testcontainers as the only standard:** every integration test must instantiate its own physical dependencies using `Testcontainers`. AI code generation must use Testcontainers for local databases or WireMock for external REST APIs.
 
-### C. Livello 3: End-To-End (E2E) Olistico e Chaotic Testing
-- Una suite fisicamente e logicamente disaccoppiata dai repository dei singoli task/micro-servizi.
-- Richiede un "Full Environment Bootstrap" pilotato via `docker-compose`. I test E2E devono necessariamente supportare rudimenti di **Chaos Engineering** (tramite `Toxiproxy` containerizzato). La solidità del sistema va testata asportando connessioni simulando blackout parziali ed esigendo metriche di limitazione del danno (Circuit Breaking, Back-Pressure).
-- Qualora l'AI o l'ingegnere debba aggiungere un componente di rete fisica a sistema, questo deve essere censito nel compose.
+### C. Level 3: Holistic End-to-End (E2E) and Chaotic Testing
+- A suite physically and logically decoupled from individual task or microservice repositories.
+- It requires a full environment bootstrap driven by `docker-compose`. E2E tests must support basic **chaos engineering** through containerized `Toxiproxy`. System resilience must be tested by cutting connections, simulating partial blackouts, and requiring damage-limitation metrics such as circuit breaking and back-pressure.
+- Whenever the AI or engineer must add a physical network component to the system, that component must be registered in the compose stack.
 
-## 3. Definition of Done (Acceptance Criteria per Auto-Generation)
-Affinché una User Story generata dall'AI si consideri completa (Draft PR pronta per l'umano), deve superare **tutti e sei** i seguenti step in sequenza obbligatoria:
+## 3. Definition of Done (Acceptance Criteria for Auto-Generation)
+For an AI-generated user story to be considered complete, meaning a draft PR is ready for human review, it must pass **all six** of the following steps in mandatory sequence:
 
 ### Step 1: Unit Testing
-- Le logiche algoritmiche pure del componente (Aggregate Roots, Policy, Mappers) devono essere validate con `JUnit 5`. Copertura minima **85%** su questi layer. Ogni test espone un `Behavior Under Test` come commento Javadoc obbligatorio.
+- The component's pure algorithmic logic such as aggregate roots, policies, and mappers must be validated with `JUnit 5`. Minimum coverage is **85%** in these layers. Every test exposes a `Behavior Under Test` through a mandatory Javadoc comment.
 
 ### Step 2: Integration Testing (No-Mock Policy)
-- Le interazioni del componente con sistemi esterni (Neo4j, Postgres, Redis, Redpanda) devono essere validate con `Testcontainers`. Nessun `@MockBean` sull'infrastruttura fisica. Devono coprire sia gli happy-path che i failure-path (timeout, connessione rifiutata, payload malformato).
+- The component's interactions with external systems such as Neo4j, Postgres, Redis, and Redpanda must be validated with `Testcontainers`. No `@MockBean` is allowed on physical infrastructure. Coverage must include both happy paths and failure paths such as timeouts, refused connections, and malformed payloads.
 
-### Step 3: Integrazione nel Docker Compose di Sviluppo
-- Il nuovo componente (o la sua dipendenza infrastrutturale) deve essere dichiarato e funzionante nel file `docker-compose.yml` locale del progetto. La suite `docker compose up` deve risultare verde e il componente raggiungibile prima di procedere.
+### Step 3: Integration into Development Docker Compose
+- The new component, or its infrastructure dependency, must be declared and working in the project's local `docker-compose.yml`. The `docker compose up` suite must be green and the component must be reachable before proceeding.
 
 ### Step 4: E2E Test
-- La suite E2E olistica (disaccoppiata dai singoli servizi) esegue un bootstrap completo dell'ambiente via `docker-compose` e verifica il comportamento del sistema end-to-end includendo il nuovo componente. Deve includere almeno uno scenario di Chaos Engineering rilevante (simulazione rete tagliata o dipendenza assente via Toxiproxy).
+- The holistic E2E suite, decoupled from individual services, bootstraps the full environment through `docker-compose` and validates end-to-end system behavior including the new component. It must include at least one relevant chaos-engineering scenario such as network partitioning or a missing dependency through Toxiproxy.
 
-### Step 5: Integrazione nel Sistema di Monitoring (Compose)
-- Il componente deve pubblicare le sue metriche, log e tracce verso l'**OTel Collector** locale dichiarato nel Compose. La verifica consiste nel confermare la presenza dei dati nel backend di osservabilità locale (Grafana).
+### Step 5: Integration into the Monitoring System (Compose)
+- The component must publish its metrics, logs, and traces to the local **OTel Collector** declared in compose. Verification consists of confirming the presence of that data in the local observability backend such as Grafana.
 
-### Step 6: Validazione Dashboard Grafana
-- Almeno una panel Grafana (Trace, Log o Metric) deve evidenziare il comportamento del nuovo componente. Questo impedisce la consegna di componenti architetturalmente "ciechi" alla piattaforma di monitoraggio.
+### Step 6: Grafana Dashboard Validation
+- At least one Grafana panel for traces, logs, or metrics must highlight the behavior of the new component. This prevents delivery of architecturally "blind" components to the monitoring platform.
 
 ### A. Code Quality & Standards
-- Sviluppo in Java nativo moderno (no boilerplate legacy). 
-- **Immutability by Default:** I modelli logici (Aggregate, DTO, Eventi) devono essere scritti come `Java Record` o classi a campi `final`. È imperativo il divieto di riassegnare variabili a runtime. Le marginali eccezioni derivate da ottimizzazioni prestazionali (GC-overhead) necessitano di stringente documentazione del codice a motivazione della falla.
-- **Determinismo delle Dipendenze:** L'Agent AI ha il divieto assoluto di allocare numeri di versione fluttuanti o librerie allucinate ai file `pom.xml`. Ogni strumento annesso deve dipendere da Bill of Materials (`BOM`) pre-impostati centralmente per arginare conflitti Supply-Chain.
-- Nessun log invasivo: uso esclusivo delle astrazioni di Logging strutturato (es. SLF4J / Logback) con chiari livelli (TRACE, DEBUG, INFO).
-- Classi di dominio 100% "Framework-Agnostic", estraniando le annotazioni Spring Boot relegate ai layer d'ingresso o persistenza.
+- Modern native Java development only, with no legacy boilerplate.
+- **Immutability by default:** logical models such as aggregates, DTOs, and events must be written as `Java Record` or classes with `final` fields. Variable reassignment at runtime is prohibited. Rare exceptions derived from performance optimizations such as GC overhead require strict code documentation explaining the breach.
+- **Dependency determinism:** the AI agent is absolutely forbidden from allocating floating version numbers or hallucinated libraries inside `pom.xml` files. Every supporting tool must depend on centrally preconfigured bill of materials (`BOM`) entries to prevent supply-chain conflicts.
+- No invasive logging: use only structured logging abstractions such as SLF4J / Logback with clear levels like TRACE, DEBUG, and INFO.
+- Domain classes must remain 100% framework-agnostic, keeping Spring Boot annotations confined to ingress and persistence layers.
 
 ---
 
-## 4. Stack di Osservabilità Locale (Development Environment)
-Ogni sviluppatore e ogni pipeline di auto-generazione AI opera su un ambiente locale dotato di pieno stack osservabilità, **identico concettualmente** a quello di produzione. Non esistono componenti "blind" nel dev loop.
+## 4. Local Observability Stack (Development Environment)
+Every developer and every AI auto-generation pipeline operates in a local environment equipped with the full observability stack, **conceptually identical** to production. No component in the dev loop is allowed to remain blind.
 
-L'infrastruttura di osservabilità locale è dichiarata nel `docker-compose.yml` e include:
+The local observability infrastructure is declared in `docker-compose.yml` and includes:
 
-- **OpenTelemetry Collector:** Riceve le segnalazioni OTLP (gRPC o HTTP) da tutti i servizi Aegis (incluso Aegis stesso, via *Ouroboros Pattern*) e le fa transitare verso i backend appropriati.
-- **Traces → Tempo:** Backend di tracciamento distribuito (Grafana Tempo). Ogni richiesta elaborata da Aegis è navigabile come span waterfall.
-- **Logs → Loki:** Aggregatore di log strutturati (Grafana Loki). I log SLF4J/Logback convergono qui con labeling automatico.
-- **Metrics → Prometheus:** Grafana Prometheus scrapa i Micrometer endpoints (`/actuator/prometheus`) di ogni servizio per costruire le time-series.
-- **Dashboard → Grafana:** Unico punto di osservazione visivo. Deve esporre almeno: latenza di processing dei Topic Kafka, stato della State Machine dei Problem (OPEN/SILENT/RESOLVED), Token Budget AI esaurito, lag dei Consumer.
+- **OpenTelemetry Collector:** receives OTLP reports over gRPC or HTTP from all Aegis services, including Aegis itself through the *Ouroboros Pattern*, and routes them to the proper backends.
+- **Traces -> Tempo:** distributed tracing backend powered by Grafana Tempo. Every request processed by Aegis must be navigable as a span waterfall.
+- **Logs -> Loki:** structured-log aggregator powered by Grafana Loki. SLF4J and Logback logs converge here with automatic labeling.
+- **Metrics -> Prometheus:** Grafana Prometheus scrapes each service's Micrometer endpoints at `/actuator/prometheus` to build time-series data.
+- **Dashboard -> Grafana:** the single visual observation point. It must expose at least Kafka topic processing latency, `Problem` state-machine status (`OPEN`, `SILENT`, `RESOLVED`), exhausted AI token budget, and consumer lag.
 
 ---
-*L'Agent AI incaricato di eseguire una Story prenderà questo file come vincolo assoluto per i suoi loop operativi.*
+*The AI agent assigned to execute a story must treat this file as an absolute constraint for its operating loops.*

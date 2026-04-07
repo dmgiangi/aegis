@@ -19,7 +19,7 @@ Planned implementation standards are already defined:
 
 ## Coding Style & Naming Conventions
 
-Write all generated artifacts, contributor docs, workflow docs, and governance rules in English. The only documented language exception is the current set of root strategy documents (`aegis_sre_design.md`, `aegis_development_methodologies.md`, and `aegis_tech_stack.md`), which may remain in Italian until a dedicated translation change replaces them coherently. For planned Java code, prefer immutable models, framework-agnostic domain classes, structured logging through SLF4J/Logback, and BOM-managed dependencies. Follow the approved stack in `aegis_tech_stack.md`; avoid unapproved libraries, floating versions, or reactive WebFlux/Reactor patterns.
+Write all generated artifacts, contributor docs, workflow docs, governance rules, and canonical root documents in English. For planned Java code, prefer immutable models, framework-agnostic domain classes, structured logging through SLF4J/Logback, and BOM-managed dependencies. Follow the approved stack in `aegis_tech_stack.md`; avoid unapproved libraries, floating versions, or reactive WebFlux/Reactor patterns.
 
 ## Testing Guidelines
 
