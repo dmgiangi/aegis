@@ -13,6 +13,7 @@ This repository now includes the initial Maven workspace bootstrap for issue `#2
 - `docker-compose.override.yml`: local application-service overlay that binds Jib-built dev images into the compose stack
 - `docker/observability`: OTel Collector, Grafana, Loki, Tempo, and Prometheus configuration assets
 - `testing/pom.xml`: reactor for repository-level test harnesses
+- `testing/config-server-compose-tests`: compose-backed verification for the local `config-server` image and bootstrap flow
 - `testing/infrastructure-compose-tests`: Testcontainers verification for the local infrastructure dependencies
 - `testing/observability-compose-tests`: isolated collector and compose-backed observability verification
 - `services/config-server`: centralized Spring Cloud Config Server and first real deployable service
@@ -72,6 +73,12 @@ Run the dedicated testing reactor for infrastructure-level verification:
 
 ```bash
 mvn -B -f testing/pom.xml clean verify
+```
+
+Run the compose-backed `config-server` verification module in isolation:
+
+```bash
+mvn -B -f testing/pom.xml -pl config-server-compose-tests test
 ```
 
 Build the Config Server dev image for local compose usage:
