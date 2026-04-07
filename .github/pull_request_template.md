@@ -12,6 +12,14 @@
 
 -
 
+## Canonical Docs Reviewed
+
+- None.
+
+## Canonical-Doc Update
+
+- No canonical-doc change required.
+
 ## Verification
 
 - Local checks run:
@@ -28,6 +36,6 @@
 ## Self-Review Checklist
 
 - [ ] I reviewed my own changes.
-- [ ] I aligned source-of-truth docs and mirrored rules where required.
+- [ ] I reviewed and updated canonical docs and `.codex/rules/` where required.
 - [ ] I documented any deferred checks with rationale.
 - [ ] My commit messages follow Conventional Commits.
