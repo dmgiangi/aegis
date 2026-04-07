@@ -4,6 +4,16 @@
 
 ---
 
+## Document Status Model
+- **Current repository state:** the repository currently contains the Maven workspace bootstrap, local compose assets, observability configuration, and a first real `config-server` service.
+- **Target architecture:** unless a section says otherwise, the design in this document describes the intended Aegis-SRE production architecture rather than functionality that already exists in the repository today.
+- **Planned or deferred work:** capabilities that still need implementation should be treated as planned even when they are described in present tense for architectural clarity.
+
+## Current State Summary
+- The repository does **not** yet implement the full Aegis-SRE runtime described below.
+- The currently implemented assets are the shared platform modules, the `config-server` service, local infrastructure and observability compose stacks, and repository-level verification modules.
+- Components such as the telemetry ingestion engine, graph correlation core, remediation agents, and escalation workflows remain target-state architecture.
+
 ## 1. Product Vision and Objective
 **Aegis-SRE** is an autonomous Software Engineer/SRE focused on cloud-native production environments.
 Unlike classic reactive patching tools, Aegis-SRE ingests production telemetry (OpenTelemetry), reasons analytically through GraphDB, and intervenes proactively by manipulating both infrastructure (Kubernetes YAML) and native application source code through multi-agent delegation.
@@ -79,3 +89,7 @@ In large enterprises, adapting CI/CD pipelines to expose ideal telemetry across 
 - **Absence as an active problem:** the misconfiguration violation is formally injected into the system as a low-severity `ProblemOpenedEvent`.
 - **Proposed resolution:** the `RemediationEngine` wakes up to process a problem of architecture rather than code. Using OCI registry metadata or textual patterns, it identifies the true orphan Git repository. It then instantiates a *Proposal* presented by the `EscalationGateway` to the human over Slack or Jira: *"I identified 'payment-legacy' as missing metadata. If it suffered an outage I would be blind. Do you want me to open a pull request in your infrastructure-as-code branch to inject the correct annotation?"*
 This mechanism raises Aegis-SRE to a standard of absolute self-maintenance, forcing product teams toward architectural compliance without ever remaining hostage to a cold start.
+
+## Planned and Deferred Notes
+- Full implementation of the bounded contexts and runtime services described in this document is still pending.
+- The document should be read as target-state architecture until individual capabilities appear in `README.md` as implemented repository assets.
