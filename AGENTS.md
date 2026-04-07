@@ -2,20 +2,20 @@
 
 ## Project Structure & Module Organization
 
-This repository is documentation-first. The root markdown files are the source of truth: `aegis_sre_design.md` defines product and architecture, `aegis_development_methodologies.md` defines engineering and testing expectations, and `aegis_tech_stack.md` defines the approved stack. Research material lives in `analisys/`. Active repository governance rules live in `.codex/rules/`.
-
-There is no application `src/`, `test/`, or `docker-compose.yml` yet. For now, contributors should treat documentation updates as the primary change type and align future implementation work to the root docs before adding code.
+This repository combines canonical documentation with an active Maven workspace. `README.md` is the canonical source for the current repository layout, runnable modules, and local commands. The root markdown files remain the source of truth for product architecture (`aegis_sre_design.md`), engineering and testing expectations (`aegis_development_methodologies.md`), and the approved stack (`aegis_tech_stack.md`). Research material lives in `analisys/`. Active repository governance rules live in `.codex/rules/`.
 
 ## Build, Test, and Development Commands
 
-Current work is repository analysis and documentation review:
+Use the current repository layout and command set from `README.md` for day-to-day work. Common inspection commands:
 - `rg --files` lists the tracked files quickly.
 - `sed -n '1,160p' aegis_sre_design.md` inspects the main architecture doc.
 - `git log --oneline -n 10` shows the commit style used so far.
 
-Planned implementation standards are already defined:
-- `mvn clean install` will be the main Java build, test, and verification gate.
-- `docker compose up` will be the expected local environment bootstrap once runtime assets are added.
+Current verification entry points:
+- `mvn -B -f platform/pom.xml clean install` builds and installs platform artifacts.
+- `mvn -B -f services/pom.xml clean install` builds the services reactor.
+- `mvn -B -f testing/pom.xml clean verify` runs the repository-level verification modules.
+- `docker compose up -d` starts the local development stack declared in the repository.
 
 ## Coding Style & Naming Conventions
 
