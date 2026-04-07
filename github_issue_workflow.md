@@ -41,12 +41,19 @@ Every pull request must include:
 - the GitHub issue reference
 - the issue class
 - a short summary of the change
+- the canonical docs reviewed for this change
 - the verification performed
+- any canonical-doc update performed, or an explicit statement that no canonical-doc change was required
 - any `platform/` + `services/` exception rationale when both trees change
 - any deferred checks with rationale
 - a completed self-review checklist
 
 The policy check enforces the presence of the required sections, but it should not fail solely because equivalent checklist wording differs from the template. The only section that is conditionally required is the mixed-scope exception section, which is mandatory only when a pull request changes both `platform/` and `services/`.
+
+Canonical-doc review guidance:
+- Repository shape, runnable modules, local commands, or canonical ownership changes: review `README.md` and `AGENTS.md`.
+- Architecture, process, testing, or stack contract changes: review the relevant root docs plus `.codex/rules/` and this workflow document when the workflow contract changes.
+- If no canonical document changes are needed, the pull request must say so explicitly instead of leaving the review scope implicit.
 
 The approved issue classes are:
 

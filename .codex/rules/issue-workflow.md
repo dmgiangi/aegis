@@ -8,6 +8,8 @@ Mandatory rules:
 - Open a pull request for every issue, including documentation and rule changes.
 - Use Conventional Commits on the issue branch.
 - Reference the GitHub issue in the pull request.
+- State which canonical docs were reviewed in the pull request.
+- State whether canonical docs were updated, or explicitly state that no canonical-doc change was required.
 - Complete the pull request checklist before merge.
 - Wait for all required GitHub checks to be green before merge.
 - Merge into `master` by rebase merge only.
@@ -18,6 +20,11 @@ Documentation gate:
 - Update root source-of-truth docs and active Codex rules before implementation when the issue changes architecture, workflow, stack, or development policy.
 - When repository shape, runnable modules, local commands, or canonical ownership change, update `README.md` and `AGENTS.md` in the same change if they become stale.
 - When architectural docs mix implemented behavior with target-state design, add explicit current-state, target-state, or planned-status sectioning in the same change.
+
+Canonical-doc review map:
+- Review `README.md` and `AGENTS.md` for repository-shape, runnable-module, local-command, or ownership changes.
+- Review the relevant root docs for architecture, methodology, or stack changes.
+- Review `github_issue_workflow.md` together with `.codex/rules/issue-workflow.md` when the issue workflow contract changes.
 
 Governance rule:
 - Keep `.codex/rules/` as the only active repository rule tree.
