@@ -1,13 +1,12 @@
-# Rule Mirroring
+# Rule Authority
 
-The `.codex/rules/` and `.agents/rules/` directories must remain synchronized.
+The `.codex/rules/` directory is the only active repository rule source.
 
-Mirroring requirements:
-- If a rule file is created in one directory, create the same rule file in the other directory.
-- If a rule file is updated in one directory, apply the same update in the other directory.
-- If a rule file is deleted from one directory, delete the matching rule file from the other directory.
-- Keep filenames and rule intent aligned across both directories.
+Authority requirements:
+- Create, update, and delete active governance rules only in `.codex/rules/`.
+- Do not maintain mirrored copies of active rules in `.agents/` or any other parallel rule tree.
+- If a second rule tree is ever required, document the reason in the root workflow docs before introducing it.
 
 Decision rule:
-- Do not leave the two rule directories in a partially mirrored state.
-- When changing rules, treat the mirrored update as part of the same logical change.
+- Treat duplicate active rule trees as repository drift that must be removed.
+- Reject changes that reintroduce mirrored rule maintenance without an explicit documented exception.

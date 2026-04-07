@@ -15,7 +15,11 @@ Mandatory rules:
 - Do not modify both `platform/` and `services/` in the same pull request unless the pull request declares an approved exception.
 
 Documentation gate:
-- Update root source-of-truth docs and mirrored rules before implementation when the issue changes architecture, workflow, stack, or development policy.
+- Update root source-of-truth docs and active Codex rules before implementation when the issue changes architecture, workflow, stack, or development policy.
+
+Governance rule:
+- Keep `.codex/rules/` as the only active repository rule tree.
+- Do not introduce mirrored or duplicate active rule directories unless the repository docs are updated first with a documented reason.
 
 Verification gate:
 - Perform local verification before opening or updating the pull request.
