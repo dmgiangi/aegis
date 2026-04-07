@@ -4,6 +4,11 @@ This document establishes the rules of engagement for source-code writing, testi
 
 ---
 
+## Document Status Model
+- **Current repository state:** the repository already applies these rules to the modules that exist today, especially the shared Maven workspace, the `config-server` service, and repository-level verification modules.
+- **Target engineering standard:** many requirements in this document describe the full target standard for future feature work, not a claim that every layer already exists in implemented form today.
+- **Planned or deferred work:** when a testing or observability layer is not yet present for a capability, treat it as an implementation backlog item rather than an implied current asset.
+
 ## 1. Zero-Trust Coding and Mandatory TDD
 Autonomous agents developing user stories in this repository operate under a Zero-Trust framework. Generated code is not accepted because of prompt eloquence, but because of objective proof of execution.
 - **Test-driven AI:** for every requested feature, the AI must generate the corresponding test class before or together with the application code.
@@ -69,3 +74,7 @@ The local observability infrastructure is declared in `docker-compose.yml` and i
 
 ---
 *The AI agent assigned to execute a story must treat this file as an absolute constraint for its operating loops.*
+
+## Planned and Deferred Notes
+- Compose-backed infrastructure and observability verification exist today in the repository, but the complete end-state testing pyramid remains broader than the currently implemented modules.
+- Where future feature work introduces new components, this document defines the target verification bar that those changes must satisfy or explicitly defer.
