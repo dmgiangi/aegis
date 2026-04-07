@@ -48,7 +48,7 @@ Every pull request must include:
 - any deferred checks with rationale
 - a completed self-review checklist
 
-The policy check enforces the presence of the required sections, but it should not fail solely because equivalent checklist wording differs from the template. The only section that is conditionally required is the mixed-scope exception section, which is mandatory only when a pull request changes both `platform/` and `services/`.
+The pull request template defines the expected sections for contributors. Any future automated policy check should enforce the presence of those sections without failing solely because equivalent checklist wording differs from the template. The only section that is conditionally required is the mixed-scope exception section, which is mandatory only when a pull request changes both `platform/` and `services/`.
 
 Canonical-doc review guidance:
 - Repository shape, runnable modules, local commands, or canonical ownership changes: review `README.md` and `AGENTS.md`.
