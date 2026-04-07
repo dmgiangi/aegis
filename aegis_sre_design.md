@@ -1,5 +1,7 @@
 # Aegis-SRE: System Design & Product Requirements Document (PRD)
 
+> Language status: this canonical strategy document is temporarily maintained in Italian under the repository language policy defined in `.codex/rules/language-and-docs.md`.
+
 *Questo documento rappresenta la singola fonte di verità dell'architettura e delle scelte di design del progetto. Verrà iterativamente sfidato e aggiornato prima di essere dato in pasto all'LLM per la scomposizione in Epiche e Storie (Backlog).*
 
 ---
