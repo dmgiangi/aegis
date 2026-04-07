@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 final class ConfigServerComposeStackTests {
 
     private static final Path REPOSITORY_ROOT = Path.of("..", "..").toAbsolutePath().normalize();
-    private static final Path BASE_COMPOSE_FILE = REPOSITORY_ROOT.resolve("docker-compose.yml");
-    private static final Path OVERRIDE_COMPOSE_FILE = REPOSITORY_ROOT.resolve("docker-compose.override.yml");
+    private static final Path BASE_COMPOSE_FILE = REPOSITORY_ROOT.resolve("compose.base.yml");
+    private static final Path TEST_COMPOSE_FILE = REPOSITORY_ROOT.resolve("compose.test.yml");
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))
             .build();
@@ -109,7 +109,7 @@ final class ConfigServerComposeStackTests {
         command.add("-f");
         command.add(BASE_COMPOSE_FILE.toString());
         command.add("-f");
-        command.add(OVERRIDE_COMPOSE_FILE.toString());
+        command.add(TEST_COMPOSE_FILE.toString());
         command.add("--env-file");
         command.add(composeEnvFile.toString());
         for (String arg : args) {

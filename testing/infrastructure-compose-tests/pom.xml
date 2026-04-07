@@ -13,7 +13,7 @@
     <artifactId>aegis-infrastructure-compose-tests</artifactId>
     <version>${revision}</version>
     <name>Aegis Infrastructure Compose Tests</name>
-    <description>Infrastructure verification tests for the local docker-compose stack.</description>
+    <description>Infrastructure verification tests for the local compose base stack.</description>
 
     <dependencies>
         <dependency>
