@@ -1,6 +1,14 @@
 # Aegis-SRE Maven Workspace
 
-This repository now includes the initial Maven workspace bootstrap for issue `#28`.
+This repository contains the active Aegis-SRE workspace: canonical root strategy documents, a Maven multi-module layout under `platform/`, `services/`, and `testing/`, plus local compose assets for infrastructure and observability.
+
+Canonical ownership:
+- `README.md`: current repository layout, runnable modules, and local development commands
+- `AGENTS.md`: contributor workflow and repository-specific guardrails
+- `aegis_sre_design.md`: product and target architecture
+- `aegis_development_methodologies.md`: engineering and testing expectations
+- `aegis_tech_stack.md`: approved stack and technology choices
+- `github_issue_workflow.md`: issue, branch, PR, and merge workflow
 
 ## Layout
 
@@ -17,7 +25,7 @@ This repository now includes the initial Maven workspace bootstrap for issue `#2
 - `testing/infrastructure-compose-tests`: Testcontainers verification for the local infrastructure dependencies
 - `testing/observability-compose-tests`: isolated collector and compose-backed observability verification
 - `services/config-server`: centralized Spring Cloud Config Server and first real deployable service
-- `libraries/`: reserved for plain Java modules that should consume the BOM without inheriting the Spring Boot parent
+- `libraries/`: reserved for plain Java modules that should consume the BOM without inheriting the Spring Boot parent; the directory exists today as an empty placeholder
 
 ## Dependency Management
 
