@@ -7,9 +7,9 @@ This document defines the mandatory development flow for every GitHub issue work
 Every change must start from a tracked GitHub issue and follow this sequence:
 
 1. Create a branch from `master` named `issue-<id>-<slug>`.
-2. Update root source-of-truth docs and active Codex rules first when the issue changes architecture, workflow, stack, or development policy.
+2. Update the canonical architecture or policy docs and active Codex rules first when the issue changes architecture, workflow, stack, or development policy.
 3. Update `README.md` and `AGENTS.md` in the same change when repository shape, runnable modules, local commands, or canonical ownership become stale.
-4. Add explicit current-state versus target-state sectioning when root architectural docs would otherwise blur implemented behavior with planned design.
+4. Add explicit current-state versus target-state sectioning when architectural docs would otherwise blur implemented behavior with planned design.
 5. Implement the change on the issue branch using small coherent commits.
 6. Verify locally before opening or updating the pull request.
 7. Open a pull request targeting `master`.
@@ -31,7 +31,7 @@ Direct commits to `master` are not part of the workflow.
 - Active governance rules must live in `.codex/rules/` only.
 - Do not introduce or maintain a second active rule tree unless the repository docs explicitly justify the exception first.
 - Generated artifacts, contributor docs, workflow docs, and PR metadata must be written in English.
-- Canonical root documents must also be written and maintained in English.
+- Canonical documentation must also be written and maintained in English.
 - A pull request must not modify both `platform/` and `services/` in the same change unless the pull request declares an approved exception.
 
 ## 3. Pull Request Requirements
@@ -52,7 +52,7 @@ The policy check enforces the presence of the required sections, but it should n
 
 Canonical-doc review guidance:
 - Repository shape, runnable modules, local commands, or canonical ownership changes: review `README.md` and `AGENTS.md`.
-- Architecture, process, testing, or stack contract changes: review the relevant root docs plus `.codex/rules/` and this workflow document when the workflow contract changes.
+- Architecture, process, testing, or stack contract changes: review the relevant architecture docs plus `.codex/rules/` and this workflow document when the workflow contract changes.
 - If no canonical document changes are needed, the pull request must say so explicitly instead of leaving the review scope implicit.
 
 The approved issue classes are:
@@ -89,7 +89,7 @@ This workflow is intended to be enforced primarily by repository settings, contr
   - `platform-vX.Y.Z` for Maven publication of `platform/` artifacts
   - `services-vX.Y.Z` for container publication of `services/` artifacts
 
-Changes to workflow-policy files such as `AGENTS.md` or `.codex/rules/issue-workflow.md` must update this document in the same pull request. Routine build-pipeline changes such as `.github/workflows/build-validation.yml` do not require a workflow-doc update unless they change the issue workflow contract itself.
+Changes to workflow-policy files such as `AGENTS.md`, `docs/policy/documentation-ownership.md`, or `.codex/rules/issue-workflow.md` must update this document in the same pull request. Routine build-pipeline changes such as `.github/workflows/build-validation.yml` do not require a workflow-doc update unless they change the issue workflow contract itself.
 
 Service release workflows must enforce the repository release order and fail if a service still consumes platform `-SNAPSHOT` dependencies.
 
