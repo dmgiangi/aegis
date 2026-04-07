@@ -62,6 +62,12 @@ Build the services reactor after the platform artifacts have been installed loca
 mvn -B -f services/pom.xml clean install
 ```
 
+Build a local development image for any deployable service with the centralized parent profile:
+
+```bash
+mvn -B -f services/pom.xml -pl config-server -P local-dev-image package
+```
+
 Run the dedicated testing reactor for infrastructure-level verification:
 
 ```bash
