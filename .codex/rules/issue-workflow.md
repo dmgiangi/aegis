@@ -17,6 +17,7 @@ Mandatory rules:
 Documentation gate:
 - Update root source-of-truth docs and active Codex rules before implementation when the issue changes architecture, workflow, stack, or development policy.
 - When repository shape, runnable modules, local commands, or canonical ownership change, update `README.md` and `AGENTS.md` in the same change if they become stale.
+- When architectural docs mix implemented behavior with target-state design, add explicit current-state, target-state, or planned-status sectioning in the same change.
 
 Governance rule:
 - Keep `.codex/rules/` as the only active repository rule tree.

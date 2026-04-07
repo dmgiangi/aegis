@@ -4,6 +4,11 @@ This document defines the technology radar for the Aegis-SRE project. It abandon
 
 ---
 
+## Document Status Model
+- **Current repository state:** the repository already includes a subset of this stack in implemented form, such as Java 25, Maven, Spring Boot service bootstrapping, Docker Compose assets, Redpanda/PostgreSQL/Redis/Neo4j local dependencies, and the observability stack.
+- **Target architecture:** the radar also defines technologies selected for the intended Aegis-SRE runtime even where the corresponding production modules do not yet exist in the repository.
+- **Planned or deferred work:** if a listed technology is approved here but not visible in `README.md` as an implemented module or runnable asset, treat it as planned rather than currently delivered.
+
 ## 1. The "Adopt" Ring (Core Competencies)
 Approved and consolidated technologies that the team already masters natively. Using this stack reduces baseline infrastructure risk to near zero and enables a fast, clean development flow.
 
@@ -27,3 +32,7 @@ Although the team already has formidable know-how in Spring AI, OTel, and advanc
 
 - **Graph Topology Engine (Neo4j Standalone):** 
   The chosen approach embraces **evolutionary architecture**. To avoid over-engineering, the foundation starts from a clean **Neo4j Community Edition** Docker image, or equivalent managed single-node deployments. By reducing DevOps burden to near zero, the team's exclusive focus becomes mastery of the **Cypher** analytical language, which is essential to drive blast-radius logic and map network-topology trees with precise fidelity during cascading failures. The complex science of high availability, such as Raft consensus and multi-region replication, should emerge only after proven production scale-out, both logically and financially.
+
+## Planned and Deferred Notes
+- Inclusion in this radar means "approved or selected", not "already implemented everywhere in the current repository".
+- `README.md` remains the canonical source for what is actually present and runnable today.
