@@ -1,5 +1,7 @@
 # Aegis-SRE: Development Methodologies & Automation Guidelines
 
+> Language status: this canonical strategy document is temporarily maintained in Italian under the repository language policy defined in `.codex/rules/language-and-docs.md`.
+
 Questo documento stabilisce le regole d'ingaggio per la scrittura, il testing e l'accettazione del codice sorgente. È stato concepito specificamente per rendere il progetto **AIOps-Ready**, permettendo alle pipeline AI (es. Claude Code o Agent custom) di operare autonomamente nello stack Java 25 / Spring Boot 4 garantendo un livello di affidabilità "Zero-Defects".
 
 ---

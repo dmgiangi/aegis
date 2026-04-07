@@ -1,5 +1,7 @@
 # Aegis-SRE: Technology Radar & Stack Adoption
 
+> Language status: this canonical strategy document is temporarily maintained in Italian under the repository language policy defined in `.codex/rules/language-and-docs.md`.
+
 Questo documento definisce il "Tech Radar" per il progetto Aegis-SRE. Abbandona l'accoppiamento rigido per abbracciare un paradigma basato sul carico cognitivo del team di sviluppo, separando le tecnologie "Core" già padroneggiate da quelle "Irrinunciabili" che richiederanno un piano di formazione (Training & Setup).
 
 ---
