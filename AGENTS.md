@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is documentation-first. The root markdown files are the source of truth: `aegis_sre_design.md` defines product and architecture, `aegis_development_methodologies.md` defines engineering and testing expectations, and `aegis_tech_stack.md` defines the approved stack. Research material lives in `analisys/`. Codex-specific enforcement rules live in `.codex/rules/`, while legacy agent rules remain in `.agents/rules/` until fully consolidated.
+This repository is documentation-first. The root markdown files are the source of truth: `aegis_sre_design.md` defines product and architecture, `aegis_development_methodologies.md` defines engineering and testing expectations, and `aegis_tech_stack.md` defines the approved stack. Research material lives in `analisys/`. Active repository governance rules live in `.codex/rules/`.
 
 There is no application `src/`, `test/`, or `docker-compose.yml` yet. For now, contributors should treat documentation updates as the primary change type and align future implementation work to the root docs before adding code.
 
