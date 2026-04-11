@@ -11,6 +11,8 @@ This document defines which file is authoritative for each documentation concern
 - `docs/architecture/system-design.md`: target product architecture and bounded-context design
 - `docs/architecture/engineering-methodology.md`: engineering standards, testing model, and delivery expectations
 - `docs/architecture/tech-stack.md`: approved technologies, constraints, and stack direction
+- `docs/architecture/occurrence-domain.md`: canonical domain notes for the `Occurrence` concept and its boundaries
+- `docs/architecture/deferred-project-scope.md`: canonical record of intentionally deferred project capabilities and explicit current scope boundaries
 
 ## Policy
 
@@ -32,3 +34,4 @@ This document defines which file is authoritative for each documentation concern
 
 - When a documentation topic has one clear owner here, update that canonical file first.
 - Do not maintain duplicate long-form explanations across `README.md`, `AGENTS.md`, policy docs, and `.codex/rules/`.
+- Keep canonical documentation essential: capture decisions, boundaries, invariants, and only the context needed to apply them correctly.
