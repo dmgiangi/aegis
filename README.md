@@ -65,6 +65,7 @@ docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.pr
 
 ### Project And Architecture
 - `docs/architecture/system-design.md`: target product architecture and bounded-context design
+- `docs/architecture/observational-domain.md`: canonical observational-domain model for telemetry ingestion, materialization, and `ObservedEpisode` shape
 - `docs/architecture/engineering-methodology.md`: engineering standards, testing model, and delivery expectations
 - `docs/architecture/tech-stack.md`: approved technologies, constraints, and stack direction
 - `docs/architecture/deferred-project-scope.md`: intentionally deferred project capabilities and explicit current scope boundaries
