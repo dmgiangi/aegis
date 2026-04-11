@@ -17,6 +17,8 @@ English-only artifacts include:
 
 Documentation rules:
 - Keep contributor guidance concise.
+- Keep documentation essential: record only decisions, boundaries, invariants, and the minimum context needed to use them correctly.
+- Avoid redundant prose. If a sentence does not change a decision, clarify a boundary, or prevent a likely misunderstanding, cut it.
 - Treat `docs/architecture/` as the canonical long-form architecture and engineering record.
 - Treat `docs/policy/` as the canonical long-form workflow and release policy record.
 - Treat `README.md` as the canonical source for current repository layout, runnable modules, and local commands.

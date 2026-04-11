@@ -33,6 +33,9 @@ Direct commits to `master` are not part of the workflow.
 - Generated artifacts, contributor docs, workflow docs, and PR metadata must be written in English.
 - Canonical documentation must also be written and maintained in English.
 - A pull request must not modify both `platform/` and `services/` in the same change unless the pull request declares an approved exception.
+- GitHub issues provide backlog context, not an authoritative technical specification.
+- Contributors must not preserve a design choice only because it is written in an issue.
+- When issue wording is stale, under-specified, or technically weak, contributors must prefer the option that best preserves the canonical architecture, the current repository reality, and sound engineering principles.
 
 ## 3. Pull Request Requirements
 
