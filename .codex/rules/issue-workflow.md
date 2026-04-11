@@ -17,6 +17,12 @@ Mandatory rules:
 - Close the issue only after merge.
 - Do not modify both `platform/` and `services/` in the same pull request unless the pull request declares an approved exception.
 
+Issue interpretation rule:
+- Treat GitHub issues as backlog context, not as an authoritative technical specification.
+- Do not implement a design choice only because it is written in an issue.
+- Validate issue wording against the canonical docs, the current repository state, and sound engineering principles before coding.
+- If an issue is stale, under-specified, or technically weak, prefer the solution that preserves coherent architecture, clean boundaries, and incremental delivery.
+
 Documentation gate:
 - Update the canonical architecture or policy docs and active Codex rules before implementation when the issue changes architecture, workflow, stack, or development policy.
 - When repository shape, runnable modules, local commands, or canonical ownership change, update `README.md` and `AGENTS.md` in the same change if they become stale.
