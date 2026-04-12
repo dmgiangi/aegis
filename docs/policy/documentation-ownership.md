@@ -9,6 +9,7 @@ This document defines which file is authoritative for each documentation concern
 ## Architecture
 
 - `docs/architecture/system-design.md`: target product architecture and bounded-context design
+- `docs/architecture/software-architecture.md`: application-wide software architecture contract, dependency rules, and layer boundaries
 - `docs/architecture/observational-domain.md`: canonical observational-domain model for the Observational Bounded Context, `ObservedEpisode`, and `SignalSignature`
 - `docs/architecture/engineering-methodology.md`: engineering standards, testing model, and delivery expectations
 - `docs/architecture/tech-stack.md`: approved technologies, constraints, and stack direction
