@@ -66,10 +66,14 @@ docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.pr
 ### Project And Architecture
 - `docs/architecture/system-design.md`: target product architecture and bounded-context design
 - `docs/architecture/software-architecture.md`: canonical software architecture contract for core boundary, ports, adapters, and module structure
-- `docs/architecture/observational-domain.md`: canonical observational-domain model for telemetry ingestion, materialization, and `ObservedEpisode` shape
 - `docs/architecture/engineering-methodology.md`: engineering standards, testing model, and delivery expectations
 - `docs/architecture/tech-stack.md`: approved technologies, constraints, and stack direction
 - `docs/architecture/deferred-project-scope.md`: intentionally deferred project capabilities and explicit current scope boundaries
+
+### Domain Documentation
+- `docs/domains/observational/domain-model.md`: canonical observational domain model for the Observational Bounded Context, `ObservedEpisode`, and `SignalSignature`
+- `docs/domains/observational/ingress-subsystem.md`: ingress-side architecture for candidate formation, supporting views, and dual-fabric behavior
+- `docs/domains/observational/implementation-contract.md`: implementation-oriented generation and materialization contract for the observational domain
 
 ### Workflow And Policy
 - `docs/policy/issue-workflow.md`: issue, branch, PR, merge, and documentation-update workflow

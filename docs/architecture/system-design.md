@@ -23,7 +23,7 @@ Unlike classic reactive patching tools, Aegis-SRE ingests production telemetry (
 
 *(Note: the application-wide software architecture contract for core boundary, ports, adapters, and module-structure rules is maintained separately in `docs/architecture/software-architecture.md`.)*
 
-*(Note: the canonical observational-ingress domain model is maintained separately in `docs/architecture/observational-domain.md`. That document supersedes older occurrence-centric shaping for telemetry materialization, `ObservedEpisode`, and `SignalSignature`.)*
+*(Note: the canonical observational domain model is maintained separately in `docs/domains/observational/domain-model.md`. That document supersedes older occurrence-centric shaping for telemetry materialization, `ObservedEpisode`, and `SignalSignature`.)*
 
 ## 3. Domain-Driven Design (DDD): The Telemetry Stream Consumer
 Moving away from fragile "greedy web server" designs, the Aegis-SRE ingress is a pure **event-driven** perimeter. The system interfaces asynchronously with cluster heartbeats by subscribing to an external event broker populated by edge *OTel Collectors*. Big-data stream consumption is delegated to two primary orchestrators:

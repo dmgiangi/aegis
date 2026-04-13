@@ -36,7 +36,6 @@ namespace ObservationalBoundedContext {
   class TelemetrySignal
   class ConditionedLogDerivedSignal
   class IngestionPolicy
-  class TelemetryStreamConsumer
   class ObservedEpisode {
     +episodeId
     +timeframe
@@ -117,9 +116,6 @@ namespace IncidentProblemManagementBoundedContext {
   class Problem
 }
 
-TelemetryStreamConsumer --> TelemetrySignal : consumes
-TelemetryStreamConsumer --> IngestionPolicy : applies
-TelemetryStreamConsumer --> ObservedEpisode : emits
 TelemetrySignal <|-- ConditionedLogDerivedSignal
 
 ObservedEpisode --> OccurrenceTimeframe : timeframe
@@ -168,15 +164,20 @@ The Observational Bounded Context is not responsible for:
 The Observational Bounded Context is not only a static model.
 It also owns the behavioral flow that turns admitted telemetry into a correlable observed fact.
 
-### [WIP] TelemetryStreamConsumer
+### [WIP] Ingress And Materialization Flow
 
-`TelemetryStreamConsumer` is the ingress-side orchestrator of the observational flow.
+The Observational Bounded Context owns the behavioral flow that:
+- admits telemetry through `IngestionPolicy`
+- retains supporting signals briefly when bounded materialization requires them
+- materializes bounded `ObservedEpisode` instances
+- emits those observed facts downstream for later correlation
 
-It is responsible for:
-- consuming telemetry from the event-driven ingress path
-- applying admission behavior through `IngestionPolicy`
-- coordinating temporary retention of signals when local materialization needs supporting context
-- emitting bounded `ObservedEpisode` instances for downstream correlation
+This document intentionally does not freeze the detailed ingress architecture.
+
+Still outside canonical closure here:
+- exact flow-fabric shape
+- exact supporting-store shape
+- exact candidate or pre-materialization architecture
 
 It is not responsible for:
 - diagnosis
@@ -469,6 +470,7 @@ Current V1 direction under evaluation:
 `SignalSignature` is the canonical logical fingerprint of the observed event.
 
 The V1 direction is now strong enough to define a closure-oriented structured shape, even though some methodological details still remain under active refinement.
+It should be read as the smallest defensible V1 shape that preserves logical comparability without pretending to close every runtime or pipeline concern inside the canonical domain document.
 
 ```text
 SignalSignature
@@ -495,10 +497,13 @@ Shape notes:
 Closure note:
 - the V1 shape is considered closed enough for canonical migration
 - validation of collision behavior, graph-reduction stability, degraded-observation behavior, and the detailed signature-generation contract remains required before implementation freeze
+- the canonical domain document owns the structural shape and the meaning of the fields
+- the implementation-oriented generation contract owns the deterministic mechanics that produce those fields from bounded observational telemetry
 
 What is already decided:
 - it belongs at the root of `ObservedEpisode`
 - it must fingerprint the logical observed event, not the telemetry payload category
+- the same logical event should remain fingerprintable even when it is observed through different telemetry modalities or protocol surfaces
 - it may include logical `who` and `where` information only when they are part of the logical identity of the observed event
 - it must exclude runtime-instantiated identifiers and runtime-cardinality noise
 - it must remain observational, not evaluative
@@ -510,6 +515,13 @@ What is already decided:
 - changes to normalization, canonical mappings, or graph-reduction logic belong to this versioned signature-generation concern
 
 `SignalSignature` depends on governed canonical vocabularies.
+
+The domain model intentionally distinguishes between:
+- the canonical shape of the emitted fingerprint
+- the generation contract that derives that fingerprint
+
+The former belongs here.
+The latter belongs in the implementation-oriented contract because it must define sequencing, reduction timing, byte serialization, hashing, placeholder handling, and other deterministic mechanics that are not themselves domain concepts.
 
 Its generation is expected to derive logical resource identity from stable semantic or deployment-level metadata before the signature is materialized.
 
@@ -539,6 +551,9 @@ Current direction:
 - the strongest current V1 direction is a bounded neighborhood-based topology represented through explicit local topology hashes
 - exact-path equality and exact full-graph equality are not considered strong primary models for topology fingerprinting in this bounded context
 
+This bounded-neighborhood direction exists because minor transport or infrastructure variation should not fracture the logical fingerprint of an otherwise equivalent observed event.
+It also exists because reused shared dependencies and partial observation make simple path or immediate-relation models too weak, while full-graph identity is too brittle and too expensive for this bounded context.
+
 Current semantic guidance for candidate signature dimensions:
 - a candidate `interaction` dimension, if retained in the final shape, should identify the normalized logical mode of the observed behavior or relation
 - a candidate `deviation` dimension, if retained in the final shape, should identify the normalized anomalous outcome of that behavior
@@ -547,6 +562,12 @@ Current semantic guidance for candidate signature dimensions:
 - candidate `interaction` and `deviation` dimensions are expected to be produced through governed canonical mappings rather than copied directly from protocol- or framework-specific telemetry values
 - log-derived normalized information may contribute to `interaction.type` and `deviation.type`
 - V1 does not treat logs as a source for topology reconstruction
+
+This means framework-specific, protocol-specific, and stack-specific observations belong to normalization and mapping rules, while the emitted signature stays anchored to bounded canonical vocabularies and local topology identity.
+
+This also means V1 deliberately treats ingestion, transport, and pre-conditioning complexity as subordinate to the observational semantics carried by the final signature.
+The signature is the durable product of the bounded context.
+The telemetry pipeline that feeds it exists to support this product, not to replace or redefine it.
 
 Dimensions that must stay out:
 - `traceId`
