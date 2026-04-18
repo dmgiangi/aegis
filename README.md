@@ -77,6 +77,7 @@ docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.pr
 ### Contributor And Agent Guidance
 - `AGENTS.md`: thin repository-specific contributor guidance
 - `.codex/rules/`: concise agent-facing enforcement summaries derived from the canonical docs
+  - includes temporary coordination rules such as working-memory usage
 
 ## Contributing
 
