@@ -36,7 +36,7 @@ This implementation contract is subordinate to that model:
 - the canonical document owns the domain shape and boundaries
 - this document owns the implementation-oriented generation path
 
-When this draft conflicts with the canonical domain model, the canonical model wins.
+When this document conflicts with the canonical domain model, the canonical model wins.
 
 Working distinction:
 - the canonical observational-domain document defines the emitted shape and the meaning of the concepts
@@ -154,7 +154,7 @@ Shared responsibilities:
 - `IngestionPolicy` decides admission, not diagnosis
 - non-promoted signals are not automatically truly rejected
 - supporting signals may be retained briefly during materialization
-- the pre-materialization ingress architecture may evolve independently from this draft as long as it still delivers a bounded, admitted, materializable observational flow
+- the pre-materialization ingress architecture may evolve independently from this document as long as it still delivers a bounded, admitted, materializable observational flow
 - this document only owns the assumptions that the generation/materialization stages require from that upstream ingress flow
 
 Implementation consequence:
@@ -163,7 +163,7 @@ Implementation consequence:
 
 ## [RC] Upstream Ingress Assumptions
 
-This draft does not currently own the detailed ingress-subsystem architecture.
+This document does not own the detailed ingress-subsystem architecture.
 
 It assumes that an upstream ingress/materialization subsystem will provide:
 - admitted `TelemetrySignal`
@@ -172,7 +172,7 @@ It assumes that an upstream ingress/materialization subsystem will provide:
 - a bounded candidate-ready observational flow
 - a sealed bounded materialization input for the generation/materialization stages owned by this contract
 
-Still intentionally outside this draft:
+Still intentionally outside this document:
 - exact ingress concurrency model
 - exact supporting-store abstraction
 - exact stream/store synchronization model
@@ -181,7 +181,7 @@ Still intentionally outside this draft:
 
 Current note:
 - the older `TelemetryStreamConsumer` framing should no longer be treated as the semantic owner of ingress architecture
-- pre-materialization flow closure is now expected to happen in a separate draft focused on candidate formation, supporting views, and ingress/subsystem architecture
+- pre-materialization flow closure is owned by [ingress-subsystem.md](/persistent/job-change/docs/domains/observational/ingress-subsystem.md), which covers candidate formation, supporting views, and ingress/subsystem architecture
 
 ## [RC] IngestionPolicy Contract
 
@@ -206,6 +206,12 @@ Accepted V1 framing:
 - the verdict model is categorical, not score-shaped
 - significance scoring is not part of the public V1 contract
 - if internal rule composition uses weights or ranking, those remain implementation-private and must collapse deterministically into the accepted verdict set
+
+Layering note:
+- these `IngestionPolicy` verdicts are not the same thing as:
+  - the lifecycle roles described in the canonical domain model
+  - the candidate-layer verdicts defined in the ingress subsystem
+- they are the deterministic admission/materialization-relevance collapse at the ingestion-policy seam
 
 Still outside V1 closure:
 - exact internal rule-composition style
@@ -313,21 +319,27 @@ Accepted V1 behavior:
 - traversal must be bounded by implementation-configured resource and relation budgets
 - when the budget is exceeded, outermost structure must be discarded first
 - referential integrity is strict:
-  - a relation may be retained only if both endpoint resources are retained in the same slice
-  - if retaining a relation would violate endpoint retention, the relation must be discarded
-- under truncation pressure, the implementation should treat endpoint admission and relation retention as an atomic decision rather than retaining partially resolvable graph fragments
+  - a relation normally retains both endpoint resources in the same slice
+  - one endpoint may be `null` only when:
+    - the relation itself is empirically observed
+    - the missing side is a defensible degraded-boundary fact
+    - explicit degraded-boundary metadata is present
+  - both endpoints must never be `null`
+- under truncation pressure, the implementation should treat endpoint admission and relation retention as an atomic decision unless the degraded-boundary rule above explicitly allows retention of a one-sided empirical relation
 - if multiple adjacent candidates compete for the remaining budget at the same traversal depth, their evaluation order must still be deterministic
 
 ### Placeholder Insertion Boundary
 
 - synthetic placeholder nodes must not be inserted into the base `ObservedTopologySlice`
 - the emitted base slice must contain only empirically retained resources and relations
+- a degraded relation with one `null` endpoint remains an empirical retained relation, not a synthetic placeholder node
 - Structural Nulls belong only to signature-generation neighborhood construction, not to base slice materialization
 
 ### Degraded Boundary Metadata
 
 - when unresolved adjacent structure is observed but cannot be retained in the bounded slice, the implementation may retain explicit degraded-boundary metadata on the affected empirical node or relation
 - this metadata exists to support later placeholder-aware signature construction without polluting the base slice with synthetic topology
+- when a relation is empirically observed but one endpoint cannot be retained as an empirical resource, degraded-boundary metadata may justify retention of that one-sided relation with a `null` endpoint
 - observational references attached to retained resources remain part of the empirical slice payload and do not count as additional topology nodes
 
 Still intentionally outside the V1 contract:
@@ -794,7 +806,7 @@ Not version triggers:
 ## [RC] Implementation Artifacts
 
 Current strongest direction:
-the implementation contract should be backed by explicit artifacts outside compiled code.
+the implementation contract should be backed by explicit normative artifacts, even when `v1` packages them in code.
 
 Current strongest candidate model-artifact set:
 - reduction rule catalog
@@ -805,14 +817,15 @@ Current strongest candidate model-artifact set:
 Accepted V1 artifact posture:
 - the reduction catalog, semantic mapping matrix, structural-null registry, and equivalent governed artifacts are normative parts of the observational generation model
 - they are not incidental implementation files
-- they must be machine-readable and suitable for deterministic tests
+- in `v1`, they may be packaged in code rather than externalized into standalone artifact files
+- even when packaged in code, they must remain explicit, structured, and suitable for deterministic tests
 - they are co-versioned with the generation contract
 - changes that alter canonical outputs are contract-affecting changes
 - runtime code, tests, and active model-artifact versions must remain aligned
 
 Still outside V1 closure:
 - exact artifact file formats
-- repository placement
+- future externalized artifact placement, if code-local packaging is later abandoned
 - publication and rollout workflow
 
 ## [RC] Explicit Non-Goals For V1
@@ -1087,7 +1100,7 @@ Accepted V1 testing-artifact posture:
 
 Still outside V1 closure:
 - exact file formats
-- repository layout
+- future externalized testing-artifact layout, if standalone artifact packaging is later adopted
 - publication workflow
 
 ## [RC] Property-Based And Metamorphic Testing

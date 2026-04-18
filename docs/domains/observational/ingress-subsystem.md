@@ -24,7 +24,7 @@ Boundary note:
 This document exists to:
 - move away from the weak `routing-key-first` framing
 - define a stronger intermediate concept between `TelemetrySignal` and `ObservedEpisode`
-- introduce the idea of bounded ephemeral channels
+- define bounded short-lived supporting retention and retrieval paths
 - clarify how the system may select an observable subset from an initially opaque telemetry flow
 - describe the flow as a graph rather than as a single linear pipeline
 
@@ -47,7 +47,7 @@ The architecture therefore needs an intermediate step that:
 - creates a bounded candidate for later expansion
 - stores enough short-lived context to support bounded materialization later
 
-## [RC] Working Direction
+## [RC] Architecture Direction
 
 The stronger current direction is not a single linear pipeline.
 
@@ -74,7 +74,7 @@ This direction exists because:
 
 ### `TelemetrySignal`
 
-Unchanged working meaning:
+Accepted meaning:
 - the admitted and normalized unit of observational telemetry
 
 It remains:
@@ -84,7 +84,7 @@ It remains:
 
 ### `ObservableSignalCandidate`
 
-Working definition:
+Definition:
 - the first domain-owned claim that a bounded observation may be worth materializing
 
 It is not:
@@ -97,33 +97,12 @@ It is:
 - a domain-recognized trigger for possible materialization
 - the thing that justifies asking for more context from the short-lived supporting store
 
-### `EphemeralObservationChannel`
-
-Working definition:
-- a short-lived, identifiable, bounded holding channel that retains telemetry relevant to possible future observation
-
-It exists to:
-- avoid forcing premature full routing certainty
-- keep enough recent stream context to support bounded expansion
-- allow later retrieval of relevant signals while they are still available
-
-It is not:
-- a long-term evidence store
-- a permanent queue of truth
-- a downstream analytical database
-
-Runtime note:
-- logical channels may be realized through a combination of:
-  - stream-oriented transport
-  - query-oriented short-lived supporting storage
-  rather than through one single product or storage model
-
 ### `SupportingTelemetrySignalView`
 
-Working definition:
+Definition:
 - a bounded supporting view over retained telemetry signals useful as supporting context for later candidate aggregation or materialization
 
-Working intuition:
+Intuition:
 - these views form a tree-like supporting structure
 - they hold contextual telemetry that may later be requested
 - they are not themselves the final candidate stream
@@ -141,7 +120,7 @@ Boundedness rule:
 
 ### `SupportingSignalLocator`
 
-Working definition:
+Definition:
 - a bounded retrievable reference to a retained `TelemetrySignal`
 
 Purpose:
@@ -158,7 +137,7 @@ Synchronization note:
 
 ### `ObservableSignalCandidateView`
 
-Working definition:
+Definition:
 - a bounded candidate-oriented projection inside the short-lived supporting store
 
 Purpose:
@@ -173,7 +152,7 @@ Boundedness note:
 
 ### `CandidateExpansion`
 
-Working definition:
+Definition:
 - the bounded operation through which a materializer asks:
   - given this `ObservableSignalCandidate`, what additional relevant signals are still available?
 
@@ -251,7 +230,7 @@ The candidate-formation step should remain conservative and should only aggregat
 
 ### `ObservableCandidatePolicy`
 
-Working definition:
+Definition:
 - the explicit policy layer that governs promotion and obvious local aggregation into `ObservableSignalCandidate`
 
 Purpose:
@@ -273,7 +252,7 @@ It governs:
 
 ## Minimum Candidate Shape
 
-Accepted current direction:
+Accepted direction:
 
 - `candidateId`
   - technical identifier for local aggregation, lifecycle, and retrieval
@@ -303,7 +282,7 @@ The candidate must not carry:
 - transport-product routing metadata
 - downstream anomaly/problem semantics
 
-## Working Distinctions
+## Key Distinctions
 
 ### `TelemetrySignal` vs `ObservableSignalCandidate`
 
@@ -319,7 +298,7 @@ The candidate must not carry:
 - `ObservableSignalCandidate`
   - pre-materialization candidate that must carry a governed basis strong enough to support later focus stabilization
 
-Working direction:
+Accepted direction:
 - `ObservableSignalCandidate` does not need to carry a fully stabilized `TopologyFocus` in every case
 - the candidate must still emerge with a meaningful path toward `TopologyFocus`
 - in stronger cases, the candidate basis may already coincide with the eventual `TopologyFocus`
@@ -359,10 +338,10 @@ The supporting side of the graph requires an explicit classification policy.
 
 ### `SupportingChannelClassificationPolicy`
 
-Working definition:
+Definition:
 - the deterministic policy that decides how admitted telemetry is indexed into supporting views
 
-Working direction:
+Accepted direction:
 - the policy should define which supporting channel families are allowed
 - the policy should define when a signal is indexed into one or more of those families
 - this indexing should preferably happen through `SupportingSignalLocator` rather than repeated full payload duplication
@@ -371,10 +350,10 @@ Important note:
 - the choice of channel families is not yet canonical domain truth
 - it is a governed policy surface and may evolve with implementation evidence
 
-Possible examples of supporting channel families include:
+Possible examples of supporting view families include:
 - strong trace-local anchors such as `traceId`
 - service-level anchors such as `service.name`
-- timeframe-oriented channels
+- timeframe-oriented supporting views
 - other bounded observational anchors when stronger matchers are unavailable
 
 These examples are not yet frozen as the final hierarchy.
@@ -383,7 +362,7 @@ These examples are not yet frozen as the final hierarchy.
 
 The model still needs an explicit decision for signals that do not match any supporting-view family cleanly.
 
-Accepted current direction:
+Accepted direction:
 - signals that do not match any strong supporting-view family and cannot participate in a governed candidate projection should normally be filtered out before supporting-store retention
 - no generic unresolved supporting view should exist by default
 - only telemetry that can participate in a governed retrieval path should be retained and receive supporting-view indexing or candidate-view projection
@@ -398,7 +377,7 @@ Future-looking note:
 
 ## Architecture Direction
 
-Current strongest working direction:
+Accepted architecture direction:
 
 ### Stage 1: Admission And Graph Divergence
 
@@ -509,20 +488,20 @@ Responsibilities:
 
 ## Boundedness Rules
 
-The direction only remains valid if channel access and expansion stay strictly bounded.
+The direction only remains valid if supporting-view access and expansion stay strictly bounded.
 
 This means:
 - no unrestricted replay of the whole ingress flow
-- no global scan across all channels
+- no global scan across all supporting views
 - no indefinite retention
 - no infinite waiting for perfect context
 
 Any candidate-driven expansion must be constrained by:
-- bounded channel retention
+- bounded supporting retention
 - bounded lookup scope
 - bounded expansion depth or count
 - bounded materialization time
-- bounded channel fan-out
+- bounded supporting-view fan-out
 
 Synchronization consequence:
 - boundedness applies also to consistency recovery
@@ -621,12 +600,19 @@ This policy acts after admission and before a candidate becomes visible through 
 
 ## Candidate Policy Verdict Model
 
-Current strongest candidate verdicts:
+Accepted verdicts:
 
 - `PROMOTE_NEW_CANDIDATE`
 - `AGGREGATE_TO_EXISTING_CANDIDATE`
 - `RETAIN_FOR_LATER_EVALUATION`
 - `REJECT_FROM_CANDIDATE_LAYER`
+
+Layering note:
+- these candidate-policy verdicts act only inside the candidate layer, after admission
+- they do not replace:
+  - the domain-flow lifecycle roles of focal, supporting, and truly rejected signals
+  - the `IngestionPolicy` verdicts of `PROMOTED_FOCAL`, `SUPPORTING_RETAIN`, and `REJECT`
+- they govern candidate promotion, aggregation, bounded retention, and candidate-layer rejection for already admitted telemetry
 
 ### `PROMOTE_NEW_CANDIDATE`
 
@@ -679,7 +665,7 @@ For the candidate side specifically, these rules should remain subordinate to `O
 
 ### Supporting Channel Indexing Rule
 
-Current strongest direction:
+Accepted direction:
 - one `TelemetrySignal` may be indexed into multiple supporting views
 - this should preferably happen through lightweight locator entries
 - the maximum indexing breadth must remain explicitly bounded by policy
@@ -687,7 +673,7 @@ Current strongest direction:
 ### Retention Rules
 
 These rules determine when:
-- a signal should remain available in ephemeral channels for possible later evaluation
+- a signal should remain available in short-lived supporting retention for possible later evaluation
 
 even though it has not yet promoted or aggregated safely.
 
@@ -709,7 +695,7 @@ It should not rely on:
 - broad speculative clustering
 - modality-specific shortcuts that bypass domain semantics
 
-## Working Diagram
+## Ingress Diagram
 
 ```mermaid
 flowchart TD
@@ -801,23 +787,3 @@ Focus --> Slice
 Slice --> Signature
 Signature --> Episode
 ```
-
-## Open Questions
-
-1. What are the exact rule families for directing telemetry into supporting views versus candidate-oriented projection updates?
-2. Does the candidate point to views directly, or only to selectors from which views can be resolved?
-3. What are the exact bounded aggregation rules by which candidates emerge from the supporting-store-backed candidate view?
-4. Should channels be a domain concept, an application concept, or an infrastructure concept?
-5. What is the exact relation between `ObservableSignalCandidate` and `TopologyFocus`?
-6. Can multiple candidates collapse into one stronger candidate before materialization?
-7. What budgets should govern candidate expansion?
-
-## Next Design Step
-
-The next step is not to define `SignalSignature`.
-
-The next step is to define:
-- the role and ownership of `EphemeralObservationChannel`
-- the exact bounded semantics of `ObservableSignalCandidateView`
-- the unresolved indexing rule for weakly classifiable supporting telemetry
-- the bounded rules of `CandidateExpansion`
