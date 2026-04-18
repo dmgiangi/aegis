@@ -8,23 +8,27 @@ Status markers used in this document:
 - `[DRAFT]`: core shape is still open enough that meaningful alternatives remain active
 
 Document closure status:
-- Ingress architecture direction: `WIP`
-- Candidate-formation model: `WIP`
-- Candidate-expansion posture: `WIP`
+- Ingress architecture direction: `RC`
+- Candidate-formation model: `RC`
+- Candidate-expansion posture: `RC`
 
 This document is not the canonical semantic domain model.
 It is the architecture-oriented companion that defines how raw telemetry becomes candidate-ready bounded observational flow before final materialization.
 
-## [WIP] Purpose
+Boundary note:
+- ingress in `v1` is not responsible for cross-signature comparability
+- ingress only needs to preserve enough degraded-boundary fidelity for downstream `SignalSignature` generation
 
-This draft exists to:
+## [RC] Purpose
+
+This document exists to:
 - move away from the weak `routing-key-first` framing
 - define a stronger intermediate concept between `TelemetrySignal` and `ObservedEpisode`
 - introduce the idea of bounded ephemeral channels
 - clarify how the system may select an observable subset from an initially opaque telemetry flow
 - describe the flow as a graph rather than as a single linear pipeline
 
-## [WIP] Problem Statement
+## [RC] Problem Statement
 
 The system receives a largely opaque, high-volume, high-cardinality telemetry flow.
 
@@ -43,7 +47,7 @@ The architecture therefore needs an intermediate step that:
 - creates a bounded candidate for later expansion
 - stores enough short-lived context to support bounded materialization later
 
-## [WIP] Working Direction
+## [RC] Working Direction
 
 The stronger current direction is not a single linear pipeline.
 

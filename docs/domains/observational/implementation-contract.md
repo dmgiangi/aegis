@@ -3,7 +3,7 @@
 This document defines the implementation-oriented contract that generates `ObservedEpisode.signature`.
 
 Status:
-- `WIP`
+- `Stable for V1`
 
 This document is not the canonical domain model.
 Its role is to make the implementation picture explicit enough to guide engineering work without polluting the canonical observational domain model with premature technical detail.
@@ -14,9 +14,9 @@ Status markers used in this document:
 - `[DRAFT]`: missing, only partially formed, or not yet accepted
 
 Document closure status:
-- implementation contract framing: `WIP`
-- generation pipeline direction: `WIP`
-- validation and testing strategy: `WIP`
+- implementation contract framing: `Stable for V1`
+- generation pipeline direction: `Stable for V1`
+- validation and testing strategy: `RC`
 
 ## [RC] Purpose
 
@@ -51,7 +51,11 @@ SignalSignature
 - topology
   - wl_hash_0
   - wl_hash_1
+    - hash
+    - containsStructuralNull
   - wl_hash_2?
+    - hash
+    - containsStructuralNull
 - interaction.type
 - deviation.type
 - hash?
@@ -61,10 +65,15 @@ Shared meaning:
 - `wl_hash_0`
   - canonical, infrastructure-stripped identity of the focal node
 - `wl_hash_1`
-  - primary local neighborhood dimension
-  - may be sparse or placeholder-aware under degraded observation
+  - primary local neighborhood level
+  - exposes:
+    - `hash`
+    - `containsStructuralNull`
 - `wl_hash_2?`
-  - optional extended local neighborhood dimension when local depth is available
+  - optional extended local neighborhood level when local depth is available
+  - when present, exposes:
+    - `hash`
+    - `containsStructuralNull`
 - `interaction.type`
   - canonical normalized logical mode of the observed behavior or relation
 - `deviation.type`
@@ -72,6 +81,13 @@ Shared meaning:
 - `hash?`
   - derived from the structured signature
   - not the primary canonical form
+
+V1 degraded-shape rules:
+- `wl_hash_0` remains a pure focal-identity digest
+- `wl_hash_1.containsStructuralNull` is `true` when the primary neighborhood hash was computed with Structural-Null-aware boundary handling
+- `wl_hash_2?.containsStructuralNull` is `true` when the extended neighborhood hash was computed with Structural-Null-aware boundary handling
+- absence of `wl_hash_2?` remains distinct from a present but degraded `wl_hash_2`
+- partial comparability across distinct exact signatures is outside this contract
 
 ## [RC] Boundary Of Responsibility
 
@@ -551,9 +567,26 @@ Accepted V1 injection rule:
 Accepted V1 framing:
 - omission is not a substitute for semantically relevant missing local structure
 - Structural Nulls remain explicit virtual nodes with `STRUCTURAL_NULL` role semantics
+- the output shape must expose Structural-Null participation explicitly through:
+  - `wl_hash_1.containsStructuralNull`
+  - `wl_hash_2?.containsStructuralNull`
 
 Still outside V1 closure:
 - future expansion of the Structural Null registry beyond the accepted V1 categories would require an explicit contract revision
+
+## [RC] Explicit V1 Exclusions
+
+This contract is intentionally closed around degradation-aware exact identity only.
+
+It does not include:
+- deterministic partial comparability between distinct exact signatures
+- degraded-to-complete similarity evaluation
+- shared-core comparison between distinct degraded observations
+- sidecar or companion structures beside `SignalSignature`
+- comparison payloads dedicated to future similarity evaluation
+- grouping, clustering, anomaly correlation, or root-cause semantics based on signature proximity
+
+These directions belong to [future-evolution.md](/persistent/job-change/docs/domains/observational/future-evolution.md).
 
 ## [RC] Graph Reduction Contract
 
