@@ -8,9 +8,9 @@ Status markers used in this document:
 - `[DRAFT]`: core shape still open; meaningful alternatives or unresolved methodology remain and canonical migration would be premature
 
 Document closure status:
-- Observational domain model: `RC`
-- Signature-generation contract: `WIP`
-- Validation and testing strategy: `WIP`
+- Observational domain model: `Stable for V1`
+- Signature-generation contract: `delegated to implementation-contract.md`
+- Validation and testing strategy: `owned by implementation-contract.md`
 
 ## [RC] Purpose
 
@@ -26,7 +26,7 @@ It materializes the first observable application slice in which a problematic pa
 TelemetrySignal -> ObservedEpisode -> Anomaly -> Problem
 ```
 
-## [WIP] Working Diagram
+## [RC] Working Diagram
 
 ```mermaid
 classDiagram
@@ -71,9 +71,10 @@ namespace ObservationalBoundedContext {
   class ObservedRelation {
     +relationId
     +relationType
-    +sourceResourceId
-    +targetResourceId
+    +sourceResourceId?
+    +targetResourceId?
     +attributes
+    +degradedBoundaryMetadata?
   }
   class MetricReference {
     +metricRefId
@@ -103,8 +104,10 @@ namespace ObservationalBoundedContext {
   }
   class SignatureTopology {
     +wl_hash_0
-    +wl_hash_1
-    +wl_hash_2?
+    +wl_hash_1.hash
+    +wl_hash_1.containsStructuralNull
+    +wl_hash_2?.hash
+    +wl_hash_2?.containsStructuralNull
   }
 }
 
@@ -119,7 +122,7 @@ namespace IncidentProblemManagementBoundedContext {
 TelemetrySignal <|-- ConditionedLogDerivedSignal
 
 ObservedEpisode --> OccurrenceTimeframe : timeframe
-ObservedEpisode --> ObservedTopologySlice : slice
+ObservedEpisode --> ObservedTopologySlice : observedTopologySlice
 ObservedEpisode --> SignalSignature : signature
 SignalSignature --> SignatureTopology : topology
 
@@ -159,12 +162,12 @@ The Observational Bounded Context is not responsible for:
 - full evidence hydration
 - downstream correlation of multiple observed episodes into one anomaly narrative
 
-## [WIP] Observational Flow Behavior
+## [RC] Observational Flow Behavior
 
 The Observational Bounded Context is not only a static model.
 It also owns the behavioral flow that turns admitted telemetry into a correlable observed fact.
 
-### [WIP] Ingress And Materialization Flow
+### [RC] Ingress And Materialization Flow
 
 The Observational Bounded Context owns the behavioral flow that:
 - admits telemetry through `IngestionPolicy`
@@ -184,6 +187,9 @@ It is not responsible for:
 - full evidence hydration
 - downstream anomaly correlation
 
+Detailed ingress, candidate, supporting-store, and pre-materialization architecture are owned by [ingress-subsystem.md](/persistent/job-change/docs/domains/observational/ingress-subsystem.md).
+Deterministic materialization and signature-generation mechanics are owned by [implementation-contract.md](/persistent/job-change/docs/domains/observational/implementation-contract.md).
+
 ### [RC] Materialization Window
 
 The observational flow may retain telemetry signals briefly within a bounded materialization window before `ObservedEpisode` emission.
@@ -200,7 +206,7 @@ It is not a second persistent domain store.
 
 The exact runtime duration, count thresholds, and truncation behavior of the materialization window are intentionally outside the canonical domain model.
 
-### [WIP] Signal Roles During Materialization
+### [RC] Signal Roles During Materialization
 
 During observational flow execution, signals may play different roles:
 
@@ -213,7 +219,12 @@ During observational flow execution, signals may play different roles:
 
 Not every non-promoted signal is truly rejected.
 
-### [WIP] Observation Expansion And Retention
+These are lifecycle roles inside observational flow execution.
+They are not emitted fields of `ObservedEpisode`.
+
+The exact deterministic mechanics that collapse runtime policy into these roles belong to the implementation contract, not to the canonical domain model.
+
+### [RC] Observation Expansion And Retention
 
 After admission, the observational flow may expand locally around the focal node before retaining the final `ObservedEpisode`.
 
@@ -224,6 +235,9 @@ This behavior may include:
 
 The exact coherence principle used for this local expansion is intentionally not modeled as a static domain structure at this stage.
 It remains a policy or process concern.
+
+Local expansion and temporary retention are canonical lifecycle behaviors of the observational flow.
+Their exact bounded selection, coherence, and retrieval mechanics belong to the implementation contract and ingress/materialization architecture, not to the canonical domain model.
 
 At materialization-window closure, the observational flow finalizes the current `ObservedEpisode` and emits it downstream.
 
@@ -303,7 +317,7 @@ OccurrenceTimeframe
 
 `OccurrenceTimeframe` carries the temporal boundary of the observed fact.
 
-## [WIP] Topological Dimension
+## [RC] Topological Dimension
 
 ### [RC] ObservedTopologySlice
 
@@ -328,12 +342,23 @@ The observational bounded context must tolerate degraded topology.
 Incomplete or weakly resolved topology does not automatically invalidate an observed fact.
 A degraded observation may still materialize as an `ObservedEpisode` when it remains significant within the observational flow.
 
-Unresolved structural elements may use deterministic canonical placeholders rather than forcing materialization failure or inventing missing topology.
+Accepted V1 direction:
+- the emitted `ObservedTopologySlice` remains empirical
+- synthetic missing nodes do not appear as `ObservedResource`
+- degraded local structure may still participate in signature generation through governed Structural Null handling
+- degraded observation is admissible only outside the observational core required to derive:
+  - `wl_hash_0`
+  - `interaction.type`
+  - `deviation.type`
 
-The canonical model does not yet freeze the fallback strategy for incomplete topology.
-Handling of `UNKNOWN`, partial topology signatures, or secondary fallback paths remains an open methodological concern rather than a finalized domain-shape decision.
+Explicitly outside V1 here:
+- partial comparability between distinct exact signatures
+- sidecar or companion structures beside `SignalSignature`
+- comparison payloads for cross-signature similarity
 
-### [WIP] TopologyFocus
+See also: [future-evolution.md](/persistent/job-change/docs/domains/observational/future-evolution.md).
+
+### [RC] TopologyFocus
 
 ```text
 TopologyFocus
@@ -360,6 +385,15 @@ It does not by itself define where the problem truly originates.
 Rules:
 - resource-centered episodes focus on an `ObservedResource`
 - edge-centered episodes focus on an `ObservedRelation`
+- `TopologyFocus` is discriminated by `focusType`
+- valid V1 shapes are:
+  - `focusType = RESOURCE` with `resourceId` present and `relationId` absent
+  - `focusType = RELATION` with `relationId` present and `resourceId` absent
+- exactly one focus target must be present
+- the selected focus must belong to the emitted empirical slice
+- the selected focus must remain sufficient to support:
+  - `wl_hash_0`
+  - center-out slice assembly
 
 ### [RC] ObservedResource
 
@@ -390,9 +424,10 @@ Rules:
 ObservedRelation
 - relationId
 - relationType
-- sourceResourceId
-- targetResourceId
+- sourceResourceId?
+- targetResourceId?
 - attributes
+- degradedBoundaryMetadata?
 ```
 
 `ObservedRelation` represents an edge in the observed topology slice.
@@ -401,6 +436,11 @@ Rules:
 - it remains the autonomous edge representation
 - it carries relation semantics and pointers to the participating resources
 - `ObservedResource` may reference adjacent edges for navigability but does not own the relation
+- in V1, one endpoint may be `null` only when:
+  - the relation itself is empirically observed
+  - the missing endpoint is a defensible degraded-boundary fact
+  - explicit degraded-boundary metadata accompanies that representation
+- both endpoints must not be `null`
 
 ## [RC] Observational References
 
@@ -469,6 +509,11 @@ Current V1 direction under evaluation:
 
 `SignalSignature` is the canonical logical fingerprint of the observed event.
 
+In `v1`, `SignalSignature` is:
+- exact identity
+- degradation-aware
+- not a cross-signature comparability contract
+
 The V1 direction is now strong enough to define a closure-oriented structured shape, even though some methodological details still remain under active refinement.
 It should be read as the smallest defensible V1 shape that preserves logical comparability without pretending to close every runtime or pipeline concern inside the canonical domain document.
 
@@ -477,7 +522,11 @@ SignalSignature
 - topology
   - wl_hash_0
   - wl_hash_1
+    - hash
+    - containsStructuralNull
   - wl_hash_2?
+    - hash
+    - containsStructuralNull
 - interaction.type
 - deviation.type
 - hash?
@@ -487,12 +536,25 @@ Shape notes:
 - `topology.wl_hash_0`
   - canonical, infrastructure-stripped identity of the focal node
 - `topology.wl_hash_1`
-  - primary local neighborhood hash around the focal node
-  - may be sparse or placeholder-aware under degraded observation
+  - primary local neighborhood level around the focal node
+  - exposes:
+    - `hash`
+    - `containsStructuralNull`
 - `topology.wl_hash_2?`
-  - optional extended local neighborhood hash when sufficient depth is available
+  - optional extended local neighborhood level when sufficient depth is available
+  - when present, exposes:
+    - `hash`
+    - `containsStructuralNull`
 - `hash?`
   - derived from the structured signature and not primary
+
+V1 degraded-shape rules:
+- `wl_hash_0` remains a pure focal-identity digest
+- `wl_hash_1.containsStructuralNull` may be `true`
+- `wl_hash_2?.containsStructuralNull` may be `true`
+- absence of `wl_hash_2?` remains distinct from a present but degraded `wl_hash_2`
+- degraded and complete observations may both be valid, but they must not collapse into the same exact signature
+- deterministic partial comparability across distinct signatures is outside `v1`
 
 Closure note:
 - the V1 shape is considered closed enough for canonical migration
@@ -522,6 +584,8 @@ The domain model intentionally distinguishes between:
 
 The former belongs here.
 The latter belongs in the implementation-oriented contract because it must define sequencing, reduction timing, byte serialization, hashing, placeholder handling, and other deterministic mechanics that are not themselves domain concepts.
+
+Future comparability extensions, companion structures, and comparison payloads are not part of the active `v1` contract and belong in [future-evolution.md](/persistent/job-change/docs/domains/observational/future-evolution.md).
 
 Its generation is expected to derive logical resource identity from stable semantic or deployment-level metadata before the signature is materialized.
 
