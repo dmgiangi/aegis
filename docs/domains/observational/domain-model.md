@@ -26,7 +26,7 @@ It materializes the first observable application slice in which a problematic pa
 TelemetrySignal -> ObservedEpisode -> Anomaly -> Problem
 ```
 
-## [RC] Working Diagram
+## [RC] Domain Diagram
 
 ```mermaid
 classDiagram
@@ -499,11 +499,10 @@ Normalized log templates may support signature derivation, but they are not curr
 
 This boundary exists because log variability and template instability may introduce false negatives in logical equivalence, even when two observed episodes describe the same underlying failure pattern.
 
-Their exact structural role in `SignalSignature` remains open.
-
-Current V1 direction under evaluation:
+In `v1`:
 - raw logs are not treated as primary canonical comparison anchors
-- templated or conditioned log-derived signals may become primary normalization inputs when produced through a stable, versioned pre-observational conditioning process
+- raw logs are not topology sources
+- only stable pre-conditioned log-derived signals may contribute to canonical derivation, and only through governed pre-observational conditioning
 
 ## [RC] SignalSignature
 
@@ -514,8 +513,8 @@ In `v1`, `SignalSignature` is:
 - degradation-aware
 - not a cross-signature comparability contract
 
-The V1 direction is now strong enough to define a closure-oriented structured shape, even though some methodological details still remain under active refinement.
-It should be read as the smallest defensible V1 shape that preserves logical comparability without pretending to close every runtime or pipeline concern inside the canonical domain document.
+The active `v1` contract is now strong enough to define a closure-oriented structured shape.
+It should be read as the smallest defensible `v1` shape that preserves logical comparability without pretending to close every runtime or pipeline concern inside the canonical domain document.
 
 ```text
 SignalSignature
@@ -604,25 +603,25 @@ Framework-specific, protocol-specific, and stack-specific details belong to norm
 
 Evolution of these vocabularies must align with `signatureGenerationVersion`.
 
-Candidate dimensions currently under evaluation:
+The active `v1` signature dimensions are:
 - logical topology involved in the observed event
-- normalized interaction or failure pattern
+- normalized interaction pattern
 - normalized deviation pattern
 
-Current direction:
+Accepted `v1` direction:
 - the topology component of `SignalSignature` no longer stops at `TopologyFocus` plus an immediate local relation
 - that focus-centered view remains a strong local materialization baseline, but it is considered too weak as the final topology shape of the fingerprint
-- the strongest current V1 direction is a bounded neighborhood-based topology represented through explicit local topology hashes
+- the topology shape is a bounded neighborhood-based topology represented through explicit local topology hashes
 - exact-path equality and exact full-graph equality are not considered strong primary models for topology fingerprinting in this bounded context
 
 This bounded-neighborhood direction exists because minor transport or infrastructure variation should not fracture the logical fingerprint of an otherwise equivalent observed event.
 It also exists because reused shared dependencies and partial observation make simple path or immediate-relation models too weak, while full-graph identity is too brittle and too expensive for this bounded context.
 
-Current semantic guidance for candidate signature dimensions:
-- a candidate `interaction` dimension, if retained in the final shape, should identify the normalized logical mode of the observed behavior or relation
-- a candidate `deviation` dimension, if retained in the final shape, should identify the normalized anomalous outcome of that behavior
-- a candidate `interaction` dimension should not embed failure semantics
-- a candidate `deviation` dimension should remain observational and should not drift into diagnosis
+Accepted `v1` semantic guidance for signature dimensions:
+- `interaction.type` identifies the normalized logical mode of the observed behavior or relation
+- `deviation.type` identifies the normalized anomalous outcome of that behavior
+- `interaction.type` must not embed failure semantics
+- `deviation.type` must remain observational and must not drift into diagnosis
 - candidate `interaction` and `deviation` dimensions are expected to be produced through governed canonical mappings rather than copied directly from protocol- or framework-specific telemetry values
 - log-derived normalized information may contribute to `interaction.type` and `deviation.type`
 - V1 does not treat logs as a source for topology reconstruction
