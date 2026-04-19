@@ -19,6 +19,8 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -32,9 +34,9 @@ jobs:
           server-id: github
           server-username: GITHUB_ACTOR
           server-password: GITHUB_TOKEN
-#
-#      - name: Build and Install OCI Images
-#        run: mvn -B clean install -DskipTests -P local-dev-image
 
-      # - name: Verify Unified Reactor
-      #   run: mvn -B install -P local-dev-image
+      - name: Build and Install OCI Images
+        run: mvn -B clean install -DskipTests -P local-dev-image
+
+      - name: Verify Unified Reactor
+        run: mvn -B verify
