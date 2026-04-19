@@ -32,7 +32,7 @@ services:
     command:
       - --config=/etc/otelcol-contrib/config.yaml
     volumes:
-      - ./docker/observability/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - ./observability/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml:ro
     ports:
       - "127.0.0.1:${AEGIS_OTEL_GRPC_PORT:-4317}:4317"
       - "127.0.0.1:${AEGIS_OTEL_HTTP_PORT:-4318}:4318"
@@ -58,7 +58,7 @@ services:
       - --config.file=/etc/prometheus/prometheus.yml
       - --web.enable-lifecycle
     volumes:
-      - ./docker/observability/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
     ports:
       - "127.0.0.1:${AEGIS_PROMETHEUS_PORT:-9090}:9090"
     healthcheck:
@@ -75,7 +75,7 @@ services:
     command:
       - -config.file=/etc/loki/config.yaml
     volumes:
-      - ./docker/observability/loki-config.yaml:/etc/loki/config.yaml:ro
+      - ./observability/loki-config.yaml:/etc/loki/config.yaml:ro
     ports:
       - "127.0.0.1:${AEGIS_LOKI_PORT:-3100}:3100"
     healthcheck:
@@ -92,7 +92,7 @@ services:
     command:
       - -config.file=/etc/tempo/config.yaml
     volumes:
-      - ./docker/observability/tempo-config.yaml:/etc/tempo/config.yaml:ro
+      - ./observability/tempo-config.yaml:/etc/tempo/config.yaml:ro
     ports:
       - "127.0.0.1:${AEGIS_TEMPO_PORT:-3200}:3200"
     healthcheck:
@@ -112,7 +112,7 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
     volumes:
-      - ./docker/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
     ports:
       - "127.0.0.1:${AEGIS_GRAFANA_PORT:-3000}:3000"
     healthcheck:

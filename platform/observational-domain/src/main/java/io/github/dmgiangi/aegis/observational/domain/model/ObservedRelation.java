@@ -1,5 +1,6 @@
 package io.github.dmgiangi.aegis.observational.domain.model;
 
+import java.util.Collections;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
@@ -24,5 +25,10 @@ public record ObservedRelation(
     if (hasSource != hasTarget && degradedBoundaryMetadata == null) {
       throw new IllegalArgumentException("one-sided relation requires degradedBoundaryMetadata");
     }
+  }
+
+  @Override
+  public Map<String, Object> attributes() {
+    return Collections.unmodifiableMap(attributes);
   }
 }
