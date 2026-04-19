@@ -1,17 +1,18 @@
 # Aegis-SRE Development Workflow
 
-This document defines the agile development flow for Aegis-SRE, optimized for a single-developer environment with automated quality enforcement.
+This document defines the agile development flow for Aegis-SRE, optimized for a single-developer environment with automated remote quality enforcement.
 
-## 1. Direct Development Model
+## 1. Validated Branch Model
 
-The standard development flow happens directly on the `master` branch.
+The standard development flow uses short-lived feature branches to ensure remote validation before changes reach the main line.
 
+- **Branches**: Use descriptive names (`feat/feature-name`, `fix/issue-id`, `refactor/component`).
 - **Commits**: Use **Conventional Commits** (`feat:`, `fix:`, `refactor:`, `docs:`, `build:`, `chore:`).
 - **Atomic Changes**: Modify `platform/`, `services/`, and `testing/` together when part of the same logical objective.
 
 ## 2. Local Quality Gates (Enforced by Lefthook)
 
-Quality is guaranteed at the workstation level before the code reaches the repository.
+Quality is guaranteed at the workstation level before the code is pushed.
 
 - **Pre-commit**: Executes the full validation cycle. This includes:
     - Code formatting correction (`spotless:apply`).
@@ -20,13 +21,13 @@ Quality is guaranteed at the workstation level before the code reaches the repos
     - Deep static analysis (`SpotBugs`).
 - **Pre-push**: Redundant, as the pre-commit gate ensures only verified code is committed.
 
-## 3. Optional Ceremonial Usage
+## 3. The Remote Validation Gate (Pull Requests)
 
-GitHub Issues and Pull Requests are not mandatory for standard tasks. They are used only for:
+Pull Requests act as the mandatory remote verification gate.
 
-- **Backlog**: Tracking complex bugs or future feature proposals that are intentionally deferred.
-- **Async Reviews**: When an AI agent performs long-running tasks that require human review before merging.
-- **Risk Isolation**: Testing high-risk architectural changes in a separate branch.
+- **CI Trigger**: Every push to a branch or PR triggers the **Build Validation** pipeline.
+- **Merge Requirement**: Changes must only be merged into `master` after the remote Build Validation pipeline is **green**.
+- **Clean History**: Use **Squash and Merge** for standard features to keep the `master` history focused on logical, atomic objectives.
 
 ## 4. Documentation First
 
