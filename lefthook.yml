@@ -10,4 +10,4 @@ pre-commit:
 pre-push:
   commands:
     full-verify:
-      run: mvn spotless:apply clean verify
+      run: mvn spotless:apply clean install -P local-dev-image
