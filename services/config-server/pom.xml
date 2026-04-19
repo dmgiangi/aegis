@@ -5,13 +5,12 @@
 
     <parent>
         <groupId>io.github.dmgiangi.aegis</groupId>
-        <artifactId>aegis-spring-boot-parent</artifactId>
-        <version>0.1.1</version>
-        <relativePath/>
+        <artifactId>aegis-services</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>aegis-config-server</artifactId>
-    <version>${revision}</version>
     <name>Aegis Config Server</name>
     <description>Centralized Spring Cloud Config Server for local and repository bootstrap.</description>
 

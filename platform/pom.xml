@@ -3,57 +3,20 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.dmgiangi.aegis</groupId>
+    <parent>
+        <groupId>io.github.dmgiangi.aegis</groupId>
+        <artifactId>aegis-root</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
     <artifactId>aegis-platform</artifactId>
-    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>Aegis Platform Reactor</name>
-    <description>Platform reactor for the Aegis BOM and Spring Boot parent.</description>
-
-    <properties>
-        <revision>0.1.0-SNAPSHOT</revision>
-    </properties>
-
-    <distributionManagement>
-        <repository>
-            <id>github</id>
-            <url>https://maven.pkg.github.com/dmgiangi/aegis</url>
-        </repository>
-    </distributionManagement>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.7.2</version>
-                <configuration>
-                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
-                    <updatePomFile>true</updatePomFile>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>flatten</id>
-                        <phase>process-resources</phase>
-                        <goals>
-                            <goal>flatten</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>flatten-clean</id>
-                        <phase>clean</phase>
-                        <goals>
-                            <goal>clean</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
+    <description>Platform reactor for the Aegis core libraries and Spring parent.</description>
 
     <modules>
-        <module>bom</module>
         <module>logging-config</module>
         <module>spring-boot-parent</module>
         <module>observational-domain</module>

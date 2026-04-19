@@ -14,7 +14,7 @@ The target architecture and engineering model are documented in the architecture
 ## Current Repository Status
 
 The repository currently contains:
-- a Maven multi-module workspace under `platform/`, `services/`, and `testing/`
+- a unified Maven reactor in the root managing `platform/`, `services/`, and `testing/`
 - a first real deployable service in `services/config-server`
 - local compose assets for infrastructure and observability
 - repository-level verification modules for infrastructure, observability, and config-server bootstrap flows
@@ -24,22 +24,22 @@ The full Aegis-SRE runtime described in the architecture docs is still target-st
 
 ## Quick Start
 
-Build the platform artifacts:
+Build the entire workspace (platform, services, and testing):
 
 ```bash
-mvn -B -f platform/pom.xml clean install
+mvn -B clean install
 ```
 
-Build the services reactor:
+Build the workspace skipping tests:
 
 ```bash
-mvn -B -f services/pom.xml clean install
+mvn -B clean install -DskipTests
 ```
 
 Run the repository-level verification modules:
 
 ```bash
-mvn -B -f testing/pom.xml clean verify
+mvn -B clean verify
 ```
 
 Start the local development stack:
@@ -77,7 +77,7 @@ docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.pr
 
 ### Workflow And Policy
 - `docs/policy/issue-workflow.md`: issue, branch, PR, merge, and documentation-update workflow
-- `docs/policy/release-versioning.md`: release trains, versioning policy, and release order
+- `docs/policy/release-versioning.md`: unified release train, tag naming, and versioning policy
 - `docs/policy/documentation-ownership.md`: documentation scope, authority, and ownership map
 
 ### Contributor And Agent Guidance

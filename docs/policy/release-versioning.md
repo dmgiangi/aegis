@@ -2,35 +2,28 @@
 
 This document defines the repository-level versioning and release policy for Maven artifacts and container images.
 
-## 1. Two Release Trains
+## 1. Unified Release Train
 
-The repository uses two independent release trains:
+The repository uses a **Unified Release Train**. All artifacts and container images within this repository are released together under a single version defined in the **Root POM**.
 
-- **Platform version** for every artifact under `platform/`
-- **Services version** for every deployable artifact under `services/`
-
-The platform release train covers:
-
-- `aegis-bom`
+This covers:
+- **Root POM** (which also acts as the central Bill of Materials / BOM)
 - `aegis-spring-boot-parent`
-- `aegis-service-logging`
+- Shared libraries under `platform/` (e.g., `observational-domain`, `logging-config`)
+- Deployable services under `services/`
+- Verification modules under `testing/`
 
-The services release train covers all deployable services in the `services/` reactor.
+## 2. Tag Namespace
 
-## 2. Tag Namespaces
+Release tags use the standard semantic versioning namespace:
 
-Release tags must use explicit namespaces:
-
-- `platform-vX.Y.Z`
-- `services-vX.Y.Z`
-
-Generic tags such as `vX.Y.Z` are forbidden.
+- `vX.Y.Z`
 
 ## 3. Development Versions
 
 POM files in source control stay on snapshot development versions. Release versions are not committed for every release.
 
-The repository uses Maven CI-friendly versions with the `revision` property. Local development keeps snapshot defaults such as `0.1.0-SNAPSHOT`, while release workflows inject the final version from the Git tag.
+The repository uses Maven CI-friendly versions with the `revision` property defined in the Root POM. Local development keeps snapshot defaults such as `0.1.0-SNAPSHOT`, while release workflows inject the final version from the Git tag.
 
 ## 4. Release Injection
 
@@ -40,24 +33,11 @@ Release workflows must parse the semantic version from the tag and inject it tem
 
 Release automation must not rewrite POM files during the workflow.
 
-## 5. Release Order
+## 5. Internal Dependencies
 
-Services must never be released against unreleased platform artifacts.
+Internal dependencies between modules in this repository (e.g., a service depending on a platform library) must always use `${project.version}` or `${revision}` to ensure they are resolved correctly within the same build reactor.
 
-Required order:
-
-1. Create `platform-vA.B.C`
-2. Publish all `platform/` artifacts with version `A.B.C`
-3. Update `services/` to consume released platform version `A.B.C`
-4. Merge that services change
-5. Create `services-vX.Y.Z`
-6. Publish all deployable service artifacts with version `X.Y.Z`
-
-## 6. Snapshot Guard
-
-Services release CI must fail if any consumed platform artifact version ends with `-SNAPSHOT`.
-
-## 7. Container Tagging
+## 6. Container Tagging
 
 Every released service image must publish at least:
 
@@ -66,7 +46,7 @@ Every released service image must publish at least:
 
 The semantic tag is the human-facing release tag. The SHA tag is mandatory for traceability and rollback.
 
-## 8. Compatibility Rule
+## 7. Compatibility Rule
 
 Before `1.0.0`, version changes may remain pragmatic, but breaking changes must still be documented in pull requests and release notes.
 
