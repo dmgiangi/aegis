@@ -13,7 +13,7 @@ pre-push:
       run: |
         # Clean local dev images to ensure a fresh build
         docker rmi $(docker images 'aegis/*:dev' -q) 2>/dev/null || true
-        # Build and Install artifacts and OCI images (skip tests)
-        # mvn -B clean install -DskipTests -P local-dev-image
-        # Full verification using the newly built images (Disabled for speed)
-        # mvn -B install -P local-dev-image
+        # Build and install artifacts while producing the local dev images once.
+        mvn -B clean install -DskipTests -P local-dev-image
+        # Run the full verification cycle against the freshly built local images.
+        mvn -B verify
