@@ -31,7 +31,7 @@
 
     <properties>
         <!-- CI-Friendly Versioning: overridden during release with -Drevision=X.Y.Z -->
-        <revision>0.1.1-SNAPSHOT</revision>
+        <revision>0.1.4-SNAPSHOT</revision>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
