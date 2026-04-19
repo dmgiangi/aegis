@@ -37,7 +37,7 @@ final class ConfigServerComposeStackTests {
 
   @BeforeAll
   static void startComposeStack() throws Exception {
-    buildLocalConfigServerImage();
+    assertLocalConfigServerImageAvailable();
     composeEnvFile = Files.createTempFile("aegis-config-server-compose-", ".env");
     Files.writeString(
         composeEnvFile,
@@ -94,16 +94,8 @@ final class ConfigServerComposeStackTests {
     return HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
   }
 
-  private static void buildLocalConfigServerImage() throws Exception {
-    runCommand(
-        REPOSITORY_ROOT,
-        "mvn",
-        "-B",
-        "-pl",
-        "services/config-server",
-        "-P",
-        "local-dev-image",
-        "package");
+  private static void assertLocalConfigServerImageAvailable() throws Exception {
+    runCommand(REPOSITORY_ROOT, "docker", "image", "inspect", "aegis/config-server:dev");
   }
 
   private static void runCompose(String... args) throws Exception {
