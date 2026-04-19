@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/dmgiangi/aegis/compare/v0.1.2...v0.1.3) (2026-04-19)
+
+
+### Bug Fixes
+
+* **release:** build local images before deploy ([184089f](https://github.com/dmgiangi/aegis/commit/184089f86f279b788e0caa0188df9975994c165a))
+
 ## [0.1.2](https://github.com/dmgiangi/aegis/compare/v0.1.1...v0.1.2) (2026-04-19)
 
 
