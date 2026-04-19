@@ -3,6 +3,11 @@
 
 pre-commit:
   commands:
-    format-and-verify:
-      glob: "*"
+    format-check:
+      glob: "*.{java,xml}"
+      run: mvn spotless:check
+
+pre-push:
+  commands:
+    full-verify:
       run: mvn spotless:apply clean verify
