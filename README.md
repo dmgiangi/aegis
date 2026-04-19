@@ -45,20 +45,20 @@ mvn -B clean verify
 Start the local development stack:
 
 ```bash
-docker compose -f compose.base.yml -f compose.dev.yml up -d
+docker compose -f docker/compose.base.yml -f docker/compose.dev.yml up -d
 ```
 
 Run the test-oriented service stack with locally built `:dev` images:
 
 ```bash
-docker compose -f compose.base.yml -f compose.test.yml up -d
+docker compose -f docker/compose.base.yml -f docker/compose.test.yml up -d
 ```
 
 Start the production-like stack with explicit released service images:
 
 ```bash
-cp compose.prodlike.env.example compose.prodlike.env
-docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.prodlike.yml up -d
+cp docker/compose.prodlike.env.example docker/compose.prodlike.env
+docker compose --env-file docker/compose.prodlike.env -f docker/compose.base.yml -f docker/compose.prodlike.yml up -d
 ```
 
 ## Documentation Map

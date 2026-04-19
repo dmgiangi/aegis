@@ -16,7 +16,7 @@ Use `README.md` for the current repository status and quick-start commands. Comm
 Current verification entry points (Unified Reactor):
 - `mvn -B clean install` builds and installs all artifacts.
 - `mvn -B clean verify` runs the entire project verification, including integration tests.
-- `docker compose -f compose.base.yml -f compose.dev.yml up -d` starts the local development stack declared in the repository.
+- `docker compose -f docker/compose.base.yml -f docker/compose.dev.yml up -d` starts the local development stack declared in the repository.
 
 ## Coding Style & Naming Conventions
 
