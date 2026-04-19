@@ -1,20 +1,16 @@
 # Issue Workflow
 
-Every repository change must start from a tracked GitHub issue and follow the enforced GitHub workflow.
+The canonical workflow is defined in `docs/policy/workflow.md`. This rule records the active enforcement summary.
 
 Mandatory rules:
-- Create a branch from `master` named `issue-<id>-<slug>`.
+- Use short-lived branches from `master`; branch names must be descriptive, but no single naming pattern is mandatory.
 - Do not commit directly to `master`.
-- Open a pull request for every issue, including documentation and rule changes.
-- Use Conventional Commits on the issue branch.
-- Reference the GitHub issue in the pull request.
-- Declare the issue class in the pull request.
-- State which canonical docs were reviewed in the pull request.
-- State whether canonical docs were updated, or explicitly state that no canonical-doc change was required.
+- Open a pull request for every repository change, including documentation and rule changes.
+- Use Conventional Commits on working branches.
 - Complete the pull request checklist before merge.
 - Wait for all required GitHub checks to be green before merge.
-- Merge into `master` by rebase merge only.
-- Close the issue only after merge.
+- Merge into `master` only after the remote validation gate is green.
+- Prefer Squash and Merge to keep `master` history focused on logical, atomic objectives.
 - Do not modify both `platform/` and `services/` in the same pull request unless the pull request declares an approved exception.
 
 Issue interpretation rule:
@@ -31,7 +27,7 @@ Documentation gate:
 Canonical-doc review map:
 - Review `README.md` and `AGENTS.md` for repository-shape, runnable-module, local-command, or ownership changes.
 - Review the relevant docs under `docs/architecture/` for architecture, methodology, or stack changes.
-- Review `docs/policy/issue-workflow.md` together with `.codex/rules/issue-workflow.md` when the issue workflow contract changes.
+- Review `docs/policy/workflow.md` together with `.codex/rules/issue-workflow.md` when the workflow contract changes.
 
 Governance rule:
 - Keep `.codex/rules/` as the only active repository rule tree.
