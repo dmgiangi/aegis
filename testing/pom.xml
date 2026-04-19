@@ -16,6 +16,38 @@
     <name>Aegis Testing Reactor</name>
     <description>Dedicated reactor for repository-level integration, compose, and end-to-end test suites.</description>
 
+    <build>
+        <plugins>
+            <!-- Do not generate a JAR for testing modules -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Do not install testing artifacts to local .m2 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+            <!-- Do not deploy testing artifacts to remote registry -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
     <modules>
         <module>config-server-compose-tests</module>
         <module>infrastructure-compose-tests</module>
