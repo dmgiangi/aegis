@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -16,31 +17,34 @@ class AegisConfigServerApplicationTests {
     private int port;
 
     @Test
+    @SuppressWarnings("unchecked")
     void healthEndpointReportsUp() {
         RestClient restClient = restClient();
-        Map response = restClient.get()
+        Map<String, Object> response = restClient.get()
                 .uri("/actuator/health")
                 .retrieve()
                 .body(Map.class);
 
-        assertThat(response).isNotNull();
+        Objects.requireNonNull(response, "response must not be null");
         assertThat(response).containsEntry("status", "UP");
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void configServerServesPropertiesFromTheNativeBackend() {
         RestClient restClient = restClient();
-        Map response = restClient.get()
+        Map<String, Object> response = restClient.get()
                 .uri("/demo-service/default")
                 .retrieve()
                 .body(Map.class);
 
-        assertThat(response).isNotNull();
+        Objects.requireNonNull(response, "response must not be null");
         assertThat(response).containsEntry("name", "demo-service");
         assertThat(response).containsEntry("label", null);
         assertThat(response.get("profiles")).asList().containsExactly("default");
 
         List<Map<String, Object>> propertySources = (List<Map<String, Object>>) response.get("propertySources");
+        Objects.requireNonNull(propertySources, "propertySources must not be null");
         assertThat(propertySources).isNotEmpty();
         assertThat(propertySources.getFirst()).containsEntry("name", "classpath:/config/demo-service.yaml");
 
@@ -49,14 +53,15 @@ class AegisConfigServerApplicationTests {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void missingApplicationReturnsAnEmptyPropertySourceList() {
         RestClient restClient = restClient();
-        Map response = restClient.get()
+        Map<String, Object> response = restClient.get()
                 .uri("/missing-service/default")
                 .retrieve()
                 .body(Map.class);
 
-        assertThat(response).isNotNull();
+        Objects.requireNonNull(response, "response must not be null");
         assertThat(response).containsEntry("name", "missing-service");
         assertThat(response.get("profiles")).asList().containsExactly("default");
         assertThat(response.get("propertySources")).asList().isEmpty();
