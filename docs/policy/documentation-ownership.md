@@ -22,9 +22,14 @@ This document defines which file is authoritative for each documentation concern
 
 ## Policy
 
-- `docs/policy/workflow.md`: commit rules, local gates, and workflow contract
-- `docs/policy/release-versioning.md`: release trains, tag naming, release order, and versioning policy
+- `docs/policy/workflow.md`: commit rules, local gates, and development model
+- `docs/policy/release-versioning.md`: unified release train, tag naming, and versioning policy
 - `docs/policy/documentation-ownership.md`: documentation scope and authority map
+
+## Research and Prompts
+
+- `docs/research/`: deep research reports and architectural deconstructions used for stabilization
+- `docs/prompts/`: agentic prompts used for collaborative deep research
 
 ## Contributor And Agent Guidance
 
