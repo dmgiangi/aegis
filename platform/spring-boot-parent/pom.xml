@@ -4,23 +4,19 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.2</version>
-        <relativePath/>
+        <groupId>io.github.dmgiangi.aegis</groupId>
+        <artifactId>aegis-root</artifactId>
+        <version>${revision}</version>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <groupId>io.github.dmgiangi.aegis</groupId>
     <artifactId>aegis-spring-boot-parent</artifactId>
-    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>Aegis Spring Boot Parent</name>
     <description>Shared parent for deployable Aegis Spring Boot services.</description>
 
     <properties>
-        <revision>0.1.0-SNAPSHOT</revision>
-        <java.version>25</java.version>
         <jib.to.image.prefix>ghcr.io/dmgiangi/aegis</jib.to.image.prefix>
         <aegis.local.image.prefix>aegis</aegis.local.image.prefix>
         <aegis.local.image.tag>dev</aegis.local.image.tag>
@@ -28,26 +24,6 @@
         <aegis.jib.target.image>${jib.to.image.prefix}/${aegis.image.name}:${project.version}</aegis.jib.target.image>
         <jib.from.image>eclipse-temurin:25-jre@sha256:a9980cb3777d2b7b0d513800c3debc034c101530b96db4aadccb845f867fca9e</jib.from.image>
     </properties>
-
-    <distributionManagement>
-        <repository>
-            <id>github</id>
-            <url>https://maven.pkg.github.com/dmgiangi/aegis</url>
-        </repository>
-    </distributionManagement>
-
-    <dependencyManagement>
-        <dependencies>
-            <!-- Import the Root POM as the project BOM -->
-            <dependency>
-                <groupId>io.github.dmgiangi.aegis</groupId>
-                <artifactId>aegis-root</artifactId>
-                <version>${project.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -58,49 +34,11 @@
     </dependencies>
 
     <build>
-        <plugins>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>flatten-maven-plugin</artifactId>
-                <inherited>false</inherited>
-                <version>1.7.2</version>
-                <configuration>
-                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
-                    <updatePomFile>true</updatePomFile>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>flatten</id>
-                        <phase>process-resources</phase>
-                        <goals>
-                            <goal>flatten</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>flatten-clean</id>
-                        <phase>clean</phase>
-                        <goals>
-                            <goal>clean</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-
         <pluginManagement>
             <plugins>
                 <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <configuration>
-                        <release>${java.version}</release>
-                        <parameters>true</parameters>
-                    </configuration>
-                </plugin>
-                <plugin>
                     <groupId>com.google.cloud.tools</groupId>
                     <artifactId>jib-maven-plugin</artifactId>
-                    <version>3.5.1</version>
                     <configuration>
                         <from>
                             <image>${jib.from.image}</image>
@@ -108,10 +46,6 @@
                         <to>
                             <image>${aegis.jib.target.image}</image>
                         </to>
-                        <container>
-                            <creationTime>USE_CURRENT_TIMESTAMP</creationTime>
-                            <format>OCI</format>
-                        </container>
                     </configuration>
                 </plugin>
             </plugins>
