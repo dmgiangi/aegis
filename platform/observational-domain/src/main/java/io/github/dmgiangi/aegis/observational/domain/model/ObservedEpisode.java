@@ -5,17 +5,15 @@ public record ObservedEpisode(
     OccurrenceTimeframe timeframe,
     ObservedTopologySlice observedTopologySlice,
     SignalSignature signature,
-    String signatureGenerationVersion
-) {
+    String signatureGenerationVersion) {
 
-    public ObservedEpisode {
-        episodeId = ModelSupport.requireNonNull(episodeId, "episodeId");
-        timeframe = ModelSupport.requireNonNull(timeframe, "timeframe");
-        observedTopologySlice = ModelSupport.requireNonNull(observedTopologySlice, "observedTopologySlice");
-        signature = ModelSupport.requireNonNull(signature, "signature");
-        signatureGenerationVersion = ModelSupport.requireNonBlank(
-            signatureGenerationVersion,
-            "signatureGenerationVersion"
-        );
-    }
+  public ObservedEpisode {
+    episodeId = ModelSupport.requireNonNull(episodeId, "episodeId");
+    timeframe = ModelSupport.requireNonNull(timeframe, "timeframe");
+    observedTopologySlice =
+        ModelSupport.requireNonNull(observedTopologySlice, "observedTopologySlice");
+    signature = ModelSupport.requireNonNull(signature, "signature");
+    signatureGenerationVersion =
+        ModelSupport.requireNonBlank(signatureGenerationVersion, "signatureGenerationVersion");
+  }
 }
