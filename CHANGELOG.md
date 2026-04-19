@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/dmgiangi/aegis/compare/v0.1.1...v0.1.2) (2026-04-19)
+
+
+### Bug Fixes
+
+* **rules:** realign workflow rules with canonical policy ([3ea4229](https://github.com/dmgiangi/aegis/commit/3ea42298a37fc837fc86ef34453c69a2095dac6c))
+
 ## [0.1.1](https://github.com/dmgiangi/aegis/compare/v0.1.0...v0.1.1) (2026-04-19)
 
 
