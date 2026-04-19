@@ -12,16 +12,15 @@ public record ObservedResource(
     List<RelationId> adjacentRelationIds,
     List<MetricReference> metricReferences,
     List<SpanReference> spanReferences,
-    List<LogReference> logReferences
-) {
+    List<LogReference> logReferences) {
 
-    public ObservedResource {
-        resourceId = ModelSupport.requireNonNull(resourceId, "resourceId");
-        resourceType = ModelSupport.requireNonBlank(resourceType, "resourceType");
-        attributes = ModelSupport.immutableMap(attributes);
-        adjacentRelationIds = ModelSupport.immutableList(adjacentRelationIds);
-        metricReferences = ModelSupport.immutableList(metricReferences);
-        spanReferences = ModelSupport.immutableList(spanReferences);
-        logReferences = ModelSupport.immutableList(logReferences);
-    }
+  public ObservedResource {
+    resourceId = ModelSupport.requireNonNull(resourceId, "resourceId");
+    resourceType = ModelSupport.requireNonBlank(resourceType, "resourceType");
+    attributes = ModelSupport.immutableMap(attributes);
+    adjacentRelationIds = ModelSupport.immutableList(adjacentRelationIds);
+    metricReferences = ModelSupport.immutableList(metricReferences);
+    spanReferences = ModelSupport.immutableList(spanReferences);
+    logReferences = ModelSupport.immutableList(logReferences);
+  }
 }

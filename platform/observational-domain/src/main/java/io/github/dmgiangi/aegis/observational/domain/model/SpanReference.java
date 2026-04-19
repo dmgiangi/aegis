@@ -10,14 +10,13 @@ public record SpanReference(
     @Nullable String parentSpanId,
     @Nullable String spanKind,
     Instant observedAt,
-    String sourceLocator
-) {
+    String sourceLocator) {
 
-    public SpanReference {
-        spanRefId = ModelSupport.requireNonBlank(spanRefId, "spanRefId");
-        traceId = ModelSupport.requireNonBlank(traceId, "traceId");
-        spanId = ModelSupport.requireNonBlank(spanId, "spanId");
-        observedAt = ModelSupport.requireNonNull(observedAt, "observedAt");
-        sourceLocator = ModelSupport.requireNonBlank(sourceLocator, "sourceLocator");
-    }
+  public SpanReference {
+    spanRefId = ModelSupport.requireNonBlank(spanRefId, "spanRefId");
+    traceId = ModelSupport.requireNonBlank(traceId, "traceId");
+    spanId = ModelSupport.requireNonBlank(spanId, "spanId");
+    observedAt = ModelSupport.requireNonNull(observedAt, "observedAt");
+    sourceLocator = ModelSupport.requireNonBlank(sourceLocator, "sourceLocator");
+  }
 }
