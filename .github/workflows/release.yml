@@ -39,6 +39,9 @@ jobs:
           set -euo pipefail
           echo "${GHCR_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
 
+      - name: Build local OCI images for compose-backed tests
+        run: mvn -B clean install -DskipTests -P local-dev-image
+
       - name: Deploy Unified Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -48,7 +51,7 @@ jobs:
           set -euo pipefail
           VERSION="${REF_NAME#v}"
           SHORT_SHA="${SHA::7}"
-          mvn -B clean deploy \
+          mvn -B deploy \
             -Drevision="${VERSION}" \
             -Djib.to.tags="sha-${SHORT_SHA}"
 
@@ -103,5 +106,5 @@ jobs:
           fi
 
           git add pom.xml
-          git commit -m "chore: prepare next snapshot ${NEXT_SNAPSHOT}"
+          git commit -m "chore: prepare next snapshot ${NEXT_SNAPSHOT} [skip ci]"
           git push origin HEAD:master
