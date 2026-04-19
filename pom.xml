@@ -11,19 +11,26 @@
     <name>Aegis Root Reactor</name>
     <description>Root reactor and central BOM for the Aegis-SRE platform.</description>
 
+    <!--
+        Aegis follows a Unified Release Train model.
+        The entire repository is versioned and released together using the ${revision} property.
+        This POM acts as the central Bill of Materials (BOM) and build configuration source.
+    -->
+
     <properties>
+        <!-- CI-Friendly Versioning: overridden during release with -Drevision=X.Y.Z -->
         <revision>0.1.0-SNAPSHOT</revision>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- Dependencies Versions -->
+        <!-- Centralized Dependency Versions -->
         <spring.boot.version>4.0.2</spring.boot.version>
         <spring.cloud.version>2025.1.1</spring.cloud.version>
         <spring.ai.version>2.0.0-M2</spring.ai.version>
         <testcontainers.version>2.0.3</testcontainers.version>
         <jspecify.version>1.0.0</jspecify.version>
 
-        <!-- Plugins Versions -->
+        <!-- Build Plugin Versions -->
         <flatten-maven-plugin.version>1.7.2</flatten-maven-plugin.version>
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
@@ -46,6 +53,7 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Aegis uses Bill of Materials to ensure version consistency across all modules -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
@@ -88,7 +96,7 @@
     </dependencyManagement>
 
     <dependencies>
-        <!-- Global Null-Safety Annotations -->
+        <!-- Global Null-Safety Annotations: Required for NullAway formal analysis -->
         <dependency>
             <groupId>org.jspecify</groupId>
             <artifactId>jspecify</artifactId>
@@ -99,6 +107,11 @@
     <build>
         <pluginManagement>
             <plugins>
+                <!--
+                    Strict Java Compiler Configuration:
+                    Integrates Google Error Prone and Uber NullAway for compile-time bug detection.
+                    Requires JDK internal exports to allow AST analysis on JDK 16+.
+                -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
@@ -113,6 +126,7 @@
                             <arg>--should-stop=ifError=FLOW</arg>
                             <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
                             <arg>-Xplugin:ErrorProne -Xep:NullAway:ERROR -XepOpt:NullAway:AnnotatedPackages=io.github.dmgiangi.aegis</arg>
+                            <!-- Mandatory exports for Error Prone on JDK 16+ -->
                             <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
                             <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED</arg>
                             <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED</arg>
@@ -139,6 +153,7 @@
                     </configuration>
                 </plugin>
 
+                <!-- Enable dynamic agent loading (Mockito/ByteBuddy) on modern JDKs -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
@@ -148,6 +163,7 @@
                     </configuration>
                 </plugin>
 
+                <!-- Shared repackaging logic for Spring Boot executable artifacts -->
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>
@@ -161,6 +177,7 @@
                     </executions>
                 </plugin>
 
+                <!-- Centralized OCI Image configuration via Jib -->
                 <plugin>
                     <groupId>com.google.cloud.tools</groupId>
                     <artifactId>jib-maven-plugin</artifactId>
@@ -173,6 +190,11 @@
                     </configuration>
                 </plugin>
 
+                <!--
+                    Flatten Plugin: Sanitizes the POM for distribution.
+                    Keeps the repository root and module roots clean by generating
+                    temporary flattened POMs inside the 'target' directory.
+                -->
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>flatten-maven-plugin</artifactId>
@@ -203,7 +225,7 @@
         </pluginManagement>
 
         <plugins>
-            <!-- CI-Friendly versions handling (Global) -->
+            <!-- Global activation of the Flatten plugin for CI-friendly version resolution -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
@@ -225,7 +247,11 @@
                 </executions>
             </plugin>
 
-            <!-- Static Analysis: SpotBugs -->
+            <!--
+                Static Analysis: SpotBugs + FindSecBugs.
+                Executes during the 'verify' phase. Fail-on-error is enabled by default.
+                Exclusions are managed in spotbugs-exclude.xml.
+            -->
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>

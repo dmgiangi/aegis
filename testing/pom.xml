@@ -16,6 +16,12 @@
     <name>Aegis Testing Reactor</name>
     <description>Dedicated reactor for repository-level integration, compose, and end-to-end test suites.</description>
 
+    <!--
+        This reactor manages verification modules.
+        Artifacts here are NOT intended for deployment or installation.
+        The goal is to provide a container for integration tests that run during 'verify'.
+    -->
+
     <build>
         <plugins>
             <!-- Do not generate a JAR for testing modules -->

@@ -17,15 +17,19 @@
     <description>Shared parent for deployable Aegis Spring Boot services.</description>
 
     <properties>
+        <!-- OCI Image Configuration (GHCR) -->
         <jib.to.image.prefix>ghcr.io/dmgiangi/aegis</jib.to.image.prefix>
         <aegis.local.image.prefix>aegis</aegis.local.image.prefix>
         <aegis.local.image.tag>dev</aegis.local.image.tag>
         <aegis.image.name>${project.artifactId}</aegis.image.name>
         <aegis.jib.target.image>${jib.to.image.prefix}/${aegis.image.name}:${project.version}</aegis.jib.target.image>
+
+        <!-- Base Image: Using Eclipse Temurin JRE on Java 25 -->
         <jib.from.image>eclipse-temurin:25-jre@sha256:a9980cb3777d2b7b0d513800c3debc034c101530b96db4aadccb845f867fca9e</jib.from.image>
     </properties>
 
     <dependencies>
+        <!-- Shared Logging configuration for all Spring Boot services -->
         <dependency>
             <groupId>io.github.dmgiangi.aegis</groupId>
             <artifactId>aegis-service-logging</artifactId>
@@ -52,7 +56,7 @@
         </pluginManagement>
 
         <plugins>
-            <!-- Services should deploy as OCI images, not JARs -->
+            <!-- Services deploy as OCI images, so skip Maven JAR deployment -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-deploy-plugin</artifactId>
@@ -61,6 +65,7 @@
                 </configuration>
             </plugin>
 
+            <!-- Hook Jib to the deploy phase to publish images automatically -->
             <plugin>
                 <groupId>com.google.cloud.tools</groupId>
                 <artifactId>jib-maven-plugin</artifactId>
@@ -78,6 +83,7 @@
     </build>
 
     <profiles>
+        <!-- Profile to build the OCI image locally without pushing to a registry -->
         <profile>
             <id>local-dev-image</id>
             <properties>
