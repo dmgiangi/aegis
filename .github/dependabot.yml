@@ -1,17 +1,14 @@
 version: 2
 updates:
   - package-ecosystem: "maven"
-    directory: "/" # Root directory where the aggregator POM resides
+    directory: "/"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 10
     groups:
-      spring-dependencies:
+      all-maven-dependencies:
         patterns:
-          - "org.springframework.*"
-      testcontainers-dependencies:
-        patterns:
-          - "org.testcontainers.*"
+          - "*"
     labels:
       - "dependencies"
       - "unified-release-train"
@@ -20,3 +17,7 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      all-actions:
+        patterns:
+          - "*"
