@@ -57,7 +57,9 @@ final class ConfigServerComposeStackTests {
   @AfterAll
   static void stopComposeStack() throws Exception {
     try {
-      runCompose("down");
+      if (composeEnvFile != null) {
+        runCompose("down");
+      }
     } finally {
       if (composeEnvFile != null) {
         Files.deleteIfExists(composeEnvFile);
