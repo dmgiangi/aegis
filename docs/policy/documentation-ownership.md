@@ -22,7 +22,7 @@ This document defines which file is authoritative for each documentation concern
 
 ## Policy
 
-- `docs/policy/issue-workflow.md`: issue, branch, pull request, merge, and workflow contract
+- `docs/policy/workflow.md`: commit rules, local gates, and workflow contract
 - `docs/policy/release-versioning.md`: release trains, tag naming, release order, and versioning policy
 - `docs/policy/documentation-ownership.md`: documentation scope and authority map
 

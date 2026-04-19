@@ -76,7 +76,7 @@ docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.pr
 - `docs/domains/observational/implementation-contract.md`: implementation-oriented generation and materialization contract for the observational domain
 
 ### Workflow And Policy
-- `docs/policy/issue-workflow.md`: issue, branch, PR, merge, and documentation-update workflow
+- `docs/policy/workflow.md`: issue, branch, PR, merge, and documentation-update workflow
 - `docs/policy/release-versioning.md`: unified release train, tag naming, and versioning policy
 - `docs/policy/documentation-ownership.md`: documentation scope, authority, and ownership map
 
@@ -89,5 +89,5 @@ docker compose --env-file compose.prodlike.env -f compose.base.yml -f compose.pr
 
 Start with:
 - `AGENTS.md` for repository-specific contributor guidance
-- `docs/policy/issue-workflow.md` for the required issue and PR process
+- `docs/policy/workflow.md` for the required issue and PR process
 - `docs/policy/documentation-ownership.md` to know which file owns which topic
