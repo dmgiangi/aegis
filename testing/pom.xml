@@ -56,6 +56,14 @@
                     <skip>true</skip>
                 </configuration>
             </plugin>
+            <!-- Testing modules do not produce OCI images -->
+            <plugin>
+                <groupId>com.google.cloud.tools</groupId>
+                <artifactId>jib-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>
