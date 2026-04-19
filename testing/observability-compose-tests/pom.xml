@@ -5,13 +5,12 @@
 
     <parent>
         <groupId>io.github.dmgiangi.aegis</groupId>
-        <artifactId>aegis-spring-boot-parent</artifactId>
-        <version>0.1.0</version>
-        <relativePath/>
+        <artifactId>aegis-testing</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>aegis-observability-compose-tests</artifactId>
-    <version>${revision}</version>
     <name>Aegis Observability Compose Tests</name>
     <description>Collector connectivity verification for the local observability stack.</description>
 

@@ -5,13 +5,12 @@
 
     <parent>
         <groupId>io.github.dmgiangi.aegis</groupId>
-        <artifactId>aegis-spring-boot-parent</artifactId>
-        <version>0.1.0</version>
-        <relativePath/>
+        <artifactId>aegis-testing</artifactId>
+        <version>${revision}</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>aegis-config-server-compose-tests</artifactId>
-    <version>${revision}</version>
     <name>Aegis Config Server Compose Tests</name>
     <description>Compose-backed verification for the config-server service image and bootstrap flow.</description>
 

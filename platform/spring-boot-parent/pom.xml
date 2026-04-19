@@ -21,7 +21,6 @@
     <properties>
         <revision>0.1.0-SNAPSHOT</revision>
         <java.version>25</java.version>
-        <jib-maven-plugin.version>3.5.1</jib-maven-plugin.version>
         <jib.to.image.prefix>ghcr.io/dmgiangi/aegis</jib.to.image.prefix>
         <aegis.local.image.prefix>aegis</aegis.local.image.prefix>
         <aegis.local.image.tag>dev</aegis.local.image.tag>
@@ -39,10 +38,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Import the Root POM as the project BOM -->
             <dependency>
                 <groupId>io.github.dmgiangi.aegis</groupId>
-                <artifactId>aegis-bom</artifactId>
-                <version>${revision}</version>
+                <artifactId>aegis-root</artifactId>
+                <version>${project.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -53,7 +53,7 @@
         <dependency>
             <groupId>io.github.dmgiangi.aegis</groupId>
             <artifactId>aegis-service-logging</artifactId>
-            <version>${revision}</version>
+            <version>${project.version}</version>
         </dependency>
     </dependencies>
 
@@ -100,7 +100,7 @@
                 <plugin>
                     <groupId>com.google.cloud.tools</groupId>
                     <artifactId>jib-maven-plugin</artifactId>
-                    <version>${jib-maven-plugin.version}</version>
+                    <version>3.5.1</version>
                     <configuration>
                         <from>
                             <image>${jib.from.image}</image>

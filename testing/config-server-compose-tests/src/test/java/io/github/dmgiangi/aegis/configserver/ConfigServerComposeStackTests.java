@@ -93,10 +93,8 @@ final class ConfigServerComposeStackTests {
                 REPOSITORY_ROOT,
                 "mvn",
                 "-B",
-                "-f",
-                "services/pom.xml",
                 "-pl",
-                "config-server",
+                "services/config-server",
                 "-P",
                 "local-dev-image",
                 "package");
