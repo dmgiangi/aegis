@@ -33,5 +33,8 @@ jobs:
           server-username: GITHUB_ACTOR
           server-password: GITHUB_TOKEN
 
-      - name: Install and Verify Unified Reactor
-        run: mvn -B clean install -P local-dev-image
+      - name: Build and Install OCI Images
+        run: mvn -B clean install -DskipTests -P local-dev-image
+
+      - name: Verify Unified Reactor
+        run: mvn -B install -P local-dev-image
