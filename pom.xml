@@ -36,26 +36,26 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Centralized Dependency Versions -->
-        <spring.boot.version>4.0.2</spring.boot.version>
+        <spring.boot.version>4.0.5</spring.boot.version>
         <spring.cloud.version>2025.1.1</spring.cloud.version>
         <spring.ai.version>2.0.0-M2</spring.ai.version>
-        <testcontainers.version>2.0.3</testcontainers.version>
+        <testcontainers.version>2.0.4</testcontainers.version>
         <jspecify.version>1.0.0</jspecify.version>
 
         <!-- Build Plugin Versions -->
-        <flatten-maven-plugin.version>1.7.2</flatten-maven-plugin.version>
-        <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
-        <maven-install-plugin.version>3.1.3</maven-install-plugin.version>
-        <maven-deploy-plugin.version>3.1.3</maven-deploy-plugin.version>
-        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+        <flatten-maven-plugin.version>1.7.3</flatten-maven-plugin.version>
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.5.5</maven-surefire-plugin.version>
+        <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
+        <maven-jar-plugin.version>3.5.0</maven-jar-plugin.version>
         <jib-maven-plugin.version>3.5.1</jib-maven-plugin.version>
-        <spotbugs-maven-plugin.version>4.9.8.0</spotbugs-maven-plugin.version>
+        <spotbugs-maven-plugin.version>4.9.8.3</spotbugs-maven-plugin.version>
         <findsecbugs-plugin.version>1.13.0</findsecbugs-plugin.version>
         <error-prone.version>2.36.0</error-prone.version>
         <nullaway.version>0.12.4</nullaway.version>
         <spotless-maven-plugin.version>3.4.0</spotless-maven-plugin.version>
-        <versions-maven-plugin.version>2.18.0</versions-maven-plugin.version>
+        <versions-maven-plugin.version>2.21.0</versions-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -247,6 +247,7 @@
                     <artifactId>versions-maven-plugin</artifactId>
                     <version>${versions-maven-plugin.version}</version>
                     <configuration>
+                        <generateBackupPoms>false</generateBackupPoms>
                         <ruleSet>
                             <rules>
                                 <!-- Ignore milestone, alpha, and beta releases -->
@@ -255,7 +256,7 @@
                                     <ignoreVersions>
                                         <ignoreVersion>
                                             <type>regex</type>
-                                            <template>(?i).*(alpha|beta|m|rc).*</template>
+                                            <version>(?i).*(alpha|beta|m|rc).*</version>
                                         </ignoreVersion>
                                     </ignoreVersions>
                                 </rule>
