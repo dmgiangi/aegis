@@ -12,14 +12,14 @@ The standard development flow uses short-lived feature branches to ensure remote
 
 ## 2. Local Quality Gates (Enforced by Lefthook)
 
-Quality is guaranteed at the workstation level before the code is pushed.
+Quality is guaranteed at the workstation level through a multi-stage approach.
 
-- **Pre-commit**: Executes the full validation cycle. This includes:
+- **Pre-commit**: Ensures code style and formatting compliance (`spotless:check`). This remains fast to allow rapid local iteration.
+- **Pre-push**: Executes the full validation cycle before code reaches the remote gate. This includes:
     - Code formatting correction (`spotless:apply`).
     - Formal correctness and Null-Safety analysis (`NullAway/Error Prone`).
     - Unit and Integration tests (Docker/Compose).
     - Deep static analysis (`SpotBugs`).
-- **Pre-push**: Redundant, as the pre-commit gate ensures only verified code is committed.
 
 ## 3. The Remote Validation Gate (Pull Requests)
 
