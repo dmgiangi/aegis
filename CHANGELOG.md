@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/dmgiangi/aegis/compare/v0.1.0...v0.1.1) (2026-04-19)
+
+
+### Bug Fixes
+
+* **release:** chain snapshot bump after publish ([f879081](https://github.com/dmgiangi/aegis/commit/f8790812c50d731d7df5d3278d00ea80fee4822e))
+* **release:** export github token for maven deploy ([1dade91](https://github.com/dmgiangi/aegis/commit/1dade914ef800bc4416afdf93b2e109cdd55da09))
+
 ## 0.1.0 (2026-04-19)
 
 
