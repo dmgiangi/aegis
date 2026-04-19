@@ -33,5 +33,5 @@ jobs:
           server-username: GITHUB_ACTOR
           server-password: GITHUB_TOKEN
 
-      - name: Verify Unified Reactor
-        run: mvn -B clean verify
+      - name: Install and Verify Unified Reactor
+        run: mvn -B clean install -P local-dev-image
