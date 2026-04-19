@@ -16,6 +16,11 @@
     <name>Aegis Platform Reactor</name>
     <description>Platform reactor for the Aegis core libraries and Spring parent.</description>
 
+    <!--
+        This reactor manages shared Java libraries and the base parent configuration.
+        Artifacts here are intended to be deployed as JARs to the Maven Registry.
+    -->
+
     <modules>
         <module>logging-config</module>
         <module>spring-boot-parent</module>

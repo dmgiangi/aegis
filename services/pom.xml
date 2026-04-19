@@ -16,6 +16,12 @@
     <name>Aegis Services Reactor</name>
     <description>Services reactor for deployable Aegis applications.</description>
 
+    <!--
+        This reactor manages deployable microservices.
+        All modules here inherit from aegis-spring-boot-parent and are
+        deployed as OCI images to GHCR during the 'deploy' phase.
+    -->
+
     <modules>
         <module>config-server</module>
     </modules>
