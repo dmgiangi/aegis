@@ -27,3 +27,6 @@ mvnw
 mvnw.cmd
 **/release-temp/
 **/jib-build-temp/
+
+### Local notes ###
+.notes/
