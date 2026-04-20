@@ -1,23 +1,18 @@
-# Testing And Observability
-
-The canonical architecture and policy docs are the source of truth. This rule summarizes the default expectations for implementation work and how to handle justified exceptions.
-
-Default expectations:
-- Write tests together with the feature, not after the fact.
-- Use JUnit 5 for pure domain and algorithmic logic.
-- Use Testcontainers for integration tests that touch infrastructure. Do not rely on `@MockBean` for databases, brokers, caches, or OpenTelemetry infrastructure.
-- Cover both success paths and failure paths, including malformed payloads, timeouts, and dependency loss where relevant.
-- Treat observability as part of delivery: new components should emit traces, metrics, and logs through OpenTelemetry and be visible in the local observability stack.
-
-Applicability rule:
-- The testing pyramid and observability requirements are the target standard, not a blind checklist.
-- Apply only the layers that make technical sense for the specific feature.
-- If a layer does not apply, document the reason explicitly in the change description.
-
-Mandatory discussion points:
-- Discuss with the repository owner before skipping a major layer such as integration, end-to-end, chaos, or Grafana validation.
-- Typical examples that require discussion: a pure documentation change, a small refactor with no behavioral impact, or a feature whose behavior is fully contained inside a pure domain policy where end-to-end coverage would add no signal.
-
-Decision rule:
-- Do not silently omit test levels because they are expensive or inconvenient.
-- When in doubt, assume the higher bar applies and raise the exception before implementation.
+```xml
+<rule id="testing-and-observability" title="Testing And Observability" scope="implementation">
+  <summary>Default expectations for test coverage and observability, with explicit handling for justified exceptions. The canonical architecture and policy docs remain the source of truth.</summary>
+  <requirements>
+    <group name="defaults">
+      <must>Write tests together with the feature, not after the fact, covering both success and failure paths (malformed payloads, timeouts, dependency loss) where relevant.</must>
+      <must>Use JUnit 5 for pure domain and algorithmic logic.</must>
+      <must>Use Testcontainers for integration tests that touch infrastructure; do not rely on `@MockBean` for databases, brokers, caches, or OpenTelemetry infrastructure.</must>
+      <must>Treat observability as part of delivery: new components must emit traces, metrics, and logs through OpenTelemetry and be visible in the local observability stack.</must>
+    </group>
+    <group name="applicability">
+      <must>Apply only the test layers that make technical sense for the feature; if a layer does not apply, document the reason explicitly in the change description.</must>
+      <must>Discuss with the repository owner before skipping a major layer (integration, end-to-end, chaos, Grafana validation); typical exceptions include pure documentation changes, behaviour-neutral refactors, or features fully contained in a pure domain policy.</must>
+      <must>Never silently omit test levels because they are expensive or inconvenient; when in doubt, assume the higher bar applies and raise the exception before implementation.</must>
+    </group>
+  </requirements>
+</rule>
+```

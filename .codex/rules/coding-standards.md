@@ -1,8 +1,12 @@
-# Coding Standards
-
-Apply these rules to implementation work derived from this repository:
-- Prefer modern Java with immutable models by default. Use records or classes with final fields for domain data.
-- Keep domain logic framework-agnostic. Spring annotations belong in adapters, entrypoints, or persistence layers, not core domain classes.
-- Use structured logging through SLF4J/Logback. Do not write application output to `System.out` or `System.err`.
-- If static analysis such as SpotBugs is enabled in the Maven build, findings that block the build must be resolved or explicitly justified.
-- Avoid dependency drift. Dependency versions must be managed centrally through approved BOMs rather than ad hoc module pinning.
+```xml
+<rule id="coding-standards" title="Coding Standards" scope="implementation">
+  <summary>Implementation rules for code derived from this repository.</summary>
+  <requirements>
+    <must>Use modern Java with immutable models by default (records or classes with final fields for domain data).</must>
+    <must>Keep domain logic framework-agnostic; place Spring annotations only in adapters, entrypoints, or persistence layers.</must>
+    <must>Use structured logging via SLF4J/Logback.</must>
+    <must>Resolve any finding reported by the configured static analyzers (SpotBugs, Google Error Prone, NullAway) as soon as it emerges during tests or the pre-commit hook; never silence or suppress it without an explicit, documented justification.</must>
+    <must>Declare every dependency through the root `pom.xml` dependency management; modules must not introduce ad-hoc versions.</must>
+  </requirements>
+</rule>
+```

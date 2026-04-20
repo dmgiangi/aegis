@@ -1,24 +1,27 @@
-# Software Architecture
-
-The canonical software architecture contract is defined in `docs/architecture/software-architecture.md`.
-
-Active enforcement summary:
-- Organize application code around a **core boundary** defined by business-owned ports.
-- Keep domain models, domain rules, application orchestration, and business-owned ports inside the core boundary.
-- Keep adapters, transport, persistence technology, framework code, serialization, and runtime wiring outside the core boundary.
-- Domain objects must not be created, mutated, validated, or interpreted outside the core boundary.
-- Use ports whenever business code needs persistence, messaging, scheduling, clock access, external APIs, or transport-facing business entry or exit capabilities.
-- Adapters implement ports and translate to or from concrete technologies; they must not become the real home of business rules or orchestration.
-- Framework dependencies inside the core boundary are forbidden by default.
-- Transport, persistence, and framework models must not cross the core boundary unchanged.
-- Exceptions that cross the normal boundary rules are allowed only when they are documented in code, justified with concrete evidence, and explicitly approved.
-- The approval evidence for an architectural exception must be discoverable in code review or a linked architectural record.
-- Keep shared modules narrow. Do not use shared modules or `common` packages as a dumping ground for displaced business logic.
-- Keep the core boundary testable without framework bootstrap.
-- Default folder or package structure inside a bounded-context module is:
-  - `domain/`
-  - `application/`
-  - `ports/`
-  - `adapters/`
-  - `infrastructure/`
-- Framework configuration files and configuration classes are infrastructure-owned, even when the framework requires conventional file locations.
+```xml
+<rule id="software-architecture" title="Software Architecture" scope="implementation">
+  <summary>Hexagonal core boundary: business-owned ports separate domain from infrastructure. Canonical contract: `docs/architecture/software-architecture.md`.</summary>
+  <requirements>
+    <group name="core-boundary">
+      <must>Organize application code around a core boundary defined by business-owned ports: keep domain models, domain rules, application orchestration, and business-owned ports inside it; keep adapters, transport, persistence technology, framework code, serialization, and runtime wiring outside it.</must>
+      <must>Create, mutate, validate, and interpret domain objects only inside the core boundary.</must>
+      <must>Forbid framework dependencies inside the core boundary by default, and keep it testable without framework bootstrap.</must>
+    </group>
+    <group name="ports-and-adapters">
+      <must>Expose business needs (persistence, messaging, scheduling, clock access, external APIs, transport-facing entry/exit) through ports; adapters implement those ports and translate to or from concrete technologies.</must>
+      <must>Keep adapters free of business rules and orchestration.</must>
+      <must>Translate transport, persistence, and framework models at the boundary; never let them cross it unchanged.</must>
+    </group>
+    <group name="shared-code">
+      <must>Keep shared modules narrow; do not use shared modules or `common` packages as a dumping ground for displaced business logic.</must>
+    </group>
+    <group name="exceptions">
+      <must>Allow exceptions to boundary rules only when documented in code, justified with concrete evidence, and explicitly approved; keep the approval evidence discoverable via code review or a linked architectural record.</must>
+    </group>
+    <group name="module-layout">
+      <must>Default package/folder structure inside a bounded-context module: `domain/`, `application/`, `ports/`, `adapters/`, `infrastructure/`.</must>
+      <must>Place framework configuration files and configuration classes under `infrastructure/`, even when the framework mandates conventional locations.</must>
+    </group>
+  </requirements>
+</rule>
+```
