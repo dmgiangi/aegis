@@ -8,11 +8,10 @@ public record ObservedEpisode(
     String signatureGenerationVersion) {
 
   public ObservedEpisode {
-    episodeId = ModelSupport.requireNonNull(episodeId, "episodeId");
-    timeframe = ModelSupport.requireNonNull(timeframe, "timeframe");
-    observedTopologySlice =
-        ModelSupport.requireNonNull(observedTopologySlice, "observedTopologySlice");
-    signature = ModelSupport.requireNonNull(signature, "signature");
+    ModelSupport.requireNonNull(episodeId, "episodeId");
+    ModelSupport.requireNonNull(timeframe, "timeframe");
+    ModelSupport.requireNonNull(observedTopologySlice, "observedTopologySlice");
+    ModelSupport.requireNonNull(signature, "signature");
     signatureGenerationVersion =
         ModelSupport.requireNonBlank(signatureGenerationVersion, "signatureGenerationVersion");
   }

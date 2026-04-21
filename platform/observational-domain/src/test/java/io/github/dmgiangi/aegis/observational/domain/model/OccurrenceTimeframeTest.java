@@ -18,6 +18,15 @@ class OccurrenceTimeframeTest {
   }
 
   @Test
+  void shouldAcceptDetectedAtAfterEndedAt() {
+    Instant startedAt = Instant.parse("2026-04-19T10:00:00Z");
+    Instant endedAt = Instant.parse("2026-04-19T10:00:10Z");
+    Instant detectedAt = Instant.parse("2026-04-19T10:00:20Z");
+
+    assertDoesNotThrow(() -> new OccurrenceTimeframe(startedAt, endedAt, detectedAt));
+  }
+
+  @Test
   void shouldRejectEndedAtBeforeStartedAt() {
     Instant startedAt = Instant.parse("2026-04-19T10:00:00Z");
     Instant detectedAt = Instant.parse("2026-04-19T10:00:05Z");

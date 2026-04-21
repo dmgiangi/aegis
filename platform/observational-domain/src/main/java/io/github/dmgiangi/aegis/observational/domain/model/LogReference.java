@@ -5,8 +5,8 @@ import java.time.Instant;
 public record LogReference(String logRefId, Instant observedAt, String sourceLocator) {
 
   public LogReference {
-    logRefId = ModelSupport.requireNonBlank(logRefId, "logRefId");
-    observedAt = ModelSupport.requireNonNull(observedAt, "observedAt");
-    sourceLocator = ModelSupport.requireNonBlank(sourceLocator, "sourceLocator");
+    ModelSupport.requireNonBlank(logRefId, "logRefId");
+    ModelSupport.requireNonNull(observedAt, "observedAt");
+    ModelSupport.requireNonBlank(sourceLocator, "sourceLocator");
   }
 }

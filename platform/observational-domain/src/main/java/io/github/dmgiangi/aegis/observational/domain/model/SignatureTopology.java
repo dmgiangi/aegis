@@ -6,7 +6,7 @@ public record SignatureTopology(
     TopologyHash wlHash0, TopologyHashLevel wlHash1, @Nullable TopologyHashLevel wlHash2) {
 
   public SignatureTopology {
-    wlHash0 = ModelSupport.requireNonNull(wlHash0, "wlHash0");
-    wlHash1 = ModelSupport.requireNonNull(wlHash1, "wlHash1");
+    ModelSupport.requireNonNull(wlHash0, "wlHash0");
+    ModelSupport.requireNonNull(wlHash1, "wlHash1");
   }
 }

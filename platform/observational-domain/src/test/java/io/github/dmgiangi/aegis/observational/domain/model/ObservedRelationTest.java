@@ -56,4 +56,18 @@ class ObservedRelationTest {
                 Map.of(),
                 null));
   }
+
+  @Test
+  void shouldRejectDegradedMetadataOnTwoSidedRelation() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            new ObservedRelation(
+                new RelationId("relation-1"),
+                "CALLS",
+                new ResourceId("resource-a"),
+                new ResourceId("resource-b"),
+                Map.of(),
+                new DegradedBoundaryMetadata("DOWNSTREAM", "TRUNCATED", "focus/downstream")));
+  }
 }

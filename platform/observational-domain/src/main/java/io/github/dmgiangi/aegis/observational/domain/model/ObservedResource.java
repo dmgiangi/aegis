@@ -3,6 +3,7 @@ package io.github.dmgiangi.aegis.observational.domain.model;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
 public record ObservedResource(
@@ -16,13 +17,16 @@ public record ObservedResource(
     List<LogReference> logReferences) {
 
   public ObservedResource {
-    resourceId = ModelSupport.requireNonNull(resourceId, "resourceId");
-    resourceType = ModelSupport.requireNonBlank(resourceType, "resourceType");
+    ModelSupport.requireNonNull(resourceId, "resourceId");
+    ModelSupport.requireNonBlank(resourceType, "resourceType");
+    ModelSupport.normalizeOptionalNonBlank(displayName, "displayName");
     attributes = ModelSupport.immutableMap(attributes);
     adjacentRelationIds = ModelSupport.immutableList(adjacentRelationIds);
     metricReferences = ModelSupport.immutableList(metricReferences);
     spanReferences = ModelSupport.immutableList(spanReferences);
     logReferences = ModelSupport.immutableList(logReferences);
+
+    ModelSupport.requireDistinct(adjacentRelationIds, Function.identity(), "adjacentRelationIds");
   }
 
   @Override

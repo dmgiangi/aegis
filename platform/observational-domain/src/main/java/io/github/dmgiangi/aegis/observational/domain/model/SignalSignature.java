@@ -9,8 +9,9 @@ public record SignalSignature(
     @Nullable String hash) {
 
   public SignalSignature {
-    topology = ModelSupport.requireNonNull(topology, "topology");
-    interactionType = ModelSupport.requireNonNull(interactionType, "interactionType");
-    deviationType = ModelSupport.requireNonNull(deviationType, "deviationType");
+    ModelSupport.requireNonNull(topology, "topology");
+    ModelSupport.requireNonNull(interactionType, "interactionType");
+    ModelSupport.requireNonNull(deviationType, "deviationType");
+    ModelSupport.normalizeOptionalNonBlank(hash, "hash");
   }
 }

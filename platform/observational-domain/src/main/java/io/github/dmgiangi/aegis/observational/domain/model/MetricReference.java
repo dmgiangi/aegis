@@ -6,9 +6,9 @@ public record MetricReference(
     String metricRefId, String metricKey, Instant observedAt, String sourceLocator) {
 
   public MetricReference {
-    metricRefId = ModelSupport.requireNonBlank(metricRefId, "metricRefId");
-    metricKey = ModelSupport.requireNonBlank(metricKey, "metricKey");
-    observedAt = ModelSupport.requireNonNull(observedAt, "observedAt");
-    sourceLocator = ModelSupport.requireNonBlank(sourceLocator, "sourceLocator");
+    ModelSupport.requireNonBlank(metricRefId, "metricRefId");
+    ModelSupport.requireNonBlank(metricKey, "metricKey");
+    ModelSupport.requireNonNull(observedAt, "observedAt");
+    ModelSupport.requireNonBlank(sourceLocator, "sourceLocator");
   }
 }

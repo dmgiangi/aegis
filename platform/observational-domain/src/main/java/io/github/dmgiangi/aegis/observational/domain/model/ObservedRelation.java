@@ -13,8 +13,8 @@ public record ObservedRelation(
     @Nullable DegradedBoundaryMetadata degradedBoundaryMetadata) {
 
   public ObservedRelation {
-    relationId = ModelSupport.requireNonNull(relationId, "relationId");
-    relationType = ModelSupport.requireNonBlank(relationType, "relationType");
+    ModelSupport.requireNonNull(relationId, "relationId");
+    ModelSupport.requireNonBlank(relationType, "relationType");
     attributes = ModelSupport.immutableMap(attributes);
 
     boolean hasSource = sourceResourceId != null;
@@ -24,6 +24,10 @@ public record ObservedRelation(
     }
     if (hasSource != hasTarget && degradedBoundaryMetadata == null) {
       throw new IllegalArgumentException("one-sided relation requires degradedBoundaryMetadata");
+    }
+    if (hasSource && hasTarget && degradedBoundaryMetadata != null) {
+      throw new IllegalArgumentException(
+          "two-sided relation must not carry degradedBoundaryMetadata");
     }
   }
 

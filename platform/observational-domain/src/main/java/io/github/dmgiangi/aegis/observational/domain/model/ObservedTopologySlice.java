@@ -8,9 +8,15 @@ public record ObservedTopologySlice(
     TopologyFocus focus, List<ObservedResource> resources, List<ObservedRelation> relations) {
 
   public ObservedTopologySlice {
-    focus = ModelSupport.requireNonNull(focus, "focus");
+    ModelSupport.requireNonNull(focus, "focus");
     resources = ModelSupport.immutableList(resources);
     relations = ModelSupport.immutableList(relations);
+
+    if (resources.isEmpty()) {
+      throw new IllegalArgumentException("resources must not be empty");
+    }
+    ModelSupport.requireDistinct(resources, ObservedResource::resourceId, "resources");
+    ModelSupport.requireDistinct(relations, ObservedRelation::relationId, "relations");
 
     final var resourceIds =
         resources.stream()
@@ -21,10 +27,10 @@ public record ObservedTopologySlice(
             .map(ObservedRelation::relationId)
             .collect(Collectors.toUnmodifiableSet());
 
-    if (focus.focusType() == FocusType.RESOURCE && !resourceIds.contains(focus.resourceId())) {
+    if (FocusType.RESOURCE.equals(focus.focusType()) && !resourceIds.contains(focus.resourceId())) {
       throw new IllegalArgumentException("resource focus must belong to the emitted slice");
     }
-    if (focus.focusType() == FocusType.RELATION && !relationIds.contains(focus.relationId())) {
+    if (FocusType.RELATION.equals(focus.focusType()) && !relationIds.contains(focus.relationId())) {
       throw new IllegalArgumentException("relation focus must belong to the emitted slice");
     }
   }

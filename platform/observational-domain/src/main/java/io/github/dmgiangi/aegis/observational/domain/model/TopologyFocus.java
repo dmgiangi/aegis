@@ -6,7 +6,7 @@ public record TopologyFocus(
     FocusType focusType, @Nullable ResourceId resourceId, @Nullable RelationId relationId) {
 
   public TopologyFocus {
-    focusType = ModelSupport.requireNonNull(focusType, "focusType");
+    ModelSupport.requireNonNull(focusType, "focusType");
     boolean hasResource = resourceId != null;
     boolean hasRelation = relationId != null;
     if (hasResource == hasRelation) {

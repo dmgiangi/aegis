@@ -7,8 +7,8 @@ public record OccurrenceTimeframe(
     Instant startedAt, @Nullable Instant endedAt, Instant detectedAt) {
 
   public OccurrenceTimeframe {
-    startedAt = ModelSupport.requireNonNull(startedAt, "startedAt");
-    detectedAt = ModelSupport.requireNonNull(detectedAt, "detectedAt");
+    ModelSupport.requireNonNull(startedAt, "startedAt");
+    ModelSupport.requireNonNull(detectedAt, "detectedAt");
     if (endedAt != null && endedAt.isBefore(startedAt)) {
       throw new IllegalArgumentException("endedAt must not be before startedAt");
     }
