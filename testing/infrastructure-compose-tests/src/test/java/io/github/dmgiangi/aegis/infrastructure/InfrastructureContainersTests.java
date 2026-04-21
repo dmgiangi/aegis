@@ -10,6 +10,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.sql.DriverManager;
 import java.time.Duration;
 import java.util.Map;
@@ -102,8 +103,10 @@ final class InfrastructureContainersTests {
     assertThat(REDIS.isRunning()).isTrue();
 
     try (var socket = new Socket(REDIS.getHost(), REDIS.getMappedPort(6379));
-        var writer = new OutputStreamWriter(socket.getOutputStream());
-        var reader = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+        var writer = new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8);
+        var reader =
+            new BufferedReader(
+                new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8))) {
       writer.write("*1\r\n$4\r\nPING\r\n");
       writer.flush();
       assertThat(reader.readLine()).isEqualTo("+PONG");

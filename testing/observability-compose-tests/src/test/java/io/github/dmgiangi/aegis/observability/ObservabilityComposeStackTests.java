@@ -3,6 +3,7 @@ package io.github.dmgiangi.aegis.observability;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.net.HttpURLConnection;
+import java.net.InetAddress;
 import java.net.Socket;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -82,9 +83,9 @@ final class ObservabilityComposeStackTests {
     assertHttpStatus(
         "http://127.0.0.1:%s/ready".formatted(OBSERVABILITY_PORTS.get("AEGIS_TEMPO_PORT")), 200);
     assertGrafanaDatasourcesProvisioned();
-    try (var socket =
-        new Socket(
-            "127.0.0.1", Integer.parseInt(OBSERVABILITY_PORTS.get("AEGIS_OTEL_GRPC_PORT")))) {
+    final var aegisOtelGrpcPort = Integer.parseInt(OBSERVABILITY_PORTS.get("AEGIS_OTEL_GRPC_PORT"));
+    final var address = InetAddress.getLoopbackAddress();
+    try (var socket = new Socket(address, aegisOtelGrpcPort)) {
       assertThat(socket.isConnected()).isTrue();
     }
     // The OTLP HTTP receiver does not expose a health route; connection acceptance is sufficient.
