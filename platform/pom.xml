@@ -24,5 +24,6 @@
         <module>logging-config</module>
         <module>spring-boot-parent</module>
         <module>observational-domain</module>
+        <module>observational-signature-generation</module>
     </modules>
 </project>
