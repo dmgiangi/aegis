@@ -1,7 +1,7 @@
 package io.github.dmgiangi.aegis.observational.signature.generation.model;
 
-public enum LogicalNodeRole {
-  STANDARD,
+public enum ReductionCategory {
+  NONE,
   SIDECAR_PROXY,
   API_GATEWAY,
   LOAD_BALANCER,
