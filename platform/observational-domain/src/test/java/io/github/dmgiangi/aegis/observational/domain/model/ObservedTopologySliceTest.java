@@ -146,12 +146,12 @@ class ObservedTopologySliceTest {
     assertThrows(UnsupportedOperationException.class, () -> slice.relations().clear());
   }
 
-  private static ObservedResource resource(String id) {
+  private static ObservedResource resource(final String id) {
     return new ObservedResource(
         new ResourceId(id), "SERVICE", null, Map.of(), List.of(), List.of(), List.of(), List.of());
   }
 
-  private static ObservedRelation relation(String id) {
+  private static ObservedRelation relation(final String id) {
     return new ObservedRelation(
         new RelationId(id),
         "CALLS",

@@ -8,7 +8,7 @@ public final class ConstantSignatureGenerationVersionProvider
   private final SignatureGenerationVersion signatureGenerationVersion;
 
   public ConstantSignatureGenerationVersionProvider(
-      SignatureGenerationVersion signatureGenerationVersion) {
+      final SignatureGenerationVersion signatureGenerationVersion) {
     this.signatureGenerationVersion = signatureGenerationVersion;
   }
 

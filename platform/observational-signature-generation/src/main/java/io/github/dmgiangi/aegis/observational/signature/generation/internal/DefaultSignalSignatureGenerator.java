@@ -23,12 +23,12 @@ public final class DefaultSignalSignatureGenerator implements SignalSignatureGen
   private final SignatureGenerationVersionProvider signatureGenerationVersionProvider;
 
   public DefaultSignalSignatureGenerator(
-      LogicalIdentitySynthesizer logicalIdentitySynthesizer,
-      TopologyReducer topologyReducer,
-      TopologyHasher topologyHasher,
-      InteractionTypeDeriver interactionTypeDeriver,
-      DeviationTypeDeriver deviationTypeDeriver,
-      SignatureGenerationVersionProvider signatureGenerationVersionProvider) {
+      final LogicalIdentitySynthesizer logicalIdentitySynthesizer,
+      final TopologyReducer topologyReducer,
+      final TopologyHasher topologyHasher,
+      final InteractionTypeDeriver interactionTypeDeriver,
+      final DeviationTypeDeriver deviationTypeDeriver,
+      final SignatureGenerationVersionProvider signatureGenerationVersionProvider) {
     this.logicalIdentitySynthesizer =
         requireNonNull(logicalIdentitySynthesizer, "logicalIdentitySynthesizer");
     this.topologyReducer = requireNonNull(topologyReducer, "topologyReducer");
@@ -40,7 +40,7 @@ public final class DefaultSignalSignatureGenerator implements SignalSignatureGen
   }
 
   @Override
-  public SignatureGenerationResult generate(SignatureGenerationInput input) {
+  public SignatureGenerationResult generate(final SignatureGenerationInput input) {
     requireNonNull(input, "input");
 
     final var logicalTopology = logicalIdentitySynthesizer.synthesize(input);

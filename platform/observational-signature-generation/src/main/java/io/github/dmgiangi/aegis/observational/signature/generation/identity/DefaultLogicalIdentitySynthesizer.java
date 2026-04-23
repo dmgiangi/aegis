@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentitySynthesizer {
 
   @Override
-  public LogicalTopology synthesize(SignatureGenerationInput input) {
+  public LogicalTopology synthesize(final SignatureGenerationInput input) {
     requireNonNull(input, "input");
 
     final var focus = synthesizeLogicalFocus(input);
@@ -33,7 +33,7 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
     return new LogicalTopology(focus, nodes, edges);
   }
 
-  private Map<String, String> indexResourceTypes(SignatureGenerationInput input) {
+  private Map<String, String> indexResourceTypes(final SignatureGenerationInput input) {
     return input.observedTopologySlice().resources().stream()
         .collect(
             Collectors.toUnmodifiableMap(
@@ -41,20 +41,21 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
   }
 
   private List<LogicalNode> synthesizeLogicalNodes(
-      SignatureGenerationInput input, LogicalFocus focus) {
+      final SignatureGenerationInput input, final LogicalFocus focus) {
     return input.observedTopologySlice().resources().stream()
         .map(resource -> synthesizeLogicalNode(resource, focus))
         .toList();
   }
 
   private List<LogicalEdge> synthesizeLogicalEdges(
-      SignatureGenerationInput input, Map<String, String> resourceTypesById) {
+      final SignatureGenerationInput input, final Map<String, String> resourceTypesById) {
     return input.observedTopologySlice().relations().stream()
         .map(relation -> synthesizeLogicalEdge(relation, resourceTypesById))
         .toList();
   }
 
-  private LogicalNode synthesizeLogicalNode(ObservedResource resource, LogicalFocus focus) {
+  private LogicalNode synthesizeLogicalNode(
+      final ObservedResource resource, final LogicalFocus focus) {
     final var logicalNodeId = synthesizeLogicalNodeId(resource);
     final var isResource = FocusType.RESOURCE.equals(focus.focusType());
     final var isFocusNode = logicalNodeId.equals(focus.logicalId());
@@ -63,13 +64,13 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
         logicalNodeId, resource.resourceType(), classifyReductionCategory(resource), isFocal);
   }
 
-  private ReductionCategory classifyReductionCategory(ObservedResource resource) {
+  private ReductionCategory classifyReductionCategory(final ObservedResource resource) {
     requireNonNull(resource, "resource");
     return ReductionCategory.NONE;
   }
 
   private LogicalEdge synthesizeLogicalEdge(
-      ObservedRelation relation, Map<String, String> resourceTypesById) {
+      final ObservedRelation relation, final Map<String, String> resourceTypesById) {
     final var sourceLogicalNodeId =
         synthesizeEndpointLogicalNodeId(relation.sourceResourceId(), resourceTypesById);
     final var targetLogicalNodeId =
@@ -85,7 +86,7 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
   }
 
   private @Nullable String synthesizeEndpointLogicalNodeId(
-      @Nullable ResourceId resourceId, Map<String, String> resourceTypesById) {
+      final @Nullable ResourceId resourceId, final Map<String, String> resourceTypesById) {
     if (resourceId == null) {
       return null;
     }
@@ -94,7 +95,7 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
     return synthesizeLogicalNodeId(rawResourceId, resourceType);
   }
 
-  private LogicalFocus synthesizeLogicalFocus(SignatureGenerationInput input) {
+  private LogicalFocus synthesizeLogicalFocus(final SignatureGenerationInput input) {
     final var focus = input.focus();
     if (focus.focusType() == FocusType.RESOURCE) {
       return synthesizeResourceFocus(input, focus);
@@ -103,13 +104,13 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
     }
   }
 
-  private LogicalFocus synthesizeRelationFocus(TopologyFocus focus) {
+  private LogicalFocus synthesizeRelationFocus(final TopologyFocus focus) {
     final var focusRelationId = requireNonNull(focus.relationId(), "focus.relationId");
     return new LogicalFocus(FocusType.RELATION, synthesizeLogicalEdgeId(focusRelationId.value()));
   }
 
   private LogicalFocus synthesizeResourceFocus(
-      SignatureGenerationInput input, TopologyFocus focus) {
+      final SignatureGenerationInput input, final TopologyFocus focus) {
     final var focusResourceId = requireNonNull(focus.resourceId(), "focus.resourceId");
     final var focusedResource =
         input.observedTopologySlice().resources().stream()
@@ -122,19 +123,19 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
     return new LogicalFocus(FocusType.RESOURCE, synthesizeLogicalNodeId(focusedResource));
   }
 
-  private String synthesizeLogicalNodeId(ObservedResource resource) {
+  private String synthesizeLogicalNodeId(final ObservedResource resource) {
     return synthesizeLogicalNodeId(resource.resourceId().value(), resource.resourceType());
   }
 
-  private String synthesizeLogicalNodeId(String resourceId, String resourceType) {
+  private String synthesizeLogicalNodeId(final String resourceId, final String resourceType) {
     return "%s:%s".formatted(resourceType, resourceId);
   }
 
-  private String synthesizeLogicalEdgeId(ObservedRelation relation) {
+  private String synthesizeLogicalEdgeId(final ObservedRelation relation) {
     return synthesizeLogicalEdgeId(relation.relationId().value());
   }
 
-  private String synthesizeLogicalEdgeId(String relationId) {
+  private String synthesizeLogicalEdgeId(final String relationId) {
     return "RELATION:%s".formatted(relationId);
   }
 }

@@ -112,7 +112,7 @@ class DefaultLogicalIdentitySynthesizerTest {
                     new DegradedBoundaryMetadata("DOWNSTREAM", "TRUNCATED", "focus/downstream")))));
   }
 
-  private static ObservedResource observedResource(String id, String type) {
+  private static ObservedResource observedResource(final String id, final String type) {
     return new ObservedResource(
         new ResourceId(id), type, null, Map.of(), List.of(), List.of(), List.of(), List.of());
   }

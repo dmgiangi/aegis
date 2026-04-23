@@ -84,7 +84,7 @@ final class ConfigServerComposeStackTests {
         .contains("\"demo.greeting\":\"hello from aegis config server\"");
   }
 
-  private static HttpResponse<String> fetch(String path) throws Exception {
+  private static HttpResponse<String> fetch(final String path) throws Exception {
     String baseUrl =
         "http://127.0.0.1:%s".formatted(PORT_OVERRIDES.get("AEGIS_CONFIG_SERVER_PORT"));
     HttpRequest request =
@@ -100,7 +100,7 @@ final class ConfigServerComposeStackTests {
     runCommand(REPOSITORY_ROOT, "docker", "image", "inspect", "aegis/config-server:dev");
   }
 
-  private static void runCompose(String... args) throws Exception {
+  private static void runCompose(final String... args) throws Exception {
     java.util.ArrayList<String> command = new java.util.ArrayList<>();
     command.add("docker");
     command.add("compose");
@@ -116,7 +116,8 @@ final class ConfigServerComposeStackTests {
     runCommand(REPOSITORY_ROOT, command.toArray(String[]::new));
   }
 
-  private static void runCommand(Path workingDirectory, String... args) throws Exception {
+  private static void runCommand(final Path workingDirectory, final String... args)
+      throws Exception {
     Process process =
         new ProcessBuilder(args)
             .directory(workingDirectory.toFile())

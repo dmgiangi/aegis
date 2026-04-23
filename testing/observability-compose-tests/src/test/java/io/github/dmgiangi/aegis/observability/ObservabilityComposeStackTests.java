@@ -111,15 +111,16 @@ final class ObservabilityComposeStackTests {
         .contains("\"name\":\"Tempo\"");
   }
 
-  private static void assertHttpStatus(String url, int expectedStatus) throws Exception {
+  private static void assertHttpStatus(final String url, final int expectedStatus)
+      throws Exception {
     assertThat(fetchStatusCode(url)).isEqualTo(expectedStatus);
   }
 
-  private static int fetchStatusCode(String url) throws Exception {
+  private static int fetchStatusCode(final String url) throws Exception {
     return fetchResponse(url, HttpHeaders.of(Map.of(), (left, right) -> true)).statusCode();
   }
 
-  private static HttpResponse<String> fetchResponse(String url, HttpHeaders headers)
+  private static HttpResponse<String> fetchResponse(final String url, final HttpHeaders headers)
       throws Exception {
     var requestBuilder =
         HttpRequest.newBuilder().GET().timeout(Duration.ofSeconds(5)).uri(URI.create(url));
@@ -130,7 +131,7 @@ final class ObservabilityComposeStackTests {
     return HTTP_CLIENT.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString());
   }
 
-  private static String[] flattenHeaders(HttpHeaders headers) {
+  private static String[] flattenHeaders(final HttpHeaders headers) {
     return headers.map().entrySet().stream()
         .flatMap(
             entry ->
@@ -139,7 +140,7 @@ final class ObservabilityComposeStackTests {
         .toArray(String[]::new);
   }
 
-  private static HttpHeaders basicAuthHeaders(String username, String password) {
+  private static HttpHeaders basicAuthHeaders(final String username, final String password) {
     var token =
         java.util.Base64.getEncoder()
             .encodeToString((username + ":" + password).getBytes(StandardCharsets.UTF_8));
@@ -147,7 +148,7 @@ final class ObservabilityComposeStackTests {
         Map.of("Authorization", java.util.List.of("Basic " + token)), (left, right) -> true);
   }
 
-  private static void runCompose(String... args) throws Exception {
+  private static void runCompose(final String... args) throws Exception {
     var command = new java.util.ArrayList<String>();
     command.add("docker");
     command.add("compose");

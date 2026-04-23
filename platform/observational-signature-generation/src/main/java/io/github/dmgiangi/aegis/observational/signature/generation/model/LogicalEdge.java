@@ -25,7 +25,8 @@ public record LogicalEdge(
     }
   }
 
-  private static @Nullable String normalizeEndpoint(@Nullable String value, String fieldName) {
+  private static @Nullable String normalizeEndpoint(
+      final @Nullable String value, final String fieldName) {
     if (value == null) {
       return null;
     }

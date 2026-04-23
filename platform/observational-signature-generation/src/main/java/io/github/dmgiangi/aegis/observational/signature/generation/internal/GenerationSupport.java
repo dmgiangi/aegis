@@ -6,14 +6,14 @@ public final class GenerationSupport {
 
   private GenerationSupport() {}
 
-  public static String requireNonBlank(@Nullable String value, String fieldName) {
+  public static String requireNonBlank(final @Nullable String value, final String fieldName) {
     if (value == null || value.isBlank()) {
       throw new IllegalArgumentException(fieldName + " must not be blank");
     }
     return value;
   }
 
-  public static <T> T requireNonNull(@Nullable T value, String fieldName) {
+  public static <T> T requireNonNull(final @Nullable T value, final String fieldName) {
     if (value == null) {
       throw new IllegalArgumentException(fieldName + " must not be null");
     }

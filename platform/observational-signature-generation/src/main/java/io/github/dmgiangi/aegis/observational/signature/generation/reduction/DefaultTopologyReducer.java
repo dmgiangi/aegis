@@ -72,18 +72,18 @@ public final class DefaultTopologyReducer implements TopologyReducer {
     return new LogicalTopology(reducedFocus, retainedNodes, retainedEdges);
   }
 
-  private boolean shouldCollapse(LogicalNode node) {
+  private boolean shouldCollapse(final LogicalNode node) {
     return node.reductionCategory() == ReductionCategory.SIDECAR_PROXY && !node.focal();
   }
 
-  private boolean touchesCollapsedNode(LogicalEdge edge, Set<String> collapsedNodeIds) {
+  private boolean touchesCollapsedNode(final LogicalEdge edge, final Set<String> collapsedNodeIds) {
     return (edge.sourceLogicalNodeId() != null
             && collapsedNodeIds.contains(edge.sourceLogicalNodeId()))
         || (edge.targetLogicalNodeId() != null
             && collapsedNodeIds.contains(edge.targetLogicalNodeId()));
   }
 
-  private LogicalFocus reduceFocus(LogicalFocus focus, List<LogicalEdge> reducedEdges) {
+  private LogicalFocus reduceFocus(final LogicalFocus focus, final List<LogicalEdge> reducedEdges) {
     if (focus.focusType() == FocusType.RESOURCE) {
       return focus;
     }
@@ -103,7 +103,8 @@ public final class DefaultTopologyReducer implements TopologyReducer {
     return focus;
   }
 
-  private @Nullable LogicalEdge composeEdge(LogicalEdge incomingEdge, LogicalEdge outgoingEdge) {
+  private @Nullable LogicalEdge composeEdge(
+      final LogicalEdge incomingEdge, final LogicalEdge outgoingEdge) {
     final String sourceLogicalNodeId = incomingEdge.sourceLogicalNodeId();
     final String targetLogicalNodeId = outgoingEdge.targetLogicalNodeId();
     if (sourceLogicalNodeId == null && targetLogicalNodeId == null) {
@@ -118,7 +119,8 @@ public final class DefaultTopologyReducer implements TopologyReducer {
         incomingEdge.degraded() || outgoingEdge.degraded());
   }
 
-  private String composeRelationType(LogicalEdge incomingEdge, LogicalEdge outgoingEdge) {
+  private String composeRelationType(
+      final LogicalEdge incomingEdge, final LogicalEdge outgoingEdge) {
     if (incomingEdge.logicalRelationType().equals(outgoingEdge.logicalRelationType())) {
       return incomingEdge.logicalRelationType();
     }
