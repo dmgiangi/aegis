@@ -35,7 +35,7 @@ class DefaultSignalSignatureGeneratorTest {
             observedTopologySlice());
 
     var logicalIdentitySynthesizer = new DefaultLogicalIdentitySynthesizer();
-    TopologyReducer topologyReducer = ReducedTopology::new;
+    TopologyReducer topologyReducer = topology -> topology;
     TopologyHasher topologyHasher =
         ignored ->
             new SignatureTopology(

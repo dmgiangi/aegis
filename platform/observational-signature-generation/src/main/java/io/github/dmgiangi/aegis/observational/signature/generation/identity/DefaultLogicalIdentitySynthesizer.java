@@ -8,10 +8,11 @@ import io.github.dmgiangi.aegis.observational.domain.model.ObservedResource;
 import io.github.dmgiangi.aegis.observational.domain.model.ResourceId;
 import io.github.dmgiangi.aegis.observational.domain.model.TopologyFocus;
 import io.github.dmgiangi.aegis.observational.signature.generation.SignatureGenerationInput;
-import io.github.dmgiangi.aegis.observational.signature.generation.internal.SynthesizedEdge;
-import io.github.dmgiangi.aegis.observational.signature.generation.internal.SynthesizedFocus;
-import io.github.dmgiangi.aegis.observational.signature.generation.internal.SynthesizedLogicalTopology;
-import io.github.dmgiangi.aegis.observational.signature.generation.internal.SynthesizedNode;
+import io.github.dmgiangi.aegis.observational.signature.generation.model.LogicalEdge;
+import io.github.dmgiangi.aegis.observational.signature.generation.model.LogicalFocus;
+import io.github.dmgiangi.aegis.observational.signature.generation.model.LogicalNode;
+import io.github.dmgiangi.aegis.observational.signature.generation.model.LogicalNodeRole;
+import io.github.dmgiangi.aegis.observational.signature.generation.model.LogicalTopology;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
@@ -20,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentitySynthesizer {
 
   @Override
-  public SynthesizedLogicalTopology synthesize(SignatureGenerationInput input) {
+  public LogicalTopology synthesize(SignatureGenerationInput input) {
     requireNonNull(input, "input");
 
     final var focus = synthesizeFocus(input);
@@ -39,18 +40,19 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
             .map(relation -> synthesizeEdge(relation, resourceTypesById))
             .toList();
 
-    return new SynthesizedLogicalTopology(focus, nodes, edges);
+    return new LogicalTopology(focus, nodes, edges);
   }
 
-  private SynthesizedNode synthesizeNode(ObservedResource resource, SynthesizedFocus focus) {
+  private LogicalNode synthesizeNode(ObservedResource resource, LogicalFocus focus) {
     final var logicalNodeId = synthesizeLogicalNodeId(resource);
     final var isResource = FocusType.RESOURCE.equals(focus.focusType());
-    final var isFocusNode = logicalNodeId.equals(focus.logicalNodeId());
+    final var isFocusNode = logicalNodeId.equals(focus.logicalId());
     final var isFocal = isResource && isFocusNode;
-    return new SynthesizedNode(logicalNodeId, resource.resourceType(), isFocal);
+    return new LogicalNode(
+        logicalNodeId, resource.resourceType(), LogicalNodeRole.STANDARD, isFocal);
   }
 
-  private SynthesizedEdge synthesizeEdge(
+  private LogicalEdge synthesizeEdge(
       ObservedRelation relation, Map<String, String> resourceTypesById) {
     final var sourceLogicalNodeId =
         synthesizeEndpointLogicalNodeId(relation.sourceResourceId(), resourceTypesById);
@@ -58,7 +60,7 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
         synthesizeEndpointLogicalNodeId(relation.targetResourceId(), resourceTypesById);
     final var isDegraded = relation.degradedBoundaryMetadata() != null;
 
-    return new SynthesizedEdge(
+    return new LogicalEdge(
         synthesizeLogicalEdgeId(relation),
         relation.relationType(),
         sourceLogicalNodeId,
@@ -76,7 +78,7 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
     return synthesizeLogicalNodeId(rawResourceId, resourceType);
   }
 
-  private SynthesizedFocus synthesizeFocus(SignatureGenerationInput input) {
+  private LogicalFocus synthesizeFocus(SignatureGenerationInput input) {
     final var focus = input.focus();
     if (focus.focusType() == FocusType.RESOURCE) {
       return synthesizeFocusForResource(input, focus);
@@ -85,13 +87,12 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
     }
   }
 
-  private SynthesizedFocus synthesizeFocusForRelation(TopologyFocus focus) {
+  private LogicalFocus synthesizeFocusForRelation(TopologyFocus focus) {
     final var focusRelationId = requireNonNull(focus.relationId(), "focus.relationId");
-    return new SynthesizedFocus(
-        FocusType.RELATION, null, synthesizeLogicalEdgeId(focusRelationId.value()));
+    return new LogicalFocus(FocusType.RELATION, synthesizeLogicalEdgeId(focusRelationId.value()));
   }
 
-  private SynthesizedFocus synthesizeFocusForResource(
+  private LogicalFocus synthesizeFocusForResource(
       SignatureGenerationInput input, TopologyFocus focus) {
     final var focusResourceId = requireNonNull(focus.resourceId(), "focus.resourceId");
     final var focusedResource =
@@ -102,7 +103,7 @@ public final class DefaultLogicalIdentitySynthesizer implements LogicalIdentityS
                 () ->
                     new NoSuchElementException(
                         "focus resource must exist in observed topology slice"));
-    return new SynthesizedFocus(FocusType.RESOURCE, synthesizeLogicalNodeId(focusedResource), null);
+    return new LogicalFocus(FocusType.RESOURCE, synthesizeLogicalNodeId(focusedResource));
   }
 
   private String synthesizeLogicalNodeId(ObservedResource resource) {

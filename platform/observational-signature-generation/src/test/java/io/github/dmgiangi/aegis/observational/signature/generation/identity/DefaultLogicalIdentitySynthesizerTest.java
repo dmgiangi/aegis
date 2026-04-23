@@ -28,7 +28,7 @@ class DefaultLogicalIdentitySynthesizerTest {
     var synthesized = synthesizer.synthesize(resourceFocusedInput());
 
     assertEquals(FocusType.RESOURCE, synthesized.focus().focusType());
-    assertEquals("SERVICE:resource-1", synthesized.focus().logicalNodeId());
+    assertEquals("SERVICE:resource-1", synthesized.focus().logicalId());
     assertEquals(2, synthesized.nodes().size());
     assertEquals(1, synthesized.edges().size());
     assertTrue(
@@ -41,7 +41,7 @@ class DefaultLogicalIdentitySynthesizerTest {
     var synthesized = synthesizer.synthesize(relationFocusedInput());
 
     assertEquals(FocusType.RELATION, synthesized.focus().focusType());
-    assertEquals("RELATION:relation-1", synthesized.focus().logicalEdgeId());
+    assertEquals("RELATION:relation-1", synthesized.focus().logicalId());
     assertTrue(synthesized.nodes().stream().noneMatch(node -> node.focal()));
   }
 

@@ -1,9 +1,8 @@
 package io.github.dmgiangi.aegis.observational.signature.generation.reduction;
 
-import io.github.dmgiangi.aegis.observational.signature.generation.internal.ReducedTopology;
-import io.github.dmgiangi.aegis.observational.signature.generation.internal.SynthesizedLogicalTopology;
+import io.github.dmgiangi.aegis.observational.signature.generation.model.LogicalTopology;
 
 public interface TopologyReducer {
 
-  ReducedTopology reduce(SynthesizedLogicalTopology topology);
+  LogicalTopology reduce(LogicalTopology topology);
 }

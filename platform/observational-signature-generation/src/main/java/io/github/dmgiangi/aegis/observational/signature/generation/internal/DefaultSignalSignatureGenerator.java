@@ -43,11 +43,11 @@ public final class DefaultSignalSignatureGenerator implements SignalSignatureGen
   public SignatureGenerationResult generate(SignatureGenerationInput input) {
     requireNonNull(input, "input");
 
-    final var synthesizedLogicalTopology = logicalIdentitySynthesizer.synthesize(input);
-    final var reducedTopology = topologyReducer.reduce(synthesizedLogicalTopology);
-    final var signatureTopology = topologyHasher.hash(reducedTopology);
-    final var interactionType = interactionTypeDeriver.derive(input, reducedTopology);
-    final var deviationType = deviationTypeDeriver.derive(input, reducedTopology);
+    final var logicalTopology = logicalIdentitySynthesizer.synthesize(input);
+    final var reducedLogicalTopology = topologyReducer.reduce(logicalTopology);
+    final var signatureTopology = topologyHasher.hash(reducedLogicalTopology);
+    final var interactionType = interactionTypeDeriver.derive(input, reducedLogicalTopology);
+    final var deviationType = deviationTypeDeriver.derive(input, reducedLogicalTopology);
     final var signatureGenerationVersion = signatureGenerationVersionProvider.currentVersion();
 
     final var signalSignature =
