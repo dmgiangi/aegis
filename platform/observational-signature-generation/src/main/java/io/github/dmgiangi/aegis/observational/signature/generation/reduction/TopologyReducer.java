@@ -4,5 +4,5 @@ import io.github.dmgiangi.aegis.observational.signature.generation.model.Logical
 
 public interface TopologyReducer {
 
-  LogicalTopology reduce(LogicalTopology topology);
+    LogicalTopology reduce(LogicalTopology topology);
 }

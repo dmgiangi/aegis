@@ -6,5 +6,5 @@ import io.github.dmgiangi.aegis.observational.signature.generation.model.Logical
 
 public interface InteractionTypeDeriver {
 
-  InteractionType derive(SignatureGenerationInput input, LogicalTopology topology);
+    InteractionType derive(SignatureGenerationInput input, LogicalTopology topology);
 }

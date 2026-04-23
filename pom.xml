@@ -24,10 +24,10 @@
     </distributionManagement>
 
     <!--
-        Aegis follows a Unified Release Train model.
-        The entire repository is versioned and released together using the ${revision} property.
-        This POM acts as the central Bill of Materials (BOM) and build configuration source.
-    -->
+      Aegis follows a Unified Release Train model.
+      The entire repository is versioned and released together using the ${revision} property.
+      This POM acts as the central Bill of Materials (BOM) and build configuration source.
+  -->
 
     <properties>
         <!-- CI-Friendly Versioning: overridden during release with -Drevision=X.Y.Z -->
@@ -116,10 +116,10 @@
         <pluginManagement>
             <plugins>
                 <!--
-                    Strict Java Compiler Configuration:
-                    Integrates Google Error Prone and Uber NullAway for compile-time bug detection.
-                    Requires JDK internal exports to allow AST analysis on JDK 16+.
-                -->
+            Strict Java Compiler Configuration:
+            Integrates Google Error Prone and Uber NullAway for compile-time bug detection.
+            Requires JDK internal exports to allow AST analysis on JDK 16+.
+        -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
@@ -212,10 +212,10 @@
                 </plugin>
 
                 <!--
-                    Flatten Plugin: Sanitizes the POM for distribution.
-                    Keeps the repository root and module roots clean by generating
-                    temporary flattened POMs inside the 'target' directory.
-                -->
+            Flatten Plugin: Sanitizes the POM for distribution.
+            Keeps the repository root and module roots clean by generating
+            temporary flattened POMs inside the 'target' directory.
+        -->
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>flatten-maven-plugin</artifactId>
@@ -234,11 +234,10 @@
                     <version>${spotless-maven-plugin.version}</version>
                     <configuration>
                         <java>
-                            <googleJavaFormat>
-                                <version>1.35.0</version>
-                                <style>GOOGLE</style>
-                                <reflowLongStrings>true</reflowLongStrings>
-                            </googleJavaFormat>
+                            <palantirJavaFormat>
+                                <version>2.90.0</version>
+                                <style>PALANTIR</style>
+                            </palantirJavaFormat>
                             <removeUnusedImports/>
                             <importOrder/>
                             <formatAnnotations/>
@@ -349,10 +348,10 @@
             </plugin>
 
             <!--
-                Static Analysis: SpotBugs + FindSecBugs.
-                Executes during the 'verify' phase. Fail-on-error is enabled by default.
-                Exclusions are managed in spotbugs-exclude.xml.
-            -->
+          Static Analysis: SpotBugs + FindSecBugs.
+          Executes during the 'verify' phase. Fail-on-error is enabled by default.
+          Exclusions are managed in spotbugs-exclude.xml.
+      -->
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>

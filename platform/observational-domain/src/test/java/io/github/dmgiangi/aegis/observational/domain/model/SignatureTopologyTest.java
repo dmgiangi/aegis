@@ -10,48 +10,38 @@ import org.junit.jupiter.api.Test;
 
 class SignatureTopologyTest {
 
-  @Test
-  void shouldAcceptMissingOptionalWlHash2() {
-    assertDoesNotThrow(
-        () ->
-            new SignatureTopology(
+    @Test
+    void shouldAcceptMissingOptionalWlHash2() {
+        assertDoesNotThrow(() -> new SignatureTopology(
+                new TopologyHash("wl0"), new TopologyHashLevel(new TopologyHash("wl1"), false), null));
+    }
+
+    @Test
+    void shouldPreserveDistinctionBetweenMissingAndDegradedWlHash2() {
+        SignatureTopology withoutExtendedDepth = new SignatureTopology(
+                new TopologyHash("wl0"), new TopologyHashLevel(new TopologyHash("wl1"), false), null);
+
+        SignatureTopology withDegradedExtendedDepth = new SignatureTopology(
                 new TopologyHash("wl0"),
                 new TopologyHashLevel(new TopologyHash("wl1"), false),
-                null));
-  }
+                new TopologyHashLevel(new TopologyHash("wl2"), true));
 
-  @Test
-  void shouldPreserveDistinctionBetweenMissingAndDegradedWlHash2() {
-    SignatureTopology withoutExtendedDepth =
-        new SignatureTopology(
-            new TopologyHash("wl0"), new TopologyHashLevel(new TopologyHash("wl1"), false), null);
+        assertNull(withoutExtendedDepth.wlHash2());
+        assertNotNull(withDegradedExtendedDepth.wlHash2());
+        assertTrue(withDegradedExtendedDepth.wlHash2().containsStructuralNull());
+    }
 
-    SignatureTopology withDegradedExtendedDepth =
-        new SignatureTopology(
-            new TopologyHash("wl0"),
-            new TopologyHashLevel(new TopologyHash("wl1"), false),
-            new TopologyHashLevel(new TopologyHash("wl2"), true));
+    @Test
+    @SuppressWarnings("NullAway")
+    void shouldRejectNullWlHash0() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SignatureTopology(null, new TopologyHashLevel(new TopologyHash("wl1"), false), null));
+    }
 
-    assertNull(withoutExtendedDepth.wlHash2());
-    assertNotNull(withDegradedExtendedDepth.wlHash2());
-    assertTrue(withDegradedExtendedDepth.wlHash2().containsStructuralNull());
-  }
-
-  @Test
-  @SuppressWarnings("NullAway")
-  void shouldRejectNullWlHash0() {
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            new SignatureTopology(
-                null, new TopologyHashLevel(new TopologyHash("wl1"), false), null));
-  }
-
-  @Test
-  @SuppressWarnings("NullAway")
-  void shouldRejectNullWlHash1() {
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> new SignatureTopology(new TopologyHash("wl0"), null, null));
-  }
+    @Test
+    @SuppressWarnings("NullAway")
+    void shouldRejectNullWlHash1() {
+        assertThrows(IllegalArgumentException.class, () -> new SignatureTopology(new TopologyHash("wl0"), null, null));
+    }
 }

@@ -5,5 +5,5 @@ import io.github.dmgiangi.aegis.observational.signature.generation.model.Logical
 
 public interface TopologyHasher {
 
-  SignatureTopology hash(LogicalTopology topology);
+    SignatureTopology hash(LogicalTopology topology);
 }

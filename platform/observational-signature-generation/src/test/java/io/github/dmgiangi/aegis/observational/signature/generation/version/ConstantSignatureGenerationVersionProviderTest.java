@@ -7,11 +7,11 @@ import org.junit.jupiter.api.Test;
 
 class ConstantSignatureGenerationVersionProviderTest {
 
-  @Test
-  void shouldReturnConfiguredVersion() {
-    ConstantSignatureGenerationVersionProvider provider =
-        new ConstantSignatureGenerationVersionProvider(SignatureGenerationVersion.V1);
+    @Test
+    void shouldReturnConfiguredVersion() {
+        ConstantSignatureGenerationVersionProvider provider =
+                new ConstantSignatureGenerationVersionProvider(SignatureGenerationVersion.V1);
 
-    assertEquals(SignatureGenerationVersion.V1, provider.currentVersion());
-  }
+        assertEquals(SignatureGenerationVersion.V1, provider.currentVersion());
+    }
 }

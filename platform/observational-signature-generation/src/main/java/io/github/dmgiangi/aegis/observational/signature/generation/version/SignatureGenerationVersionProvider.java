@@ -4,5 +4,5 @@ import io.github.dmgiangi.aegis.observational.signature.generation.SignatureGene
 
 public interface SignatureGenerationVersionProvider {
 
-  SignatureGenerationVersion currentVersion();
+    SignatureGenerationVersion currentVersion();
 }

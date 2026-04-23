@@ -8,29 +8,23 @@ import org.junit.jupiter.api.Test;
 
 class SpanReferenceTest {
 
-  @Test
-  void shouldAcceptOptionalFieldsWhenAbsent() {
-    assertDoesNotThrow(
-        () ->
-            new SpanReference(
-                "span-ref-1", "trace-1", "span-1", null, null, Instant.now(), "source:1"));
-  }
+    @Test
+    void shouldAcceptOptionalFieldsWhenAbsent() {
+        assertDoesNotThrow(
+                () -> new SpanReference("span-ref-1", "trace-1", "span-1", null, null, Instant.now(), "source:1"));
+    }
 
-  @Test
-  void shouldRejectBlankParentSpanIdWhenPresent() {
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            new SpanReference(
-                "span-ref-1", "trace-1", "span-1", " ", null, Instant.now(), "source:1"));
-  }
+    @Test
+    void shouldRejectBlankParentSpanIdWhenPresent() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SpanReference("span-ref-1", "trace-1", "span-1", " ", null, Instant.now(), "source:1"));
+    }
 
-  @Test
-  void shouldRejectBlankSpanKindWhenPresent() {
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            new SpanReference(
-                "span-ref-1", "trace-1", "span-1", null, " ", Instant.now(), "source:1"));
-  }
+    @Test
+    void shouldRejectBlankSpanKindWhenPresent() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SpanReference("span-ref-1", "trace-1", "span-1", null, " ", Instant.now(), "source:1"));
+    }
 }

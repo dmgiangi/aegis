@@ -7,43 +7,42 @@ import org.jspecify.annotations.Nullable;
 
 final class ModelSupport {
 
-  private ModelSupport() {}
+    private ModelSupport() {}
 
-  static String requireNonBlank(final String value, final String fieldName) {
-    if (value.isBlank()) {
-      throw new IllegalArgumentException(fieldName + " must not be blank");
+    static String requireNonBlank(final String value, final String fieldName) {
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(fieldName + " must not be blank");
+        }
+        return value;
     }
-    return value;
-  }
 
-  static @Nullable String normalizeOptionalNonBlank(
-      final @Nullable String value, final String fieldName) {
-    if (value == null) {
-      return null;
+    static @Nullable String normalizeOptionalNonBlank(final @Nullable String value, final String fieldName) {
+        if (value == null) {
+            return null;
+        }
+        return requireNonBlank(value, fieldName);
     }
-    return requireNonBlank(value, fieldName);
-  }
 
-  static <T> T requireNonNull(final @Nullable T value, final String fieldName) {
-    if (value == null) {
-      throw new IllegalArgumentException(fieldName + " must not be null");
+    static <T> T requireNonNull(final @Nullable T value, final String fieldName) {
+        if (value == null) {
+            throw new IllegalArgumentException(fieldName + " must not be null");
+        }
+        return value;
     }
-    return value;
-  }
 
-  static <T> List<T> immutableList(final List<T> values) {
-    return List.copyOf(values);
-  }
-
-  static <K, V> Map<K, V> immutableMap(final Map<K, V> values) {
-    return Map.copyOf(values);
-  }
-
-  static <T, K> void requireDistinct(
-      final List<T> values, final Function<T, K> keyExtractor, final String fieldName) {
-    final var distinctCount = values.stream().map(keyExtractor).distinct().count();
-    if (distinctCount != values.size()) {
-      throw new IllegalArgumentException(fieldName + " must not contain duplicate values");
+    static <T> List<T> immutableList(final List<T> values) {
+        return List.copyOf(values);
     }
-  }
+
+    static <K, V> Map<K, V> immutableMap(final Map<K, V> values) {
+        return Map.copyOf(values);
+    }
+
+    static <T, K> void requireDistinct(
+            final List<T> values, final Function<T, K> keyExtractor, final String fieldName) {
+        final var distinctCount = values.stream().map(keyExtractor).distinct().count();
+        if (distinctCount != values.size()) {
+            throw new IllegalArgumentException(fieldName + " must not contain duplicate values");
+        }
+    }
 }

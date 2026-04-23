@@ -15,44 +15,42 @@ import io.github.dmgiangi.aegis.observational.signature.generation.version.Signa
 
 public final class DefaultSignalSignatureGenerator implements SignalSignatureGenerator {
 
-  private final LogicalIdentitySynthesizer logicalIdentitySynthesizer;
-  private final TopologyReducer topologyReducer;
-  private final TopologyHasher topologyHasher;
-  private final InteractionTypeDeriver interactionTypeDeriver;
-  private final DeviationTypeDeriver deviationTypeDeriver;
-  private final SignatureGenerationVersionProvider signatureGenerationVersionProvider;
+    private final LogicalIdentitySynthesizer logicalIdentitySynthesizer;
+    private final TopologyReducer topologyReducer;
+    private final TopologyHasher topologyHasher;
+    private final InteractionTypeDeriver interactionTypeDeriver;
+    private final DeviationTypeDeriver deviationTypeDeriver;
+    private final SignatureGenerationVersionProvider signatureGenerationVersionProvider;
 
-  public DefaultSignalSignatureGenerator(
-      final LogicalIdentitySynthesizer logicalIdentitySynthesizer,
-      final TopologyReducer topologyReducer,
-      final TopologyHasher topologyHasher,
-      final InteractionTypeDeriver interactionTypeDeriver,
-      final DeviationTypeDeriver deviationTypeDeriver,
-      final SignatureGenerationVersionProvider signatureGenerationVersionProvider) {
-    this.logicalIdentitySynthesizer =
-        requireNonNull(logicalIdentitySynthesizer, "logicalIdentitySynthesizer");
-    this.topologyReducer = requireNonNull(topologyReducer, "topologyReducer");
-    this.topologyHasher = requireNonNull(topologyHasher, "topologyHasher");
-    this.interactionTypeDeriver = requireNonNull(interactionTypeDeriver, "interactionTypeDeriver");
-    this.deviationTypeDeriver = requireNonNull(deviationTypeDeriver, "deviationTypeDeriver");
-    this.signatureGenerationVersionProvider =
-        requireNonNull(signatureGenerationVersionProvider, "signatureGenerationVersionProvider");
-  }
+    public DefaultSignalSignatureGenerator(
+            final LogicalIdentitySynthesizer logicalIdentitySynthesizer,
+            final TopologyReducer topologyReducer,
+            final TopologyHasher topologyHasher,
+            final InteractionTypeDeriver interactionTypeDeriver,
+            final DeviationTypeDeriver deviationTypeDeriver,
+            final SignatureGenerationVersionProvider signatureGenerationVersionProvider) {
+        this.logicalIdentitySynthesizer = requireNonNull(logicalIdentitySynthesizer, "logicalIdentitySynthesizer");
+        this.topologyReducer = requireNonNull(topologyReducer, "topologyReducer");
+        this.topologyHasher = requireNonNull(topologyHasher, "topologyHasher");
+        this.interactionTypeDeriver = requireNonNull(interactionTypeDeriver, "interactionTypeDeriver");
+        this.deviationTypeDeriver = requireNonNull(deviationTypeDeriver, "deviationTypeDeriver");
+        this.signatureGenerationVersionProvider =
+                requireNonNull(signatureGenerationVersionProvider, "signatureGenerationVersionProvider");
+    }
 
-  @Override
-  public SignatureGenerationResult generate(final SignatureGenerationInput input) {
-    requireNonNull(input, "input");
+    @Override
+    public SignatureGenerationResult generate(final SignatureGenerationInput input) {
+        requireNonNull(input, "input");
 
-    final var logicalTopology = logicalIdentitySynthesizer.synthesize(input);
-    final var reducedLogicalTopology = topologyReducer.reduce(logicalTopology);
-    final var signatureTopology = topologyHasher.hash(reducedLogicalTopology);
-    final var interactionType = interactionTypeDeriver.derive(input, reducedLogicalTopology);
-    final var deviationType = deviationTypeDeriver.derive(input, reducedLogicalTopology);
-    final var signatureGenerationVersion = signatureGenerationVersionProvider.currentVersion();
+        final var logicalTopology = logicalIdentitySynthesizer.synthesize(input);
+        final var reducedLogicalTopology = topologyReducer.reduce(logicalTopology);
+        final var signatureTopology = topologyHasher.hash(reducedLogicalTopology);
+        final var interactionType = interactionTypeDeriver.derive(input, reducedLogicalTopology);
+        final var deviationType = deviationTypeDeriver.derive(input, reducedLogicalTopology);
+        final var signatureGenerationVersion = signatureGenerationVersionProvider.currentVersion();
 
-    final var signalSignature =
-        new SignalSignature(signatureTopology, interactionType, deviationType, null);
+        final var signalSignature = new SignalSignature(signatureTopology, interactionType, deviationType, null);
 
-    return new SignatureGenerationResult(signalSignature, signatureGenerationVersion);
-  }
+        return new SignatureGenerationResult(signalSignature, signatureGenerationVersion);
+    }
 }

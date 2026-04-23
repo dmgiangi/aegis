@@ -5,5 +5,5 @@ import io.github.dmgiangi.aegis.observational.signature.generation.model.Logical
 
 public interface LogicalIdentitySynthesizer {
 
-  LogicalTopology synthesize(SignatureGenerationInput input);
+    LogicalTopology synthesize(SignatureGenerationInput input);
 }

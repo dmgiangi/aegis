@@ -7,8 +7,8 @@ import io.github.dmgiangi.aegis.observational.domain.model.FocusType;
 
 public record LogicalFocus(FocusType focusType, String logicalId) {
 
-  public LogicalFocus {
-    requireNonNull(focusType, "focusType");
-    logicalId = requireNonBlank(logicalId, "logicalId");
-  }
+    public LogicalFocus {
+        requireNonNull(focusType, "focusType");
+        logicalId = requireNonBlank(logicalId, "logicalId");
+    }
 }

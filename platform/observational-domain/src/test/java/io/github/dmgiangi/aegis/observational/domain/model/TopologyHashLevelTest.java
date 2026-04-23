@@ -7,14 +7,14 @@ import org.junit.jupiter.api.Test;
 
 class TopologyHashLevelTest {
 
-  @Test
-  void shouldAcceptValidHashLevel() {
-    assertDoesNotThrow(() -> new TopologyHashLevel(new TopologyHash("wl1"), true));
-  }
+    @Test
+    void shouldAcceptValidHashLevel() {
+        assertDoesNotThrow(() -> new TopologyHashLevel(new TopologyHash("wl1"), true));
+    }
 
-  @Test
-  @SuppressWarnings("NullAway")
-  void shouldRejectNullHash() {
-    assertThrows(IllegalArgumentException.class, () -> new TopologyHashLevel(null, false));
-  }
+    @Test
+    @SuppressWarnings("NullAway")
+    void shouldRejectNullHash() {
+        assertThrows(IllegalArgumentException.class, () -> new TopologyHashLevel(null, false));
+    }
 }

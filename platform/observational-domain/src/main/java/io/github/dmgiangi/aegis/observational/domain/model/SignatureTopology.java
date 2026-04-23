@@ -3,10 +3,12 @@ package io.github.dmgiangi.aegis.observational.domain.model;
 import org.jspecify.annotations.Nullable;
 
 public record SignatureTopology(
-    TopologyHash wlHash0, TopologyHashLevel wlHash1, @Nullable TopologyHashLevel wlHash2) {
+        TopologyHash wlHash0,
+        TopologyHashLevel wlHash1,
+        @Nullable TopologyHashLevel wlHash2) {
 
-  public SignatureTopology {
-    ModelSupport.requireNonNull(wlHash0, "wlHash0");
-    ModelSupport.requireNonNull(wlHash1, "wlHash1");
-  }
+    public SignatureTopology {
+        ModelSupport.requireNonNull(wlHash0, "wlHash0");
+        ModelSupport.requireNonNull(wlHash1, "wlHash1");
+    }
 }

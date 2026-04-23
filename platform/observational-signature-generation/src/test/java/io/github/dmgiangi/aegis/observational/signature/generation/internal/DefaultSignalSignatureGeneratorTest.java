@@ -27,56 +27,48 @@ import org.junit.jupiter.api.Test;
 
 class DefaultSignalSignatureGeneratorTest {
 
-  @Test
-  void shouldAssembleSignatureGenerationResultFromStageSeams() {
-    SignatureGenerationInput input =
-        new SignatureGenerationInput(
-            new TopologyFocus(FocusType.RESOURCE, new ResourceId("resource-1"), null),
-            observedTopologySlice());
+    @Test
+    void shouldAssembleSignatureGenerationResultFromStageSeams() {
+        SignatureGenerationInput input = new SignatureGenerationInput(
+                new TopologyFocus(FocusType.RESOURCE, new ResourceId("resource-1"), null), observedTopologySlice());
 
-    var logicalIdentitySynthesizer = new DefaultLogicalIdentitySynthesizer();
-    TopologyReducer topologyReducer = topology -> topology;
-    TopologyHasher topologyHasher =
-        ignored ->
-            new SignatureTopology(
-                new TopologyHash("wl0"),
-                new TopologyHashLevel(new TopologyHash("wl1"), false),
-                null);
-    InteractionTypeDeriver interactionTypeDeriver =
-        (ignoredInput, ignoredTopology) -> new InteractionType("HTTP_SERVER");
-    DeviationTypeDeriver deviationTypeDeriver =
-        (ignoredInput, ignoredTopology) -> new DeviationType("FAULT_TIMEOUT");
+        var logicalIdentitySynthesizer = new DefaultLogicalIdentitySynthesizer();
+        TopologyReducer topologyReducer = topology -> topology;
+        TopologyHasher topologyHasher = ignored -> new SignatureTopology(
+                new TopologyHash("wl0"), new TopologyHashLevel(new TopologyHash("wl1"), false), null);
+        InteractionTypeDeriver interactionTypeDeriver =
+                (ignoredInput, ignoredTopology) -> new InteractionType("HTTP_SERVER");
+        DeviationTypeDeriver deviationTypeDeriver =
+                (ignoredInput, ignoredTopology) -> new DeviationType("FAULT_TIMEOUT");
 
-    DefaultSignalSignatureGenerator generator =
-        new DefaultSignalSignatureGenerator(
-            logicalIdentitySynthesizer,
-            topologyReducer,
-            topologyHasher,
-            interactionTypeDeriver,
-            deviationTypeDeriver,
-            new ConstantSignatureGenerationVersionProvider(SignatureGenerationVersion.V1));
+        DefaultSignalSignatureGenerator generator = new DefaultSignalSignatureGenerator(
+                logicalIdentitySynthesizer,
+                topologyReducer,
+                topologyHasher,
+                interactionTypeDeriver,
+                deviationTypeDeriver,
+                new ConstantSignatureGenerationVersionProvider(SignatureGenerationVersion.V1));
 
-    var result = generator.generate(input);
+        var result = generator.generate(input);
 
-    assertNotNull(result.signalSignature());
-    assertEquals("HTTP_SERVER", result.signalSignature().interactionType().value());
-    assertEquals("FAULT_TIMEOUT", result.signalSignature().deviationType().value());
-    assertEquals(SignatureGenerationVersion.V1, result.signatureGenerationVersion());
-  }
+        assertNotNull(result.signalSignature());
+        assertEquals("HTTP_SERVER", result.signalSignature().interactionType().value());
+        assertEquals("FAULT_TIMEOUT", result.signalSignature().deviationType().value());
+        assertEquals(SignatureGenerationVersion.V1, result.signatureGenerationVersion());
+    }
 
-  private static ObservedTopologySlice observedTopologySlice() {
-    return new ObservedTopologySlice(
-        new TopologyFocus(FocusType.RESOURCE, new ResourceId("resource-1"), null),
-        List.of(
-            new ObservedResource(
-                new ResourceId("resource-1"),
-                "SERVICE",
-                null,
-                Map.of(),
-                List.of(),
-                List.of(),
-                List.of(),
-                List.of())),
-        List.of());
-  }
+    private static ObservedTopologySlice observedTopologySlice() {
+        return new ObservedTopologySlice(
+                new TopologyFocus(FocusType.RESOURCE, new ResourceId("resource-1"), null),
+                List.of(new ObservedResource(
+                        new ResourceId("resource-1"),
+                        "SERVICE",
+                        null,
+                        Map.of(),
+                        List.of(),
+                        List.of(),
+                        List.of(),
+                        List.of())),
+                List.of());
+    }
 }

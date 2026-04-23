@@ -6,11 +6,11 @@ import org.junit.jupiter.api.Test;
 
 class IngestionPolicyTest {
 
-  @Test
-  void shouldEvaluateTelemetrySignalToVerdict() {
-    TelemetrySignal telemetrySignal = new TelemetrySignal() {};
-    IngestionPolicy policy = ignored -> IngestionVerdict.PROMOTED_FOCAL;
+    @Test
+    void shouldEvaluateTelemetrySignalToVerdict() {
+        TelemetrySignal telemetrySignal = new TelemetrySignal() {};
+        IngestionPolicy policy = ignored -> IngestionVerdict.PROMOTED_FOCAL;
 
-    assertEquals(IngestionVerdict.PROMOTED_FOCAL, policy.evaluate(telemetrySignal));
-  }
+        assertEquals(IngestionVerdict.PROMOTED_FOCAL, policy.evaluate(telemetrySignal));
+    }
 }

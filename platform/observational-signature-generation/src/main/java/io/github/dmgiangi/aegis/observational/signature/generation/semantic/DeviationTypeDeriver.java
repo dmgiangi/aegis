@@ -6,5 +6,5 @@ import io.github.dmgiangi.aegis.observational.signature.generation.model.Logical
 
 public interface DeviationTypeDeriver {
 
-  DeviationType derive(SignatureGenerationInput input, LogicalTopology topology);
+    DeviationType derive(SignatureGenerationInput input, LogicalTopology topology);
 }
