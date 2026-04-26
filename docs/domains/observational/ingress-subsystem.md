@@ -729,7 +729,7 @@ Expansion --> Episode
 ## Structured Diagram
 
 ```mermaid
-flowchart LR
+flowchart TB
 
 Ingress["Raw / admitted telemetry flow"]
 Signals["TelemetrySignal"]
