@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.4](https://github.com/dmgiangi/aegis/compare/v0.1.3...v0.1.4) (2026-04-20)
+
+
+### Bug Fixes
+
+* **ci:** build local images before validation ([432e33e](https://github.com/dmgiangi/aegis/commit/432e33ea0688acf593af7612121b53d1d57598dc))
+* **ci:** run build validation only on pull requests ([b3c09b8](https://github.com/dmgiangi/aegis/commit/b3c09b84693fcc369b8a64977c75a19005543b1c))
+* **ci:** skip validation for release-please pull requests ([723e0ed](https://github.com/dmgiangi/aegis/commit/723e0eda878e38c4d70555cf22a7d8ab2e5165e4))
+
 ## [0.1.3](https://github.com/dmgiangi/aegis/compare/v0.1.2...v0.1.3) (2026-04-19)
 
 
